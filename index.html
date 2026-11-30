@@ -676,15 +676,20 @@ const NS = (() => {
     $('#nsBox').addEventListener('change', (e) => { S.box = e.target.checked; outs(); save(); schedule(); });
     ['pad', 'gap', 'min', 'max'].forEach((k) => $('#ns' + k[0].toUpperCase() + k.slice(1)).addEventListener('input', (e) => { S[k] = +e.target.value; outs(); save(); schedule(); }));
     $('#nsFind').addEventListener('input', (e) => { findQ = e.target.value.trim(); drawFonts(); });
-    // Doppelklick selbst erkennen (zwei Klicks/Taps auf dieselbe Schrift in 400 ms), damit es auch auf dem iPhone geht
-    let last = { id: null, t: 0 };
+    // Maus: echter Doppelklick (nimmt die Doppelklick-Geschwindigkeit des Systems). Touch: zwei Taps auf dieselbe Schrift in 500 ms.
+    let tap = { id: null, t: 0 }, touchMoved = 0;
+    const hl = (b) => { document.querySelectorAll('.fl button.hl').forEach((x) => x.classList.remove('hl')); b.classList.add('hl'); };
     ['#nsSel', '#nsFonts'].forEach((s) => {
-      $(s).addEventListener('click', (e) => {
+      $(s).addEventListener('click', (e) => { const b = e.target.closest('button[data-ns]'); if (b) hl(b); });
+      $(s).addEventListener('dblclick', (e) => {
+        const b = e.target.closest('button[data-ns]'); if (!b || Date.now() - touchMoved < 800) return;
+        e.preventDefault(); window.getSelection && getSelection().removeAllRanges(); moveFont(b.dataset.ns);
+      });
+      $(s).addEventListener('touchend', (e) => {
         const b = e.target.closest('button[data-ns]'); if (!b) return;
         const id = b.dataset.ns, now = Date.now();
-        if (last.id === id && now - last.t < 400) { last = { id: null, t: 0 }; moveFont(id); return; }
-        last = { id, t: now };
-        document.querySelectorAll('.fl button.hl').forEach((x) => x.classList.remove('hl')); b.classList.add('hl');
+        if (tap.id === id && now - tap.t < 500) { e.preventDefault(); tap = { id: null, t: 0 }; touchMoved = now; moveFont(id); return; }
+        tap = { id, t: now };
       });
       $(s).addEventListener('keydown', (e) => { const b = e.target.closest('button[data-ns]'); if (b && e.key === 'Enter') { e.preventDefault(); moveFont(b.dataset.ns); } });
     });
