@@ -244,7 +244,8 @@ footer { border-top: 1px solid var(--line); padding: 22px 20px 30px; display: fl
       <ol class="how mono">
         <li><span class="desk-only">SVG speichern</span><span class="touch-only">SVG teilen, „In Dateien sichern“</span></li>
         <li>Design Space: Hochladen, Bild wählen, auf die Arbeitsfläche</li>
-        <li>Alles markieren, Anfügen</li>
+        <li>Zwei Ebenen: „Namen“ und „Entgitterrahmen“ (Rahmen bei Bedarf ausblenden)</li>
+        <li>Alles markieren, Ebenen → Verbinden (Anfügen)</li>
         <li>Make it: 12 × 12″ Matte, Material Vinyl</li>
       </ol>
     </div>
@@ -567,13 +568,15 @@ const NS = (() => {
   }
   function schedule() { clearTimeout(tRun); tRun = setTimeout(run, 120); }
 
-  // --- SVG: ein Pfad pro Schild (Rahmen + Buchstaben), gerade Linien in 1/100 Zoll
-  function tagPath(it) {
-    const k = it.th / it.sh.h, ox = it.x + it.p, oy = it.y + it.p, f = (v) => +(v * U).toFixed(2);
-    let d = it.sh.polys.map((q) => 'M' + q.map((pt) => f(ox + (pt.X - it.sh.x0) * k) + ' ' + f(oy + (pt.Y - it.sh.y0) * k)).join('L') + 'Z').join('');
-    if (S.box) { const x0 = f(it.x), y0 = f(it.y), x1 = f(it.x + it.bw), y1 = f(it.y + it.bh); d = `M${x0} ${y0}H${x1}V${y1}H${x0}Z` + d; }
-    return d;
+  // --- SVG-Pfade: gerade Linien in 1/100 Zoll
+  const fU = (v) => +(v * U).toFixed(2);
+  function letterPath(it) {
+    const k = it.th / it.sh.h, ox = it.x + it.p, oy = it.y + it.p;
+    return it.sh.polys.map((q) => 'M' + q.map((pt) => fU(ox + (pt.X - it.sh.x0) * k) + ' ' + fU(oy + (pt.Y - it.sh.y0) * k)).join('L') + 'Z').join('');
   }
+  function boxPath(it) { const x0 = fU(it.x), y0 = fU(it.y), x1 = fU(it.x + it.bw), y1 = fU(it.y + it.bh); return `M${x0} ${y0}H${x1}V${y1}H${x0}Z`; }
+  // Vorschau: pro Schild Rahmen + Buchstaben (evenodd, Buchstaben erscheinen ausgespart)
+  function tagPath(it) { return (S.box ? boxPath(it) : '') + letterPath(it); }
   function draw() {
     const mat = $('#nsMat'), grid = [];
     for (let i = 1; i < MAT; i++) grid.push(`M${i * U} 0V${MAT * U}M0 ${i * U}H${MAT * U}`);
@@ -595,10 +598,13 @@ const NS = (() => {
     if (lo < 0.3) msgs.push(`Kleinste Schrift nur ${fmtCm(lo)} hoch: lässt sich schwer entgittern.`);
     warn.hidden = !msgs.length; warn.className = 'note mono warn'; warn.textContent = msgs.join(' ');
   }
+  // Export: genau zwei Pfade. Erst alle Entgitterrahmen (unten), dann alle Namen (oben).
+  // In Design Space zwei Ebenen: Rahmen lassen sich bei Bedarf ausblenden.
   function exportSvg() {
     if (!layout) return '';
-    const body = layout.map((it) => `  <path fill="#000000" fill-rule="evenodd" d="${tagPath(it)}"/>`).join('\n');
-    return `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="${MAT}in" height="${MAT}in" viewBox="0 0 ${MAT * U} ${MAT * U}">\n<title>Namensschilder ${MAT} x ${MAT} in</title>\n${body}\n</svg>\n`;
+    const names = layout.map(letterPath).join('');
+    const boxes = S.box ? `  <path id="Entgitterrahmen" fill="#000000" d="${layout.map(boxPath).join('')}"/>\n` : '';
+    return `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="${MAT}in" height="${MAT}in" viewBox="0 0 ${MAT * U} ${MAT * U}">\n<title>Namensschilder ${MAT} x ${MAT} in</title>\n${boxes}  <path id="Namen" fill="#000000" fill-rule="evenodd" d="${names}"/>\n</svg>\n`;
   }
   const touch = () => window.matchMedia && matchMedia('(pointer: coarse)').matches;
   async function download() {

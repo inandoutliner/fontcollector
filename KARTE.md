@@ -1,11 +1,11 @@
 # Inhaltskarte
 
-Automatisch erzeugt mit `werkstatt/werkzeuge/karte.py`. Stand: 5ebcdcd, 2026-11-30: Font Collector: iPhone-tauglich (Teilen-Menü für die SVG, Namen über der Matte, Web-App-Manifest, Menü bricht um)
+Automatisch erzeugt mit `werkstatt/werkzeuge/karte.py`. Stand: c2d08f4, 2026-11-30: Font Collector: Doppelklick über das echte dblclick-Ereignis (System-Tempo), Doppeltippen über Touch-Erkennung
 
 Vorgehen: Abschnitt hier finden → `grep -n "<Titel>" index.html` → nur diesen Bereich lesen.
 
 ## `index.html` – Font Collector
-726 Zeilen, 56 KB.
+737 Zeilen, 57 KB.
 
 **Bedien-Bereiche (HTML)**
 
@@ -17,4 +17,4 @@ Vorgehen: Abschnitt hier finden → `grep -n "<Titel>" index.html` → nur diese
 
 | Zeile | Abschnitt | Funktionen |
 |---|---|---|
-| 383–726 | Namensschilder: 1 bis 3 Namen, wiederholt in vielen Schriften und Grö… | NS (384), tick (720) |
+| 384–737 | Namensschilder: 1 bis 3 Namen, wiederholt in vielen Schriften und Grö… | NS (385), tick (731) |
