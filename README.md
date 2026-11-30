@@ -1,0 +1,23 @@
+# Font Collector
+
+Sammlung frei nutzbarer Schriften (kommerziell / privat, mit Lizenzhinweisen) und ein Namensschild-Modus für den Cricut.
+
+**Online:** [inandoutliner.github.io/fontcollector](https://inandoutliner.github.io/fontcollector/)
+**Claude-Artefakt:** https://claude.ai/artifact/EtsMPZA8NanfwxWe6fUrMy (gleiche `index.html` + `fonts/`)
+
+## Bereiche
+
+- **Kommerziell / Privat / Gemerkt / Lizenzen:** Schriftenliste mit Vorschau, Merkliste im Browser.
+- **Namensschilder** (`#namensschilder`): 1 bis 3 Namen, 1 bis 20 Schriften. Die Namen werden immer wieder in den gewählten Schriften und in verschiedenen Größen auf eine 12 × 12″ Matte (0,25″ Rand) verteilt. Export: eine SVG für Vinyl auf dem Cricut Maker 4 (`width="12in" height="12in"`, Schrift als Pfade, überlappende Buchstaben verschmolzen, alles schwarz, ein Pfad pro Schild, optional Entgitterrahmen). In Design Space: hochladen, alles markieren, Anfügen, Make it.
+- **Eigene Schriften:** TTF/OTF/WOFF einzeln, in Massen oder als Ordner hochladen; bleiben nur im Browser (IndexedDB). Markierte löschen, „Mac-Systemschriften aussortieren“ entfernt alles, was macOS mitbringt.
+
+## Dateien
+
+- `index.html` – die ganze App (opentype.js + Clipper vom CDN).
+- `fonts/*.ttf` – 46 Google-Schriften (SIL Open Font License), auf Latein + Deutsch reduziert, Bold wo vorhanden. Daraus entstehen die Schnittpfade. Fontshare- und Privat-Schriften dürfen laut Lizenz nicht hier liegen, die lädt man als eigene Schrift hoch.
+- `KARTE.md` – Inhaltsverzeichnis von `index.html` (`python3 werkstatt/werkzeuge/karte.py fontcollector`).
+
+## Gespeichert wird
+
+- Browser: `localStorage` (`fontcollector.*`), eigene Schriften in IndexedDB `fontcollector`.
+- Im Claude-Artefakt zusätzlich pro Person in der Artefakt-Datenbank (`data/users/<id>/namensschilder`), damit die Schriftauswahl geräteübergreifend bleibt.
