@@ -6,6 +6,11 @@
 <title>Font Collector</title>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Fonts">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#0b0b0b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link id="uiFonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -71,7 +76,12 @@ ol.list { list-style: none; margin: 0; padding: 0 20px 40px; }
 footer { border-top: 1px solid var(--line); padding: 22px 20px 30px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; color: var(--dim); }
 
 /* Namensschilder: Steuerung links, Matte rechts (sticky); unter 900px gestapelt, Matte zuerst */
-.ns { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 28px; padding: 8px 20px 40px; align-items: start; }
+.ns { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); grid-template-areas: 'names mat' 'ctl mat'; grid-template-rows: auto 1fr; gap: 22px 28px; padding: 8px 20px 40px; align-items: start; }
+.ns-names { grid-area: names; min-width: 0; }
+.ns-ctl { grid-area: ctl; }
+.ns-mat { grid-area: mat; }
+.ns-names h3 { margin: 0 0 8px; display: flex; justify-content: space-between; gap: 10px; color: var(--dim); font-weight: 400; }
+.ns-names textarea { width: 100%; resize: vertical; background: var(--tint); border: 0; border-bottom: 1px solid var(--line); color: var(--fg); font: 500 16px/1.45 var(--sans); padding: 10px 12px; outline: none; }
 .ns-ctl { display: grid; gap: 22px; min-width: 0; }
 .ns-ctl h3 { margin: 0 0 8px; display: flex; justify-content: space-between; gap: 10px; color: var(--dim); font-weight: 400; }
 .ns-ctl textarea { width: 100%; min-height: 180px; resize: vertical; background: var(--tint); border: 0; border-bottom: 1px solid var(--line); color: var(--fg); font: 500 16px/1.45 var(--sans); padding: 10px 12px; outline: none; }
@@ -119,20 +129,22 @@ footer { border-top: 1px solid var(--line); padding: 22px 20px 30px; display: fl
 .how { margin: 0; padding: 0 0 0 18px; color: var(--dim); }
 .how li { margin: 2px 0; }
 @media (max-width: 900px) {
-  .ns { grid-template-columns: minmax(0, 1fr); }
-  .ns-mat { position: static; grid-row: 1; }
+  .ns { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'names' 'mat' 'ctl'; padding-left: 16px; padding-right: 16px; }
+  .ns-mat { position: static; }
 }
 @media (max-width: 600px) { .stat { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 @media (max-width: 760px) {
   header { grid-template-columns: 1fr auto; }
-  nav { grid-column: 1 / -1; grid-row: 2; overflow-x: auto; }
+  nav { grid-column: 1 / -1; grid-row: 2; flex-wrap: wrap; }
   nav a { min-width: 0; flex: none; }
   .tools { top: 86px; }
   .row { grid-template-columns: 40px minmax(0, 1fr); }
   .acts { grid-column: 2; flex-direction: row; align-items: center; padding-top: 0; }
   .name { font-size: calc(var(--s, 1) * 40px); }
 }
+@media (pointer: coarse) { .desk-only { display: none !important; } }
+@media (pointer: fine) { .touch-only { display: none !important; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
@@ -165,11 +177,11 @@ footer { border-top: 1px solid var(--line); padding: 22px 20px 30px; display: fl
 <section id="nsView" hidden>
   <div class="intro"><h2>Namensschilder</h2><p>Ein bis drei Namen, immer wieder in deinen Schriften und in vielen Größen, bis die 12 × 12″ Matte voll ist. Export als SVG mit Pfaden für Vinyl auf dem Cricut Maker 4.</p></div>
   <div class="ns">
-    <div class="ns-ctl">
-      <div>
+    <div class="ns-names">
         <h3 class="mono"><label for="nsNames">Namen, einer pro Zeile (1 bis 3)</label><span id="nsCount">0 / 3</span></h3>
         <textarea id="nsNames" spellcheck="false" rows="3" style="min-height:96px"></textarea>
-      </div>
+    </div>
+    <div class="ns-ctl">
       <div>
         <h3 class="mono"><span>Schriften</span><span id="nsSelCount">00 / 20</span></h3>
         <input type="search" id="nsFind" class="find" placeholder="Schrift suchen" aria-label="Schrift suchen">
@@ -182,10 +194,10 @@ footer { border-top: 1px solid var(--line); padding: 22px 20px 30px; display: fl
       <div>
         <h3 class="mono"><span>Eigene Schriften</span><span id="nsOwnCount">00</span></h3>
         <div class="drop mono" id="nsDrop">
-          <span>Schriften oder ganze Ordner hierher ziehen</span>
+          <span class="desk-only">Schriften oder ganze Ordner hierher ziehen</span>
           <div class="btns">
             <label>Dateien wählen<input type="file" id="nsUpload" accept=".ttf,.otf,.woff" multiple hidden></label>
-            <label>Ordner wählen<input type="file" id="nsUploadDir" webkitdirectory multiple hidden></label>
+            <label class="desk-only">Ordner wählen<input type="file" id="nsUploadDir" webkitdirectory multiple hidden></label>
           </div>
         </div>
         <p class="note mono" id="nsUpMsg">TTF, OTF und WOFF. Sie bleiben nur in diesem Browser, nichts davon geht ins Repo.</p>
@@ -221,7 +233,8 @@ footer { border-top: 1px solid var(--line); padding: 22px 20px 30px; display: fl
         <button type="button" id="nsShuffle">Neu mischen</button>
       </div>
       <ol class="how mono">
-        <li>In Design Space hochladen, Bild einfügen</li>
+        <li><span class="desk-only">SVG speichern</span><span class="touch-only">SVG teilen, „In Dateien sichern“</span></li>
+        <li>Design Space: Hochladen, Bild wählen, auf die Arbeitsfläche</li>
         <li>Alles markieren, Anfügen</li>
         <li>Make it: 12 × 12″ Matte, Material Vinyl</li>
       </ol>
@@ -578,9 +591,19 @@ const NS = (() => {
     const body = layout.map((it) => `  <path fill="#000000" fill-rule="evenodd" d="${tagPath(it)}"/>`).join('\n');
     return `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="${MAT}in" height="${MAT}in" viewBox="0 0 ${MAT * U} ${MAT * U}">\n<title>Namensschilder ${MAT} x ${MAT} in</title>\n${body}\n</svg>\n`;
   }
+  const touch = () => window.matchMedia && matchMedia('(pointer: coarse)').matches;
   async function download() {
     const svg = exportSvg(); if (!svg) return;
     const name = 'namensschilder-' + slug(names().join('-')).slice(0, 40) + '-12x12in.svg', btn = $('#nsExport');
+    // iPhone/iPad außerhalb des Artefakts: Teilen-Menü (In Dateien sichern, AirDrop, Design Space …)
+    if (!window.claude && touch() && navigator.canShare) {
+      const file = new File([svg], name, { type: 'image/svg+xml' });
+      if (navigator.canShare({ files: [file] })) {
+        try { await navigator.share({ files: [file], title: name }); btn.textContent = 'Geteilt'; }
+        catch (e) { btn.textContent = e && e.name === 'AbortError' ? 'Abgebrochen' : 'Teilen nicht möglich'; }
+        setTimeout(label, 2200); return;
+      }
+    }
     let dl = null; try { dl = window.claude && claude.use ? await claude.use('downloads') : null; } catch (e) { dl = null; }
     if (dl) {
       try { await dl.save({ filename: name, data: new Blob([svg], { type: 'image/svg+xml' }) }); btn.textContent = 'Gespeichert'; }
@@ -589,8 +612,9 @@ const NS = (() => {
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' })); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
       btn.textContent = 'Gespeichert';
     }
-    setTimeout(() => (btn.textContent = 'SVG für Cricut speichern'), 2200);
+    setTimeout(label, 2200);
   }
+  function label() { $('#nsExport').textContent = !window.claude && touch() && navigator.canShare ? 'SVG für Cricut teilen' : 'SVG für Cricut speichern'; }
 
   // --- Oberfläche
   const GRP = { own: 'Eigene', g: 'Grotesk', s: 'Serif', d: 'Display', m: 'Mono', x: 'Experimentell' };
@@ -658,7 +682,7 @@ const NS = (() => {
   async function open() {
     if (opened) return; opened = true;
     if (!window.opentype || !window.ClipperLib) { $('#nsBusy').textContent = 'Werkzeuge konnten nicht geladen werden.'; return; }
-    syncInputs(); wire(); drawFonts(); draw();
+    syncInputs(); wire(); label(); drawFonts(); draw();
     await loadOwn(); drawOwn(); drawFonts(); run();
   }
   connectDb();
