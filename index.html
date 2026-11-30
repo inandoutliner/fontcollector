@@ -92,6 +92,12 @@ footer { border-top: 1px solid var(--line); padding: 22px 20px 30px; display: fl
 .fl button .fm { font-family: var(--mono); font-size: 10px; letter-spacing: .04em; text-transform: uppercase; opacity: .7; }
 .fl button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
 .fl button:disabled { opacity: .35; cursor: not-allowed; }
+.fl button { touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.fl button.hl { outline: 1px solid var(--fg); outline-offset: -1px; }
+.fl.box1 { min-height: 64px; max-height: 260px; background: var(--tint); padding: 4px; align-content: start; }
+.fl.box1 button { background: var(--fg); color: var(--bg); }
+.fl.box1 button.hl { outline: 2px dashed var(--bg); outline-offset: -4px; }
+.fl.box2 { max-height: 380px; }
 .fl .grp { grid-column: 1 / -1; color: var(--dim); padding: 8px 0 2px; }
 .opts { display: grid; gap: 10px; }
 .opt { display: grid; grid-template-columns: minmax(0, 1fr) 120px 64px; gap: 10px; align-items: center; }
@@ -183,9 +189,12 @@ footer { border-top: 1px solid var(--line); padding: 22px 20px 30px; display: fl
     </div>
     <div class="ns-ctl">
       <div>
-        <h3 class="mono"><span>Schriften</span><span id="nsSelCount">00 / 20</span></h3>
+        <h3 class="mono"><span>1 · Ausgewählt</span><span id="nsSelCount">00 / 20</span></h3>
+        <div class="fl box1" id="nsSel" role="listbox" aria-label="Ausgewählte Schriften"></div>
+        <h3 class="mono" style="margin-top:16px"><span>2 · Schriftsuche</span><span id="nsAvail">00</span></h3>
         <input type="search" id="nsFind" class="find" placeholder="Schrift suchen" aria-label="Schrift suchen">
-        <div class="fl" id="nsFonts" role="group" aria-label="Schriften für Namensschilder"></div>
+        <div class="fl box2" id="nsFonts" role="listbox" aria-label="Verfügbare Schriften"></div>
+        <p class="note mono" id="nsPickMsg" style="margin-top:8px">Doppelklick (auf dem iPhone doppelt tippen) verschiebt eine Schrift zwischen 1 und 2.</p>
         <div class="btns mono" style="margin-top:8px">
           <button type="button" id="nsFromSaved">Gemerkte übernehmen</button>
           <button type="button" id="nsClear">Keine</button>
@@ -618,17 +627,30 @@ const NS = (() => {
 
   // --- Oberfläche
   const GRP = { own: 'Eigene', g: 'Grotesk', s: 'Serif', d: 'Display', m: 'Mono', x: 'Experimentell' };
+  // Zwei Felder: 1 Ausgewählt (in Reihenfolge), 2 Schriftsuche (alle übrigen). Doppelklick verschiebt.
+  const allFonts = () => [...[...own.entries()].filter(([, o]) => !o.sys).map(([id, o]) => ({ id, n: o.n, c: 'own' })), ...CUTFONTS.map((f) => ({ id: f.id, n: f.n, c: f.c }))];
+  function fontBtn(f) {
+    const fam = f.c === 'own' ? `'ns-${esc(f.id)}'` : `'${esc(f.n)}'`;
+    return `<button type="button" role="option" data-ns="${esc(f.id)}"><span class="fn" style="font-family:${fam}, var(--sans);font-weight:${CUT[f.id] || 400}">${esc(f.n)}</span><span class="fm">${f.c === 'own' ? 'eigene Datei' : GRP[f.c] + ' · ' + (CUT[f.id] === 700 ? 'Bold' : 'Regular')}</span></button>`;
+  }
   function drawFonts() {
-    const sel = new Set(selected()), full = sel.size >= MAXSEL, q = findQ.toLowerCase();
-    const fs = [...[...own.entries()].filter(([, o]) => !o.sys).map(([id, o]) => ({ id, n: o.n, c: 'own' })), ...CUTFONTS.map((f) => ({ id: f.id, n: f.n, c: f.c }))].filter((f) => !q || f.n.toLowerCase().includes(q) || sel.has(f.id));
+    const selIds = selected(), sel = new Set(selIds), q = findQ.toLowerCase(), all = allFonts(), byId = new Map(all.map((f) => [f.id, f]));
+    const rest = all.filter((f) => !sel.has(f.id) && (!q || f.n.toLowerCase().includes(q)));
     $('#nsSelCount').textContent = pad(sel.size) + ' / ' + MAXSEL;
+    $('#nsAvail').textContent = pad(rest.length);
+    $('#nsSel').innerHTML = selIds.map((id) => byId.get(id)).filter(Boolean).map(fontBtn).join('') || '<div class="grp mono">Noch leer. Doppelklick auf eine Schrift in 2.</div>';
     $('#nsFonts').innerHTML = Object.keys(GRP).map((c) => {
-      const l = fs.filter((f) => f.c === c); if (!l.length) return '';
-      return `<div class="grp mono">${GRP[c]}</div>` + l.map((f) => {
-        const on = sel.has(f.id), fam = c === 'own' ? `'ns-${esc(f.id)}'` : `'${esc(f.n)}'`;
-        return `<button type="button" data-ns="${esc(f.id)}" aria-pressed="${on}"${full && !on ? ' disabled' : ''}><span class="fn" style="font-family:${fam}, var(--sans);font-weight:${CUT[f.id] || 400}">${esc(f.n)}</span><span class="fm">${on ? 'Nr. ' + pad(S.sel.indexOf(f.id) + 1) : c === 'own' ? 'eigene Datei' : 'OFL · ' + (CUT[f.id] === 700 ? 'Bold' : 'Regular')}</span></button>`;
-      }).join('');
+      const l = rest.filter((f) => f.c === c); if (!l.length) return '';
+      return `<div class="grp mono">${GRP[c]}</div>` + l.map(fontBtn).join('');
     }).join('') || '<div class="grp mono">Keine Schrift gefunden.</div>';
+  }
+  function moveFont(id) {
+    const i = S.sel.indexOf(id), msg = $('#nsPickMsg');
+    if (i >= 0) S.sel.splice(i, 1);
+    else if (selected().length >= MAXSEL) { msg.textContent = 'Schon 20 ausgewählt. Erst eine aus 1 herausnehmen.'; msg.className = 'note mono warn'; return; }
+    else S.sel.push(id);
+    msg.className = 'note mono'; msg.textContent = 'Doppelklick (auf dem iPhone doppelt tippen) verschiebt eine Schrift zwischen 1 und 2.';
+    S.sel = selected(); save(); drawFonts(); schedule();
   }
   function drawOwn() {
     const l = [...own.entries()].sort((a, b) => (b[1].sys - a[1].sys) || a[1].n.localeCompare(b[1].n));
@@ -654,11 +676,17 @@ const NS = (() => {
     $('#nsBox').addEventListener('change', (e) => { S.box = e.target.checked; outs(); save(); schedule(); });
     ['pad', 'gap', 'min', 'max'].forEach((k) => $('#ns' + k[0].toUpperCase() + k.slice(1)).addEventListener('input', (e) => { S[k] = +e.target.value; outs(); save(); schedule(); }));
     $('#nsFind').addEventListener('input', (e) => { findQ = e.target.value.trim(); drawFonts(); });
-    $('#nsFonts').addEventListener('click', (e) => {
-      const b = e.target.closest('button[data-ns]'); if (!b) return;
-      const id = b.dataset.ns, i = S.sel.indexOf(id);
-      if (i >= 0) S.sel.splice(i, 1); else if (selected().length < MAXSEL) S.sel.push(id);
-      S.sel = selected(); save(); drawFonts(); schedule();
+    // Doppelklick selbst erkennen (zwei Klicks/Taps auf dieselbe Schrift in 400 ms), damit es auch auf dem iPhone geht
+    let last = { id: null, t: 0 };
+    ['#nsSel', '#nsFonts'].forEach((s) => {
+      $(s).addEventListener('click', (e) => {
+        const b = e.target.closest('button[data-ns]'); if (!b) return;
+        const id = b.dataset.ns, now = Date.now();
+        if (last.id === id && now - last.t < 400) { last = { id: null, t: 0 }; moveFont(id); return; }
+        last = { id, t: now };
+        document.querySelectorAll('.fl button.hl').forEach((x) => x.classList.remove('hl')); b.classList.add('hl');
+      });
+      $(s).addEventListener('keydown', (e) => { const b = e.target.closest('button[data-ns]'); if (b && e.key === 'Enter') { e.preventDefault(); moveFont(b.dataset.ns); } });
     });
     $('#nsFromSaved').addEventListener('click', () => { const ok = [...st.saved].filter((id) => CUT[id]); if (!ok.length) { $('#nsUpMsg').textContent = 'Unter „Gemerkt“ ist noch keine Google-Schrift.'; return; } S.sel = ok.slice(0, MAXSEL); save(); drawFonts(); schedule(); });
     $('#nsClear').addEventListener('click', () => { S.sel = []; save(); drawFonts(); schedule(); });
