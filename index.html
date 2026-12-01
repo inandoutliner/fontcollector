@@ -181,11 +181,11 @@ footer { border-top: 1px solid var(--line); padding: 22px 20px 30px; display: fl
 <main id="main"></main>
 
 <section id="nsView" hidden>
-  <div class="intro"><h2>Namensschilder</h2><p>Ein bis drei Namen, immer wieder in deinen Schriften und in vielen Größen, bis die 12 × 12″ Matte voll ist. Export als SVG mit Pfaden für Vinyl auf dem Cricut Maker 4.</p></div>
+  <div class="intro"><h2>Namensschilder</h2><p>Beliebig viele Namen: jeder kommt mindestens einmal vor, freie Fläche füllen Wiederholungen in deinen Schriften und in vielen Größen, bis die 12 × 12″ Matte voll ist. Export als SVG mit Pfaden für Vinyl auf dem Cricut Maker 4.</p></div>
   <div class="ns">
     <div class="ns-names">
-        <h3 class="mono"><label for="nsNames">Namen, einer pro Zeile (1 bis 3)</label><span id="nsCount">0 / 3</span></h3>
-        <textarea id="nsNames" spellcheck="false" rows="3" style="min-height:96px"></textarea>
+        <h3 class="mono"><label for="nsNames">Namen, einer pro Zeile</label><span id="nsCount">0</span></h3>
+        <textarea id="nsNames" spellcheck="false" rows="5" style="min-height:120px"></textarea>
     </div>
     <div class="ns-ctl">
       <div>
@@ -381,10 +381,10 @@ let tT = 0;
 $('#tt').addEventListener('input', (e) => { st.text = e.target.value; clearTimeout(tT); tT = setTimeout(() => { document.querySelectorAll('.sample:not(.fallback)').forEach((el) => (el.textContent = st.text.trim() || DEFAULT_SAMPLE)); }, 60); });
 $('#sz').addEventListener('input', (e) => { st.size = +e.target.value; document.querySelectorAll('.row').forEach((r) => r.style.setProperty('--s', st.size)); });
 window.addEventListener('hashchange', () => { render(); });
-// ---------- Namensschilder: 1 bis 3 Namen, wiederholt in vielen Schriften und Größen auf der 12 x 12″ Matte ----------
+// ---------- Namensschilder: beliebig viele Namen, jeder mindestens einmal, wiederholt in vielen Schriften und Größen auf der 12 x 12″ Matte ----------
 const NS = (() => {
   const MAT = 12, MARGIN = 0.25, AREA = MAT - 2 * MARGIN, U = 100; // Export-Einheit: 1/100 Zoll
-  const MAXSEL = 20, MAXNAMES = 3;
+  const MAXSEL = 20, MAXNAMES = 150, POOLMIN = 160;
   const CUTFONTS = GOOGLE.filter((f) => CUT[f.id]);
   const DEF = { names: 'Anna\nBen', sel: ['bagel-fat-one', 'dm-serif-display', 'unbounded', 'young-serif', 'tilt-warp', 'instrument-serif', 'syne', 'fraunces'], box: true, pad: 0.08, gap: 0.12, min: 0.45, max: 3, seed: 0 };
   const KEYS = Object.keys(DEF);
@@ -509,17 +509,20 @@ const NS = (() => {
   // --- Verteilung: Zeilen über die volle Breite, je Zeile 1 bis 4 Schilder (daher verschiedene Größen).
   // Viele Zufallsvarianten durchrechnen, die mit der vollsten Matte gewinnt.
   function rand(seed) { let s = (Math.abs(seed) * 9301 + 49297) % 2147483647 || 1; return () => (s = s * 16807 % 2147483647) / 2147483647; }
-  function pack(pool, pad, gap, minT, maxT, seed) {
+  // nNames: so viele verschiedene Namen müssen mindestens einmal auf die Matte (fehlende kosten viel Punkte)
+  function pack(pool, pad, gap, minT, maxT, seed, nNames) {
     const W = AREA, H = AREA, P = pool.length; if (!P) return null;
+    // Wenige Namen: 1 bis 4 Schilder pro Zeile wie bisher. Viele Namen: dichtere Zeilen, damit alle Platz finden.
+    const dens = nNames > 8 ? Math.min(12, 4 + Math.ceil(nNames / 8)) : 4, cap = Math.max(6, dens + 2);
     const th = (row) => (W - 2 * pad * row.length - gap * (row.length - 1)) / row.reduce((s, it) => s + it.a, 0);
     let best = null;
     for (let att = 0; att < 220; att++) {
       const r = rand(seed * 7919 + att + 1); let k = Math.floor(r() * P);
       const rows = []; let total = 0;
       for (let guard = 0; guard < 80; guard++) {
-        const want = [1, 2, 2, 2, 3, 3, 3, 4][Math.floor(r() * 8)];
+        const want = dens === 4 ? [1, 2, 2, 2, 3, 3, 3, 4][Math.floor(r() * 8)] : 1 + Math.floor(r() * dens);
         let row = []; for (let i = 0; i < want; i++) row.push(pool[(k + i) % P]);
-        while (row.length < 6 && th(row) > maxT) row.push(pool[(k + row.length) % P]);
+        while (row.length < cap && th(row) > maxT) row.push(pool[(k + row.length) % P]);
         while (row.length > 1 && th(row) < minT) row.pop();
         const h = Math.min(th(row), maxT); if (!(h > 0)) break;
         const add = h + 2 * pad + (rows.length ? gap : 0);
@@ -534,11 +537,14 @@ const NS = (() => {
       if (!rows.length) continue;
       const fill = total > H ? H / total : total / H, hs = rows.map((x) => x.h);
       const variety = (Math.max(...hs) - Math.min(...hs)) / Math.max(...hs);
-      const score = fill + 0.04 * Math.min(variety, 0.6);
-      if (!best || score > best.score) best = { rows, total, score };
+      const seen = new Set(); rows.forEach((x) => x.row.forEach((it) => seen.add(it.ni)));
+      const missing = Math.max(0, nNames - seen.size);
+      const score = fill + 0.04 * Math.min(variety, 0.6) - missing;
+      if (!best || score > best.score) best = { rows, total, score, missing };
     }
     if (!best) return null;
     const sc = Math.min(1, H / best.total), out = []; let y = MARGIN;
+    out.missing = best.missing;
     best.rows.forEach(({ row, h }) => {
       const t = h * sc, p = pad * sc, g = gap * sc, bh = t + 2 * p;
       const rw = row.reduce((s, it) => s + it.a * t + 2 * p, 0) + g * (row.length - 1);
@@ -551,18 +557,19 @@ const NS = (() => {
 
   async function run() {
     const list = names(), sel = selected();
-    $('#nsCount').textContent = list.length + ' / ' + MAXNAMES;
+    $('#nsCount').textContent = list.length + (list.length === 1 ? ' Name' : ' Namen');
     if (!list.length || !sel.length) { layout = null; draw(); return; }
     $('#nsBusy').hidden = false;
     const fonts = await Promise.all(sel.map((id) => getFont(id).catch(() => null)));
-    // Jede Kombination Name × Schrift einmal, abwechselnd nach Namen; reicht das nicht, wiederholt sich der Kreis
-    const pool = [];
-    for (let c = 0; c < sel.length; c++) list.forEach((t, ni) => {
+    // Runden über alle Namen, jede Runde in versetzten Schriften. Jedes Stück aus aufeinanderfolgenden Schildern
+    // enthält so jeden Namen einmal. Bei vielen Namen nur so viele Runden, wie für eine volle Matte nötig sind.
+    const pool = [], rounds = Math.max(1, Math.min(sel.length, Math.ceil(POOLMIN / list.length)));
+    for (let c = 0; c < rounds; c++) list.forEach((t, ni) => {
       const fi = (c + ni) % sel.length, f = fonts[fi]; if (!f) return;
-      const sh = shape(f, sel[fi], t); if (sh) pool.push({ t, id: sel[fi], sh, a: sh.w / sh.h });
+      const sh = shape(f, sel[fi], t); if (sh) pool.push({ t, ni, id: sel[fi], sh, a: sh.w / sh.h });
     });
     const p = S.box ? S.pad : 0, g = S.box ? S.gap : Math.max(S.gap, 0.12);
-    layout = pack(pool, p, g, Math.min(S.min, S.max), S.max, S.seed);
+    layout = pack(pool, p, g, Math.min(S.min, S.max), S.max, S.seed, new Set(pool.map((it) => it.ni)).size);
     $('#nsBusy').hidden = true;
     draw();
   }
@@ -595,6 +602,7 @@ const NS = (() => {
     const msgs = [];
     const extra = S.names.split(/\r?\n/).map((x) => x.trim()).filter(Boolean).length - MAXNAMES;
     if (extra > 0) msgs.push(`Nur die ersten ${MAXNAMES} Namen werden genutzt.`);
+    if (layout.missing > 0) msgs.push(`${layout.missing} ${layout.missing === 1 ? 'Name passt' : 'Namen passen'} nicht mehr auf die Matte: „Kleinste Schrifthöhe“ verringern, „Größte Schrifthöhe“ senken oder die Namen auf zwei Bögen verteilen.`);
     if (lo < 0.3) msgs.push(`Kleinste Schrift nur ${fmtCm(lo)} hoch: lässt sich schwer entgittern.`);
     warn.hidden = !msgs.length; warn.className = 'note mono warn'; warn.textContent = msgs.join(' ');
   }

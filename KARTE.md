@@ -1,11 +1,11 @@
 # Inhaltskarte
 
-Automatisch erzeugt mit `werkstatt/werkzeuge/karte.py`. Stand: c2d08f4, 2026-11-30: Font Collector: Doppelklick über das echte dblclick-Ereignis (System-Tempo), Doppeltippen über Touch-Erkennung
+Automatisch erzeugt mit `werkstatt/werkzeuge/karte.py`. Stand: 47a48ce, 2026-11-30: Font Collector: SVG-Export mit zwei Pfaden (Namen, Entgitterrahmen)
 
 Vorgehen: Abschnitt hier finden → `grep -n "<Titel>" index.html` → nur diesen Bereich lesen.
 
 ## `index.html` – Font Collector
-737 Zeilen, 57 KB.
+745 Zeilen, 58 KB.
 
 **Bedien-Bereiche (HTML)**
 
@@ -17,4 +17,4 @@ Vorgehen: Abschnitt hier finden → `grep -n "<Titel>" index.html` → nur diese
 
 | Zeile | Abschnitt | Funktionen |
 |---|---|---|
-| 384–737 | Namensschilder: 1 bis 3 Namen, wiederholt in vielen Schriften und Grö… | NS (385), tick (731) |
+| 384–745 | Namensschilder: beliebig viele Namen, jeder mindestens einmal, wieder… | NS (385), tick (739) |
