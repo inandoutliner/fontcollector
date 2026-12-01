@@ -36,6 +36,11 @@ nav a { text-decoration: none; background: var(--tint); padding: 6px 10px; min-w
 nav a:hover { background: rgba(206, 228, 159, .22); }
 nav a[aria-current="page"] { background: var(--fg); color: var(--bg); }
 .clock { justify-self: end; }
+.hr { justify-self: end; display: flex; align-items: center; gap: 14px; }
+.kofi { text-decoration: none; background: var(--fg); color: var(--bg); padding: 6px 10px; font-weight: 700; white-space: nowrap; transition: background .2s; }
+.kofi:hover { background: #e2f3bd; }
+.thanks { margin: 10px 0 0; color: var(--dim); }
+.thanks a { color: var(--fg); }
 
 .hero { min-height: 62vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 40px 20px 30px; }
 .hero h1 { margin: 0; font: 800 clamp(48px, 10.5vw, 168px)/.84 var(--sans); letter-spacing: -.045em; text-transform: uppercase; }
@@ -167,7 +172,7 @@ footer { border-top: 1px solid var(--line); padding: 22px 20px 30px; display: fl
     <a href="#namensschilder" data-view="namensschilder"><span>Namensschilder</span><span>12″</span></a>
     <a href="#lizenzen" data-view="lizenzen"><span>Lizenzen</span><span></span></a>
   </nav>
-  <div class="clock mono" id="clock">BERLIN, DE_00:00:00</div>
+  <div class="hr"><div class="clock mono desk-only" id="clock">BERLIN, DE_00:00:00</div><a class="kofi mono" href="https://ko-fi.com/inandoutliner" target="_blank" rel="noopener">Unterstützen ♥</a></div>
 </header>
 
 <section class="hero" id="hero">
@@ -244,6 +249,7 @@ footer { border-top: 1px solid var(--line); padding: 22px 20px 30px; display: fl
         <button type="button" class="go" id="nsExport" disabled>SVG für Cricut speichern</button>
         <button type="button" id="nsShuffle">Neu mischen</button>
       </div>
+      <p class="thanks mono">Kostenlos und ohne Anmeldung. Hat dir der Bogen Zeit gespart? <a href="https://ko-fi.com/inandoutliner" target="_blank" rel="noopener">Spendier mir einen Kaffee auf Ko-fi</a>.</p>
       <ol class="how mono">
         <li><span class="desk-only">SVG speichern</span><span class="touch-only">SVG teilen, „In Dateien sichern“</span></li>
         <li>Design Space: Hochladen, Bild wählen, auf die Arbeitsfläche</li>
@@ -257,7 +263,7 @@ footer { border-top: 1px solid var(--line); padding: 22px 20px 30px; display: fl
 
 <footer class="mono">
   <span>Lizenzen ändern sich. Vor dem Einsatz bitte an der Quelle prüfen.</span>
-  <span>Font Collector · Stand 11/2026 · Schnittschriften: Google Fonts, SIL OFL</span>
+  <span>Font Collector · Stand 12/2026 · Schnittschriften: Google Fonts, SIL OFL · <a href="https://ko-fi.com/inandoutliner" target="_blank" rel="noopener">Ko-fi</a></span>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/opentype.js/1.3.4/opentype.min.js"></script>
