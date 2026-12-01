@@ -15,6 +15,7 @@ Sammlung frei nutzbarer Schriften (kommerziell / privat, mit Lizenzhinweisen) un
 
 - `index.html` – die ganze App (opentype.js + Clipper vom CDN).
 - `fonts/*.ttf` – 46 Google-Schriften (SIL Open Font License), auf Latein + Deutsch reduziert, Bold wo vorhanden. Daraus entstehen die Schnittpfade. Fontshare- und Privat-Schriften dürfen laut Lizenz nicht hier liegen, die lädt man als eigene Schrift hoch.
+- `fonts.json` – Lizenzliste der Schnittschriften: Lizenz, Designer, Copyright, Quelle, reservierte Namen, ob die Datei verändert ist. Erzeugt und geprüft mit `python3 tools/fonts-pruefen.py` (gleicht mit github.com/google/fonts ab, bricht bei Lizenzproblemen ab). Die Schriften in `CUT` (index.html) müssen alle darin stehen.
 - `KARTE.md` – Inhaltsverzeichnis von `index.html` (`python3 werkstatt/werkzeuge/karte.py fontcollector`).
 
 ## Gespeichert wird
