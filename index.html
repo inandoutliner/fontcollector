@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Namensschilder plotten: viele Namen als SVG für Cricut | Font Collector</title>
-<meta name="description" content="Kostenloser Generator: Namen eingeben, Schriften wählen, und die 12 × 12″ Matte füllt sich automatisch mit Namensschildern. Export als SVG für Cricut Design Space, nur kommerziell nutzbare Schriften (SIL OFL).">
-<meta property="og:title" content="Namensschilder plotten: viele Namen als SVG für Cricut">
-<meta property="og:description" content="Namen eingeben, Matte füllt sich automatisch, SVG für Cricut speichern. Kostenlos, nur kommerziell nutzbare Schriften.">
+<title>Mat Filler: fill a 12×12 Cricut mat with name tags (free SVG)</title>
+<meta name="description" content="Free name tag generator for Cricut: type your names, pick fonts, and a 12 × 12 in mat fills itself with name labels in many sizes. Download one SVG for Design Space. All fonts free for commercial use.">
+<meta property="og:title" content="Mat Filler: your perfectly filled vinyl sheet">
+<meta property="og:description" content="Type names, the 12 × 12 in mat fills itself, download one SVG for Cricut. Free, no sign-up, commercial-use fonts only.">
 <meta property="og:url" content="https://inandoutliner.com/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://inandoutliner.com/icon-512.png">
@@ -35,7 +35,7 @@ a { color: inherit; }
 button, input, textarea { font: inherit; color: inherit; text-transform: inherit; letter-spacing: inherit; }
 .mono { font-family: var(--mono); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; }
 
-header { position: sticky; top: 0; z-index: 5; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; padding: 14px 20px; background: rgba(11, 11, 11, .88); backdrop-filter: blur(10px); }
+header { position: sticky; top: 0; z-index: 5; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px; padding: 14px 20px; background: rgba(11, 11, 11, .88); backdrop-filter: blur(10px); }
 .brand { font: 800 15px/1 var(--sans); letter-spacing: -.01em; text-transform: uppercase; }
 nav { display: flex; gap: 4px; }
 nav a { text-decoration: none; background: var(--tint); padding: 6px 10px; min-width: 120px; display: flex; justify-content: space-between; gap: 10px; transition: background .2s, color .2s; }
@@ -46,6 +46,11 @@ nav a[aria-current="page"] { background: var(--fg); color: var(--bg); }
 .kofi { text-decoration: none; background: var(--fg); color: var(--bg); padding: 6px 10px; font-weight: 700; white-space: nowrap; transition: background .2s; }
 .kofi:hover { background: #e2f3bd; }
 .thanks { margin: 10px 0 0; color: var(--dim); }
+.brand .tag { font-weight: 400; font-size: 11px; color: var(--dim); text-transform: uppercase; letter-spacing: .04em; margin-left: 10px; }
+@media (max-width: 760px) { .brand .tag { display: none; } }
+.unit { display: flex; }
+.unit button { border: 0; background: var(--tint); color: var(--fg); padding: 6px 10px; cursor: pointer; font: inherit; }
+.unit button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
 .thanks a { color: var(--fg); }
 
 .hero { min-height: 62vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 40px 20px 30px; }
@@ -170,15 +175,15 @@ footer { border-top: 1px solid var(--line); padding: 22px 20px 30px; display: fl
 </head>
 <body>
 <header>
-  <div class="brand">Font Collector</div>
-  <nav class="mono" aria-label="Rubriken">
+  <div class="brand">Mat Filler <span class="tag mono">your perfectly filled vinyl sheet</span></div>
+  <nav class="mono" aria-label="Rubriken" style="display:none">
     <a href="#namensschilder" data-view="namensschilder"><span>Namensschilder</span><span>12″</span></a>
     <a href="#kommerziell" data-view="kommerziell"><span>Kommerziell</span><span id="nK">(00)</span></a>
     <a href="#privat" data-view="privat"><span>Privat</span><span id="nP">(00)</span></a>
     <a href="#gemerkt" data-view="gemerkt"><span>Gemerkt</span><span id="nG">(00)</span></a>
     <a href="#lizenzen" data-view="lizenzen"><span>Lizenzen</span><span></span></a>
   </nav>
-  <div class="hr"><div class="clock mono desk-only" id="clock">BERLIN, DE_00:00:00</div><a class="kofi mono" href="https://ko-fi.com/inandoutliner" target="_blank" rel="noopener">Unterstützen ♥</a></div>
+  <div class="hr"><div class="unit mono" role="group" aria-label="Units"><button type="button" data-unit="in">in</button><button type="button" data-unit="cm">cm</button></div><a class="kofi mono" href="https://ko-fi.com/inandoutliner" target="_blank" rel="noopener">Support ♥</a></div>
 </header>
 
 <section class="hero" id="hero">
@@ -195,81 +200,80 @@ footer { border-top: 1px solid var(--line); padding: 22px 20px 30px; display: fl
 <main id="main"></main>
 
 <section id="nsView" hidden>
-  <div class="intro"><h2>Namensschilder</h2><p>Beliebig viele Namen: jeder kommt mindestens einmal vor, freie Fläche füllen Wiederholungen in deinen Schriften und in vielen Größen, bis die 12 × 12″ Matte voll ist. Export als SVG mit Pfaden für Vinyl auf dem Cricut Maker 4.</p></div>
+  <div class="intro"><h2>Name tags</h2><p>Type your names and pick a few fonts. Every name lands on the 12 × 12 in mat at least once, and repeats in many sizes until the sheet is full. Download one SVG and cut it on your Cricut. Free, no sign-up, and every built-in font is licensed for commercial use.</p></div>
   <div class="ns">
     <div class="ns-names">
-        <h3 class="mono"><label for="nsNames">Namen, einer pro Zeile</label><span id="nsCount">0</span></h3>
+        <h3 class="mono"><label for="nsNames">1 · Names, one per line</label><span id="nsCount">0</span></h3>
         <textarea id="nsNames" spellcheck="false" rows="5" style="min-height:120px"></textarea>
     </div>
     <div class="ns-ctl">
       <div>
-        <h3 class="mono"><span>1 · Ausgewählt</span><span id="nsSelCount">00 / 20</span></h3>
-        <div class="fl box1" id="nsSel" role="listbox" aria-label="Ausgewählte Schriften"></div>
-        <h3 class="mono" style="margin-top:16px"><span>2 · Schriftsuche</span><span id="nsAvail">00</span></h3>
-        <input type="search" id="nsFind" class="find" placeholder="Schrift suchen" aria-label="Schrift suchen">
-        <div class="fl box2" id="nsFonts" role="listbox" aria-label="Verfügbare Schriften"></div>
-        <p class="note mono" id="nsPickMsg" style="margin-top:8px">Doppelklick (auf dem iPhone doppelt tippen) verschiebt eine Schrift zwischen 1 und 2.</p>
+        <h3 class="mono"><span>2 · Your fonts</span><span id="nsSelCount">00 / 20</span></h3>
+        <div class="fl box1" id="nsSel" role="listbox" aria-label="Selected fonts"></div>
+        <h3 class="mono" style="margin-top:16px"><span>Add more fonts</span><span id="nsAvail">00</span></h3>
+        <input type="search" id="nsFind" class="find" placeholder="Search fonts" aria-label="Search fonts">
+        <div class="fl box2" id="nsFonts" role="listbox" aria-label="Available fonts"></div>
+        <p class="note mono" id="nsPickMsg" style="margin-top:8px">Tap a font to add it. Tap it again to remove it.</p>
         <div class="btns mono" style="margin-top:8px">
-          <button type="button" id="nsFromSaved">Gemerkte übernehmen</button>
-          <button type="button" id="nsClear">Keine</button>
+          <button type="button" id="nsClear">Clear fonts</button>
         </div>
       </div>
       <div>
-        <h3 class="mono"><span>Eigene Schriften</span><span id="nsOwnCount">00</span></h3>
+        <h3 class="mono"><span>Your own fonts</span><span id="nsOwnCount">00</span></h3>
         <div class="drop mono" id="nsDrop">
-          <span class="desk-only">Schriften oder ganze Ordner hierher ziehen</span>
+          <span class="desk-only">Drop font files or folders here</span>
           <div class="btns">
-            <label>Dateien wählen<input type="file" id="nsUpload" accept=".ttf,.otf,.woff" multiple hidden></label>
-            <label class="desk-only">Ordner wählen<input type="file" id="nsUploadDir" webkitdirectory multiple hidden></label>
+            <label>Choose files<input type="file" id="nsUpload" accept=".ttf,.otf,.woff" multiple hidden></label>
+            <label class="desk-only">Choose folder<input type="file" id="nsUploadDir" webkitdirectory multiple hidden></label>
           </div>
         </div>
-        <p class="note mono" id="nsUpMsg">TTF, OTF und WOFF. Sie bleiben nur in diesem Browser, nichts davon geht ins Repo.</p>
+        <p class="note mono" id="nsUpMsg">TTF, OTF and WOFF. They stay in this browser only. Check their license before you sell anything made with them.</p>
         <div class="own" id="nsOwn" hidden>
           <div class="btns mono">
-            <button type="button" id="nsMarkAll">Alle markieren</button>
-            <button type="button" id="nsDelMarked" disabled>Markierte löschen</button>
-            <button type="button" id="nsDelSys">Mac-Systemschriften aussortieren</button>
+            <button type="button" id="nsMarkAll">Select all</button>
+            <button type="button" id="nsDelMarked" disabled>Delete selected</button>
+            <button type="button" id="nsDelSys">Remove Mac system fonts</button>
           </div>
           <ul class="ownl" id="nsOwnList"></ul>
         </div>
       </div>
       <div class="opts mono">
-        <h3 class="mono" style="margin:0"><span>Schnitt</span></h3>
-        <label class="sw"><input type="checkbox" id="nsBox"> Entgitterrahmen um jedes Schild</label>
-        <div class="opt"><label for="nsPad">Rahmenabstand</label><input type="range" id="nsPad" min="0.04" max="0.3" step="0.01"><output id="nsPadO"></output></div>
-        <div class="opt"><label for="nsGap">Abstand zwischen Schildern</label><input type="range" id="nsGap" min="0.06" max="0.5" step="0.01"><output id="nsGapO"></output></div>
-        <div class="opt"><label for="nsMin">Kleinste Schrifthöhe</label><input type="range" id="nsMin" min="0.2" max="2" step="0.05"><output id="nsMinO"></output></div>
-        <div class="opt"><label for="nsMax">Größte Schrifthöhe</label><input type="range" id="nsMax" min="0.5" max="6" step="0.1"><output id="nsMaxO"></output></div>
+        <h3 class="mono" style="margin:0"><span>3 · Fine-tuning (optional)</span></h3>
+        <label class="sw"><input type="checkbox" id="nsBox"> Weeding box around each tag</label>
+        <div class="opt"><label for="nsPad">Box padding</label><input type="range" id="nsPad" min="0.04" max="0.3" step="0.01"><output id="nsPadO"></output></div>
+        <div class="opt"><label for="nsGap">Space between tags</label><input type="range" id="nsGap" min="0.06" max="0.5" step="0.01"><output id="nsGapO"></output></div>
+        <div class="opt"><label for="nsMin">Smallest letter height</label><input type="range" id="nsMin" min="0.2" max="2" step="0.05"><output id="nsMinO"></output></div>
+        <div class="opt"><label for="nsMax">Largest letter height</label><input type="range" id="nsMax" min="0.5" max="6" step="0.1"><output id="nsMaxO"></output></div>
       </div>
     </div>
     <div class="ns-mat">
-      <div class="mat" id="nsMat"><div class="busy mono" id="nsBusy">Schriften werden geladen …</div></div>
+      <div class="mat" id="nsMat"><div class="busy mono" id="nsBusy">Loading fonts …</div></div>
       <div class="stat mono">
-        <div><b id="nsS1">0</b>Schilder</div>
-        <div><b id="nsS2">0 %</b>Matte belegt</div>
-        <div><b id="nsS3">–</b>Kleinste Schrift</div>
-        <div><b id="nsS4">–</b>Größte Schrift</div>
+        <div><b id="nsS1">0</b>Tags</div>
+        <div><b id="nsS2">0 %</b>Mat filled</div>
+        <div><b id="nsS3">–</b>Smallest text</div>
+        <div><b id="nsS4">–</b>Largest text</div>
       </div>
       <p class="note mono" id="nsWarn" hidden></p>
       <div class="btns mono">
-        <button type="button" class="go" id="nsExport" disabled>SVG für Cricut speichern</button>
-        <button type="button" id="nsShuffle">Neu mischen</button>
+        <button type="button" class="go" id="nsExport" disabled>Download SVG for Cricut</button>
+        <button type="button" id="nsShuffle">Shuffle</button>
       </div>
-      <p class="thanks mono">Kostenlos und ohne Anmeldung. Hat dir der Bogen Zeit gespart? <a href="https://ko-fi.com/inandoutliner" target="_blank" rel="noopener">Spendier mir einen Kaffee auf Ko-fi</a>.</p>
+      <p class="thanks mono">Free, no sign-up. Did this save you time? <a href="https://ko-fi.com/inandoutliner" target="_blank" rel="noopener">Buy me a coffee on Ko-fi</a>.</p>
       <ol class="how mono">
-        <li><span class="desk-only">SVG speichern</span><span class="touch-only">SVG teilen, „In Dateien sichern“</span></li>
-        <li>Design Space: Hochladen, Bild wählen, auf die Arbeitsfläche</li>
-        <li>Eine Ebene: Schilder mit ausgesparten Namen wie in der Vorschau (ohne Rahmen: Haken bei „Entgitterrahmen“ vor dem Speichern entfernen)</li>
-        <li>Alles markieren, Ebenen → Verbinden (Anfügen)</li>
-        <li>Make it: 12 × 12″ Matte, Material Vinyl</li>
+        <li><span class="desk-only">Download the SVG</span><span class="touch-only">Share the SVG and choose “Save to Files”</span></li>
+        <li>Design Space: Upload, pick the image, Add to Canvas. It comes in at exactly 12 × 12 in.</li>
+        <li>It is one layer, just like the preview. No boxes wanted? Untick “Weeding box” before downloading.</li>
+        <li>Select all, then Attach, so the layout stays as it is</li>
+        <li>Make It: 12 × 12 in mat, material vinyl</li>
       </ol>
     </div>
   </div>
 </section>
 
 <footer class="mono">
-  <span>Lizenzen ändern sich. Vor dem Einsatz bitte an der Quelle prüfen.</span>
-  <span>Font Collector · Stand 12/2026 · Schnittschriften: Google Fonts, SIL OFL · <a href="https://ko-fi.com/inandoutliner" target="_blank" rel="noopener">Ko-fi</a></span>
+  <span>Built-in fonts: Google Fonts under the SIL Open Font License. What you cut with them, you may sell.</span>
+  <span>Mat Filler by In and Out Liner · 12/2026 · <a href="https://ko-fi.com/inandoutliner" target="_blank" rel="noopener">Ko-fi</a></span>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/opentype.js/1.3.4/opentype.min.js"></script>
@@ -401,7 +405,7 @@ const NS = (() => {
   const MAT = 12, MARGIN = 0.25, AREA = MAT - 2 * MARGIN, U = 100; // Export-Einheit: 1/100 Zoll
   const MAXSEL = 20, MAXNAMES = 150, POOLMIN = 160;
   const CUTFONTS = GOOGLE.filter((f) => CUT[f.id]);
-  const DEF = { names: 'Anna\nBen', sel: ['bagel-fat-one', 'dm-serif-display', 'unbounded', 'young-serif', 'tilt-warp', 'instrument-serif', 'syne', 'fraunces'], box: true, pad: 0.08, gap: 0.12, min: 0.45, max: 3, seed: 0 };
+  const DEF = { names: 'Emma\nLiam\nMia', unit: /^de/i.test(navigator.language || '') ? 'cm' : 'in', sel: ['bagel-fat-one', 'dm-serif-display', 'unbounded', 'young-serif', 'tilt-warp', 'instrument-serif', 'syne', 'fraunces'], box: true, pad: 0.08, gap: 0.12, min: 0.45, max: 3, seed: 0 };
   const KEYS = Object.keys(DEF);
   const S = Object.assign({}, DEF, ls.get('ns2', {}));
   const own = new Map(); // id -> {n, fam, buf, sys}
@@ -409,6 +413,7 @@ const NS = (() => {
   let opened = false, layout = null, dbRef = null, tRun = 0, tSave = 0, findQ = '';
   const fmtIn = (v) => v.toFixed(2).replace('.', ',') + '″';
   const fmtCm = (v) => (v * 2.54).toFixed(1).replace('.', ',') + ' cm';
+  const fmtLen = (v) => S.unit === 'cm' ? (v * 2.54).toFixed(1) + ' cm' : v.toFixed(2) + ' in';
   const slug = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const names = () => S.names.split(/\r?\n/).map((x) => x.trim()).filter(Boolean).slice(0, MAXNAMES);
   const selected = () => S.sel.filter((id) => CUT[id] || own.has(id));
@@ -445,7 +450,7 @@ const NS = (() => {
   async function loadOwn() { for (const [k, v] of await idbAll()) { if (!v || !v.buf) continue; own.set(k, { n: v.n, fam: v.fam || v.n, buf: v.buf, sys: isMac(v.fam || v.n) }); face(k, v.buf); } }
   async function addFiles(files) {
     const msg = $('#nsUpMsg'); let ok = 0, skip = 0, fail = 0; const add = [];
-    msg.textContent = files.length + ' Dateien werden gelesen …';
+    msg.textContent = 'Reading ' + files.length + ' files …';
     for (const file of files) {
       if (!/\.(ttf|otf|woff)$/i.test(file.name)) { skip++; continue; }
       try {
@@ -458,9 +463,9 @@ const NS = (() => {
       } catch (e) { fail++; }
     }
     await idbTx((s) => add.forEach(([k, v]) => s.put(v, k)));
-    const parts = [ok + ' Schrift' + (ok === 1 ? '' : 'en') + ' übernommen'];
-    if (skip) parts.push(skip + ' andere Dateien übersprungen (z. B. TTC, WOFF2)');
-    if (fail) parts.push(fail + ' nicht lesbar');
+    const parts = [ok + ' font' + (ok === 1 ? '' : 's') + ' added'];
+    if (skip) parts.push(skip + ' other files skipped (e.g. TTC, WOFF2)');
+    if (fail) parts.push(fail + ' unreadable');
     msg.textContent = parts.join(', ') + '.';
     drawOwn(); drawFonts();
   }
@@ -469,7 +474,7 @@ const NS = (() => {
     ids.forEach((id) => { own.delete(id); fontCache.delete(id); marked.delete(id); });
     await idbTx((s) => ids.forEach((k) => s.delete(k)));
     S.sel = selected(); save();
-    $('#nsUpMsg').textContent = ids.length + ' Schrift' + (ids.length === 1 ? '' : 'en') + ' entfernt.';
+    $('#nsUpMsg').textContent = ids.length + ' font' + (ids.length === 1 ? '' : 's') + ' removed.';
     drawOwn(); drawFonts(); schedule();
   }
   // Ordner per Drag & Drop rekursiv lesen
@@ -572,7 +577,7 @@ const NS = (() => {
 
   async function run() {
     const list = names(), sel = selected();
-    $('#nsCount').textContent = list.length + (list.length === 1 ? ' Name' : ' Namen');
+    $('#nsCount').textContent = list.length + (list.length === 1 ? ' name' : ' names');
     if (!list.length || !sel.length) { layout = null; draw(); return; }
     $('#nsBusy').hidden = false;
     const fonts = await Promise.all(sel.map((id) => getFont(id).catch(() => null)));
@@ -610,15 +615,15 @@ const NS = (() => {
       <g fill="#cee49f" fill-rule="evenodd">${tags}</g></svg>`);
     const n = layout ? layout.length : 0, warn = $('#nsWarn');
     $('#nsS1').textContent = pad(n); $('#nsExport').disabled = !n;
-    if (!n) { ['#nsS2', '#nsS3', '#nsS4'].forEach((s) => ($(s).textContent = '–')); warn.hidden = false; warn.className = 'note mono'; warn.textContent = !names().length ? 'Noch kein Name eingetragen.' : !selected().length ? 'Mindestens eine Schrift wählen.' : 'Schriften werden geladen …'; return; }
+    if (!n) { ['#nsS2', '#nsS3', '#nsS4'].forEach((s) => ($(s).textContent = '–')); warn.hidden = false; warn.className = 'note mono'; warn.textContent = !names().length ? 'Type at least one name.' : !selected().length ? 'Pick at least one font.' : 'Loading fonts …'; return; }
     const used = layout.reduce((s, it) => s + it.bw * it.bh, 0), lo = Math.min(...layout.map((it) => it.th)), hi = Math.max(...layout.map((it) => it.th));
     $('#nsS2').textContent = Math.round(used / (AREA * AREA) * 100) + ' %';
-    $('#nsS3').textContent = fmtCm(lo); $('#nsS4').textContent = fmtCm(hi);
+    $('#nsS3').textContent = fmtLen(lo); $('#nsS4').textContent = fmtLen(hi);
     const msgs = [];
     const extra = S.names.split(/\r?\n/).map((x) => x.trim()).filter(Boolean).length - MAXNAMES;
-    if (extra > 0) msgs.push(`Nur die ersten ${MAXNAMES} Namen werden genutzt.`);
-    if (layout.missing > 0) msgs.push(`${layout.missing} ${layout.missing === 1 ? 'Name passt' : 'Namen passen'} nicht mehr auf die Matte: „Kleinste Schrifthöhe“ verringern, „Größte Schrifthöhe“ senken oder die Namen auf zwei Bögen verteilen.`);
-    if (lo < 0.3) msgs.push(`Kleinste Schrift nur ${fmtCm(lo)} hoch: lässt sich schwer entgittern.`);
+    if (extra > 0) msgs.push(`Only the first ${MAXNAMES} names are used.`);
+    if (layout.missing > 0) msgs.push(`${layout.missing} ${layout.missing === 1 ? 'name does' : 'names do'} not fit on the mat. Lower “Smallest letter height” or “Largest letter height”, or split the names across two sheets.`);
+    if (lo < 0.3) msgs.push(`Smallest text is only ${fmtLen(lo)} tall, which is hard to weed.`);
     warn.hidden = !msgs.length; warn.className = 'note mono warn'; warn.textContent = msgs.join(' ');
   }
   // Export: genau ein Pfad mit fill-rule evenodd, Rahmen und Buchstaben zusammen (wie die Vorschau).
@@ -626,58 +631,58 @@ const NS = (() => {
   function exportSvg() {
     if (!layout) return '';
     const id = S.box ? 'Namensschilder' : 'Namen';
-    return `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="${MAT}in" height="${MAT}in" viewBox="0 0 ${MAT * U} ${MAT * U}">\n<title>Namensschilder ${MAT} x ${MAT} in</title>\n  <path id="${id}" fill="#000000" fill-rule="evenodd" d="${layout.map(tagPath).join('')}"/>\n</svg>\n`;
+    return `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="${MAT}in" height="${MAT}in" viewBox="0 0 ${MAT * U} ${MAT * U}">\n<title>Mat Filler name tags ${MAT} x ${MAT} in</title>\n  <path id="${id}" fill="#000000" fill-rule="evenodd" d="${layout.map(tagPath).join('')}"/>\n</svg>\n`;
   }
   const touch = () => window.matchMedia && matchMedia('(pointer: coarse)').matches;
   async function download() {
     const svg = exportSvg(); if (!svg) return;
-    const name = 'namensschilder-' + slug(names().join('-')).slice(0, 40) + '-12x12in.svg', btn = $('#nsExport');
+    const name = 'mat-filler-' + slug(names().join('-')).slice(0, 40) + '-12x12in.svg', btn = $('#nsExport');
     // iPhone/iPad außerhalb des Artefakts: Teilen-Menü (In Dateien sichern, AirDrop, Design Space …)
     if (!window.claude && touch() && navigator.canShare) {
       const file = new File([svg], name, { type: 'image/svg+xml' });
       if (navigator.canShare({ files: [file] })) {
-        try { await navigator.share({ files: [file], title: name }); btn.textContent = 'Geteilt'; }
-        catch (e) { btn.textContent = e && e.name === 'AbortError' ? 'Abgebrochen' : 'Teilen nicht möglich'; }
+        try { await navigator.share({ files: [file], title: name }); btn.textContent = 'Shared'; }
+        catch (e) { btn.textContent = e && e.name === 'AbortError' ? 'Cancelled' : 'Sharing not possible'; }
         setTimeout(label, 2200); return;
       }
     }
     let dl = null; try { dl = window.claude && claude.use ? await claude.use('downloads') : null; } catch (e) { dl = null; }
     if (dl) {
-      try { await dl.save({ filename: name, data: new Blob([svg], { type: 'image/svg+xml' }) }); btn.textContent = 'Gespeichert'; }
-      catch (e) { btn.textContent = e && e.code === 'declined' ? 'Abgebrochen' : 'Speichern nicht möglich'; }
+      try { await dl.save({ filename: name, data: new Blob([svg], { type: 'image/svg+xml' }) }); btn.textContent = 'Saved'; }
+      catch (e) { btn.textContent = e && e.code === 'declined' ? 'Cancelled' : 'Saving failed'; }
     } else {
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' })); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-      btn.textContent = 'Gespeichert';
+      btn.textContent = 'Saved';
     }
     setTimeout(label, 2200);
   }
-  function label() { $('#nsExport').textContent = !window.claude && touch() && navigator.canShare ? 'SVG für Cricut teilen' : 'SVG für Cricut speichern'; }
+  function label() { $('#nsExport').textContent = !window.claude && touch() && navigator.canShare ? 'Share SVG for Cricut' : 'Download SVG for Cricut'; }
 
   // --- Oberfläche
-  const GRP = { own: 'Eigene', g: 'Grotesk', s: 'Serif', d: 'Display', m: 'Mono', x: 'Experimentell' };
+  const GRP = { own: 'Your own', g: 'Sans', s: 'Serif', d: 'Display', m: 'Mono', x: 'Experimental' };
   // Zwei Felder: 1 Ausgewählt (in Reihenfolge), 2 Schriftsuche (alle übrigen). Doppelklick verschiebt.
   const allFonts = () => [...[...own.entries()].filter(([, o]) => !o.sys).map(([id, o]) => ({ id, n: o.n, c: 'own' })), ...CUTFONTS.map((f) => ({ id: f.id, n: f.n, c: f.c }))];
   function fontBtn(f) {
     const fam = f.c === 'own' ? `'ns-${esc(f.id)}'` : `'${esc(f.n)}'`;
-    return `<button type="button" role="option" data-ns="${esc(f.id)}"><span class="fn" style="font-family:${fam}, var(--sans);font-weight:${CUT[f.id] || 400}">${esc(f.n)}</span><span class="fm">${f.c === 'own' ? 'eigene Datei' : GRP[f.c] + ' · ' + (CUT[f.id] === 700 ? 'Bold' : 'Regular')}</span></button>`;
+    return `<button type="button" role="option" data-ns="${esc(f.id)}"><span class="fn" style="font-family:${fam}, var(--sans);font-weight:${CUT[f.id] || 400}">${esc(f.n)}</span><span class="fm">${f.c === 'own' ? 'own file' : GRP[f.c] + ' · ' + (CUT[f.id] === 700 ? 'Bold' : 'Regular')}</span></button>`;
   }
   function drawFonts() {
     const selIds = selected(), sel = new Set(selIds), q = findQ.toLowerCase(), all = allFonts(), byId = new Map(all.map((f) => [f.id, f]));
     const rest = all.filter((f) => !sel.has(f.id) && (!q || f.n.toLowerCase().includes(q)));
     $('#nsSelCount').textContent = pad(sel.size) + ' / ' + MAXSEL;
     $('#nsAvail').textContent = pad(rest.length);
-    $('#nsSel').innerHTML = selIds.map((id) => byId.get(id)).filter(Boolean).map(fontBtn).join('') || '<div class="grp mono">Noch leer. Doppelklick auf eine Schrift in 2.</div>';
+    $('#nsSel').innerHTML = selIds.map((id) => byId.get(id)).filter(Boolean).map(fontBtn).join('') || '<div class="grp mono">Empty. Tap a font below to add it.</div>';
     $('#nsFonts').innerHTML = Object.keys(GRP).map((c) => {
       const l = rest.filter((f) => f.c === c); if (!l.length) return '';
       return `<div class="grp mono">${GRP[c]}</div>` + l.map(fontBtn).join('');
-    }).join('') || '<div class="grp mono">Keine Schrift gefunden.</div>';
+    }).join('') || '<div class="grp mono">No font found.</div>';
   }
   function moveFont(id) {
     const i = S.sel.indexOf(id), msg = $('#nsPickMsg');
     if (i >= 0) S.sel.splice(i, 1);
-    else if (selected().length >= MAXSEL) { msg.textContent = 'Schon 20 ausgewählt. Erst eine aus 1 herausnehmen.'; msg.className = 'note mono warn'; return; }
+    else if (selected().length >= MAXSEL) { msg.textContent = 'Already 20 fonts. Tap one above to remove it first.'; msg.className = 'note mono warn'; return; }
     else S.sel.push(id);
-    msg.className = 'note mono'; msg.textContent = 'Doppelklick (auf dem iPhone doppelt tippen) verschiebt eine Schrift zwischen 1 und 2.';
+    msg.className = 'note mono'; msg.textContent = 'Tap a font to add it. Tap it again to remove it.';
     S.sel = selected(); save(); drawFonts(); schedule();
   }
   function drawOwn() {
@@ -685,10 +690,10 @@ const NS = (() => {
     const sys = l.filter(([, o]) => o.sys).length;
     $('#nsOwnCount').textContent = pad(l.length);
     $('#nsOwn').hidden = !l.length;
-    $('#nsDelSys').textContent = 'Mac-Systemschriften aussortieren (' + sys + ')'; $('#nsDelSys').disabled = !sys;
-    $('#nsDelMarked').textContent = 'Markierte löschen' + (marked.size ? ' (' + marked.size + ')' : ''); $('#nsDelMarked').disabled = !marked.size;
-    $('#nsMarkAll').textContent = marked.size && marked.size === l.length ? 'Markierung aufheben' : 'Alle markieren';
-    $('#nsOwnList').innerHTML = l.map(([id, o]) => `<li><label><input type="checkbox" data-own="${esc(id)}"${marked.has(id) ? ' checked' : ''}><span class="on" style="font-family:'ns-${esc(id)}', var(--sans)">${esc(o.n)}</span>${o.sys ? '<span class="sys">Mac-System</span>' : ''}</label></li>`).join('');
+    $('#nsDelSys').textContent = 'Remove Mac system fonts (' + sys + ')'; $('#nsDelSys').disabled = !sys;
+    $('#nsDelMarked').textContent = 'Delete selected' + (marked.size ? ' (' + marked.size + ')' : ''); $('#nsDelMarked').disabled = !marked.size;
+    $('#nsMarkAll').textContent = marked.size && marked.size === l.length ? 'Deselect all' : 'Select all';
+    $('#nsOwnList').innerHTML = l.map(([id, o]) => `<li><label><input type="checkbox" data-own="${esc(id)}"${marked.has(id) ? ' checked' : ''}><span class="on" style="font-family:'ns-${esc(id)}', var(--sans)">${esc(o.n)}</span>${o.sys ? '<span class="sys">Mac system</span>' : ''}</label></li>`).join('');
   }
   function syncInputs() {
     $('#nsNames').value = S.names; $('#nsBox').checked = S.box;
@@ -696,7 +701,8 @@ const NS = (() => {
     outs();
   }
   function outs() {
-    ['pad', 'gap', 'min', 'max'].forEach((k) => ($('#ns' + k[0].toUpperCase() + k.slice(1) + 'O').textContent = fmtIn(+S[k])));
+    ['pad', 'gap', 'min', 'max'].forEach((k) => ($('#ns' + k[0].toUpperCase() + k.slice(1) + 'O').textContent = fmtLen(+S[k])));
+    document.querySelectorAll('.unit button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.unit === S.unit)));
     $('#nsPad').disabled = !S.box;
   }
   function wire() {
@@ -704,24 +710,12 @@ const NS = (() => {
     $('#nsBox').addEventListener('change', (e) => { S.box = e.target.checked; outs(); save(); schedule(); });
     ['pad', 'gap', 'min', 'max'].forEach((k) => $('#ns' + k[0].toUpperCase() + k.slice(1)).addEventListener('input', (e) => { S[k] = +e.target.value; outs(); save(); schedule(); }));
     $('#nsFind').addEventListener('input', (e) => { findQ = e.target.value.trim(); drawFonts(); });
-    // Maus: echter Doppelklick (nimmt die Doppelklick-Geschwindigkeit des Systems). Touch: zwei Taps auf dieselbe Schrift in 500 ms.
-    let tap = { id: null, t: 0 }, touchMoved = 0;
-    const hl = (b) => { document.querySelectorAll('.fl button.hl').forEach((x) => x.classList.remove('hl')); b.classList.add('hl'); };
+    // Ein Klick bzw. Tipp verschiebt eine Schrift (narrensicher, kein Doppelklick nötig)
     ['#nsSel', '#nsFonts'].forEach((s) => {
-      $(s).addEventListener('click', (e) => { const b = e.target.closest('button[data-ns]'); if (b) hl(b); });
-      $(s).addEventListener('dblclick', (e) => {
-        const b = e.target.closest('button[data-ns]'); if (!b || Date.now() - touchMoved < 800) return;
-        e.preventDefault(); window.getSelection && getSelection().removeAllRanges(); moveFont(b.dataset.ns);
-      });
-      $(s).addEventListener('touchend', (e) => {
-        const b = e.target.closest('button[data-ns]'); if (!b) return;
-        const id = b.dataset.ns, now = Date.now();
-        if (tap.id === id && now - tap.t < 500) { e.preventDefault(); tap = { id: null, t: 0 }; touchMoved = now; moveFont(id); return; }
-        tap = { id, t: now };
-      });
+      $(s).addEventListener('click', (e) => { const b = e.target.closest('button[data-ns]'); if (b) moveFont(b.dataset.ns); });
       $(s).addEventListener('keydown', (e) => { const b = e.target.closest('button[data-ns]'); if (b && e.key === 'Enter') { e.preventDefault(); moveFont(b.dataset.ns); } });
     });
-    $('#nsFromSaved').addEventListener('click', () => { const ok = [...st.saved].filter((id) => CUT[id]); if (!ok.length) { $('#nsUpMsg').textContent = 'Unter „Gemerkt“ ist noch keine Google-Schrift.'; return; } S.sel = ok.slice(0, MAXSEL); save(); drawFonts(); schedule(); });
+    document.querySelectorAll('.unit button').forEach((b) => b.addEventListener('click', () => { S.unit = b.dataset.unit; save(); outs(); draw(); }));
     $('#nsClear').addEventListener('click', () => { S.sel = []; save(); drawFonts(); schedule(); });
     $('#nsShuffle').addEventListener('click', () => { S.seed = (S.seed || 0) + 1; save(); schedule(); });
     $('#nsExport').addEventListener('click', download);
@@ -742,7 +736,7 @@ const NS = (() => {
   }
   async function open() {
     if (opened) return; opened = true;
-    if (!window.opentype || !window.ClipperLib) { $('#nsBusy').textContent = 'Werkzeuge konnten nicht geladen werden.'; return; }
+    if (!window.opentype || !window.ClipperLib) { $('#nsBusy').textContent = 'Could not load the tools. Please reload the page.'; return; }
     syncInputs(); wire(); label(); drawFonts(); draw();
     await loadOwn(); drawOwn(); drawFonts(); run();
   }
@@ -750,8 +744,6 @@ const NS = (() => {
   return { open };
 })();
 
-function tick() { const d = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Berlin' })); $('#clock').textContent = `BERLIN, DE_${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`; }
-tick(); setInterval(tick, 1000);
 render();
 </script>
 </body>

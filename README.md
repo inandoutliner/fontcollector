@@ -1,6 +1,6 @@
-# Font Collector
+# Mat Filler (Repo: fontcollector)
 
-Sammlung frei nutzbarer Schriften (kommerziell / privat, mit Lizenzhinweisen) und ein Namensschild-Modus für den Cricut.
+„Mat Filler – your perfectly filled vinyl sheet“: füllt eine 12 × 12″ Cricut-Matte mit Namensschildern. Startseite englisch, Umschalter in/cm (Voreinstellung nach Browsersprache), keine Reiter mehr oben. Der alte Schriftkatalog (kommerziell / privat, Lizenzen, deutsch) ist weiter über `#kommerziell`, `#privat`, `#gemerkt`, `#lizenzen` erreichbar.
 
 **Online:** [inandoutliner.com](https://inandoutliner.com/) (Cloudflare Pages, baut automatisch aus `main`; die alte Adresse inandoutliner.github.io/fontcollector leitet dorthin um) – läuft auch auf dem iPhone (Teilen-Menü → „In Dateien sichern“, dann Design-Space-App), als Web-App auf den Home-Bildschirm legbar.
 **Claude-Artefakt:** https://claude.ai/artifact/EtsMPZA8NanfwxWe6fUrMy (gleiche `index.html` + `fonts/`)
@@ -8,7 +8,7 @@ Sammlung frei nutzbarer Schriften (kommerziell / privat, mit Lizenzhinweisen) un
 ## Bereiche
 
 - **Kommerziell / Privat / Gemerkt / Lizenzen:** Schriftenliste mit Vorschau, Merkliste im Browser.
-- **Namensschilder** (Startseite, `#namensschilder`): beliebig viele Namen (einer pro Zeile), 1 bis 20 Schriften (Feld 1 „Ausgewählt“, Feld 2 „Schriftsuche“, Doppelklick bzw. doppelt tippen verschiebt). Jeder Name kommt mindestens einmal vor, freie Fläche füllen Wiederholungen in den gewählten Schriften und in verschiedenen Größen auf eine 12 × 12″ Matte (0,25″ Rand) verteilt. Passen nicht alle Namen, nennt ein Hinweis, wie viele fehlen. Export: eine SVG für Vinyl auf dem Cricut Maker 4 (`width="12in" height="12in"`, Schrift als Pfade, überlappende Buchstaben verschmolzen, alles schwarz, genau ein Pfad mit `fill-rule="evenodd"`: optionaler Entgitterrahmen um jedes Schild, Namen darin ausgespart wie in der Vorschau). In Design Space: hochladen, alles markieren, Ebenen → Verbinden (Anfügen), Make it. Ohne Rahmen schneiden: vor dem Speichern den Haken bei „Entgitterrahmen“ entfernen. Früher waren Rahmen und Namen zwei gefüllte Pfade, Design Space zeigte dann nur schwarze Rechtecke.
+- **Namensschilder** (Startseite, `#namensschilder`): beliebig viele Namen (einer pro Zeile), 1 bis 20 Schriften (Feld 1 „Ausgewählt“, Feld 2 „Schriftsuche“, ein Klick bzw. Tippen verschiebt). Jeder Name kommt mindestens einmal vor, freie Fläche füllen Wiederholungen in den gewählten Schriften und in verschiedenen Größen auf eine 12 × 12″ Matte (0,25″ Rand) verteilt. Passen nicht alle Namen, nennt ein Hinweis, wie viele fehlen. Export: eine SVG für Vinyl auf dem Cricut Maker 4 (`width="12in" height="12in"`, Schrift als Pfade, überlappende Buchstaben verschmolzen, alles schwarz, genau ein Pfad mit `fill-rule="evenodd"`: optionaler Entgitterrahmen um jedes Schild, Namen darin ausgespart wie in der Vorschau). In Design Space: hochladen, alles markieren, Ebenen → Verbinden (Anfügen), Make it. Ohne Rahmen schneiden: vor dem Speichern den Haken bei „Entgitterrahmen“ entfernen. Früher waren Rahmen und Namen zwei gefüllte Pfade, Design Space zeigte dann nur schwarze Rechtecke.
 - **Eigene Schriften:** TTF/OTF/WOFF einzeln, in Massen oder als Ordner hochladen; bleiben nur im Browser (IndexedDB). Markierte löschen, „Mac-Systemschriften aussortieren“ entfernt alles, was macOS mitbringt.
 
 ## Dateien
