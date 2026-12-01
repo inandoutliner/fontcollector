@@ -3,7 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Font Collector</title>
+<title>Namensschilder plotten: viele Namen als SVG für Cricut | Font Collector</title>
+<meta name="description" content="Kostenloser Generator: Namen eingeben, Schriften wählen, und die 12 × 12″ Matte füllt sich automatisch mit Namensschildern. Export als SVG für Cricut Design Space, nur kommerziell nutzbare Schriften (SIL OFL).">
+<meta property="og:title" content="Namensschilder plotten: viele Namen als SVG für Cricut">
+<meta property="og:description" content="Namen eingeben, Matte füllt sich automatisch, SVG für Cricut speichern. Kostenlos, nur kommerziell nutzbare Schriften.">
+<meta property="og:url" content="https://inandoutliner.com/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://inandoutliner.com/icon-512.png">
 <link rel="canonical" href="https://inandoutliner.com/">
 <script>/* Alte Adresse auf GitHub Pages: auf die eigene Domain umleiten (Hash wie #namensschilder bleibt) */
 if (location.hostname.endsWith('github.io')) location.replace('https://inandoutliner.com/' + location.hash);</script>
@@ -166,10 +172,10 @@ footer { border-top: 1px solid var(--line); padding: 22px 20px 30px; display: fl
 <header>
   <div class="brand">Font Collector</div>
   <nav class="mono" aria-label="Rubriken">
+    <a href="#namensschilder" data-view="namensschilder"><span>Namensschilder</span><span>12″</span></a>
     <a href="#kommerziell" data-view="kommerziell"><span>Kommerziell</span><span id="nK">(00)</span></a>
     <a href="#privat" data-view="privat"><span>Privat</span><span id="nP">(00)</span></a>
     <a href="#gemerkt" data-view="gemerkt"><span>Gemerkt</span><span id="nG">(00)</span></a>
-    <a href="#namensschilder" data-view="namensschilder"><span>Namensschilder</span><span>12″</span></a>
     <a href="#lizenzen" data-view="lizenzen"><span>Lizenzen</span><span></span></a>
   </nav>
   <div class="hr"><div class="clock mono desk-only" id="clock">BERLIN, DE_00:00:00</div><a class="kofi mono" href="https://ko-fi.com/inandoutliner" target="_blank" rel="noopener">Unterstützen ♥</a></div>
@@ -333,7 +339,7 @@ const pad = (n) => String(n).padStart(2, '0');
 const CATNAME = Object.fromEntries(CATS);
 
 $('#cats').innerHTML = CATS.map(([k, n]) => `<button type="button" data-cat="${k}">${n}</button>`).join('');
-function view() { const h = location.hash.slice(1); return ['kommerziell', 'privat', 'gemerkt', 'namensschilder', 'lizenzen'].includes(h) ? h : 'kommerziell'; }
+function view() { const h = location.hash.slice(1); return ['kommerziell', 'privat', 'gemerkt', 'namensschilder', 'lizenzen'].includes(h) ? h : 'namensschilder'; }
 
 function row(f, i, total) {
   const live = f.live, sample = st.text.trim() || DEFAULT_SAMPLE, saved = st.saved.has(f.id);
