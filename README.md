@@ -2,7 +2,7 @@
 
 Sammlung frei nutzbarer Schriften (kommerziell / privat, mit Lizenzhinweisen) und ein Namensschild-Modus für den Cricut.
 
-**Online:** [inandoutliner.github.io/fontcollector](https://inandoutliner.github.io/fontcollector/) – läuft auch auf dem iPhone (Teilen-Menü → „In Dateien sichern“, dann Design-Space-App), als Web-App auf den Home-Bildschirm legbar.
+**Online:** [inandoutliner.com](https://inandoutliner.com/) (Cloudflare Pages, baut automatisch aus `main`; die alte Adresse inandoutliner.github.io/fontcollector leitet dorthin um) – läuft auch auf dem iPhone (Teilen-Menü → „In Dateien sichern“, dann Design-Space-App), als Web-App auf den Home-Bildschirm legbar.
 **Claude-Artefakt:** https://claude.ai/artifact/EtsMPZA8NanfwxWe6fUrMy (gleiche `index.html` + `fonts/`)
 
 ## Bereiche
