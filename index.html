@@ -244,7 +244,7 @@ footer { border-top: 1px solid var(--line); padding: 22px 20px 30px; display: fl
       <ol class="how mono">
         <li><span class="desk-only">SVG speichern</span><span class="touch-only">SVG teilen, „In Dateien sichern“</span></li>
         <li>Design Space: Hochladen, Bild wählen, auf die Arbeitsfläche</li>
-        <li>Zwei Ebenen: „Namen“ und „Entgitterrahmen“ (Rahmen bei Bedarf ausblenden)</li>
+        <li>Eine Ebene: Schilder mit ausgesparten Namen wie in der Vorschau (ohne Rahmen: Haken bei „Entgitterrahmen“ vor dem Speichern entfernen)</li>
         <li>Alles markieren, Ebenen → Verbinden (Anfügen)</li>
         <li>Make it: 12 × 12″ Matte, Material Vinyl</li>
       </ol>
@@ -606,13 +606,12 @@ const NS = (() => {
     if (lo < 0.3) msgs.push(`Kleinste Schrift nur ${fmtCm(lo)} hoch: lässt sich schwer entgittern.`);
     warn.hidden = !msgs.length; warn.className = 'note mono warn'; warn.textContent = msgs.join(' ');
   }
-  // Export: genau zwei Pfade. Erst alle Entgitterrahmen (unten), dann alle Namen (oben).
-  // In Design Space zwei Ebenen: Rahmen lassen sich bei Bedarf ausblenden.
+  // Export: genau ein Pfad mit fill-rule evenodd, Rahmen und Buchstaben zusammen (wie die Vorschau).
+  // Zwei getrennte gefüllte Pfade zeigt Design Space als schwarze Rechtecke, die die Namen verdecken.
   function exportSvg() {
     if (!layout) return '';
-    const names = layout.map(letterPath).join('');
-    const boxes = S.box ? `  <path id="Entgitterrahmen" fill="#000000" d="${layout.map(boxPath).join('')}"/>\n` : '';
-    return `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="${MAT}in" height="${MAT}in" viewBox="0 0 ${MAT * U} ${MAT * U}">\n<title>Namensschilder ${MAT} x ${MAT} in</title>\n${boxes}  <path id="Namen" fill="#000000" fill-rule="evenodd" d="${names}"/>\n</svg>\n`;
+    const id = S.box ? 'Namensschilder' : 'Namen';
+    return `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="${MAT}in" height="${MAT}in" viewBox="0 0 ${MAT * U} ${MAT * U}">\n<title>Namensschilder ${MAT} x ${MAT} in</title>\n  <path id="${id}" fill="#000000" fill-rule="evenodd" d="${layout.map(tagPath).join('')}"/>\n</svg>\n`;
   }
   const touch = () => window.matchMedia && matchMedia('(pointer: coarse)').matches;
   async function download() {

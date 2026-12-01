@@ -1,11 +1,11 @@
 # Inhaltskarte
 
-Automatisch erzeugt mit `werkstatt/werkzeuge/karte.py`. Stand: 47a48ce, 2026-11-30: Font Collector: SVG-Export mit zwei Pfaden (Namen, Entgitterrahmen)
+Automatisch erzeugt mit `werkstatt/werkzeuge/karte.py`. Stand: 8b8a204, 2026-12-01: Font Collector: Namensschilder mit beliebig vielen Namen, jeder mindestens einmal auf der Matte
 
 Vorgehen: Abschnitt hier finden → `grep -n "<Titel>" index.html` → nur diesen Bereich lesen.
 
 ## `index.html` – Font Collector
-745 Zeilen, 58 KB.
+744 Zeilen, 58 KB.
 
 **Bedien-Bereiche (HTML)**
 
@@ -17,4 +17,4 @@ Vorgehen: Abschnitt hier finden → `grep -n "<Titel>" index.html` → nur diese
 
 | Zeile | Abschnitt | Funktionen |
 |---|---|---|
-| 384–745 | Namensschilder: beliebig viele Namen, jeder mindestens einmal, wieder… | NS (385), tick (739) |
+| 384–744 | Namensschilder: beliebig viele Namen, jeder mindestens einmal, wieder… | NS (385), tick (738) |
