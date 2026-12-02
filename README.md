@@ -18,6 +18,7 @@
 - `sitemap.xml`, `robots.txt` – für Google (Search Console). Beide Sprachen sind per `hreflang` verknüpft; unten auf der Seite steht ein Frage-Antwort-Block als Suchtext.
 - `fonts/*.ttf` – 46 Google-Schriften (SIL Open Font License), auf Latein + Deutsch reduziert, Bold wo vorhanden. Daraus entstehen die Schnittpfade. Fontshare- und Privat-Schriften dürfen laut Lizenz nicht hier liegen, die lädt man als eigene Schrift hoch.
 - `fonts.json` – Lizenzliste der Schnittschriften: Lizenz, Designer, Copyright, Quelle, reservierte Namen, ob die Datei verändert ist. Erzeugt und geprüft mit `python3 tools/fonts-pruefen.py` (gleicht mit github.com/google/fonts ab, bricht bei Lizenzproblemen ab). Die Schriften in `CUT` (index.html) müssen alle darin stehen.
+- `pins/` – Pinterest-Pins: `pins.json` (Quelle), `img/` (fertige Bilder), `pinterest.csv` (Upload-Datei). Bauen mit `node tools/pins-bauen.js`, Details in `pins/LIESMICH.md`.
 - `KARTE.md` – Inhaltsverzeichnis von `index.html` (`python3 werkstatt/werkzeuge/karte.py fontcollector`).
 
 ## Gespeichert wird
