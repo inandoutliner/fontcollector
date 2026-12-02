@@ -107,22 +107,31 @@ function rows() {
   return out;
 }
 
-function csv(list) {
+// Plan: alle noch nicht geposteten Pins bekommen ab `start` je einen Termin (perDay pro Tag).
+// mode "csv": pins/pinterest.csv zum Hochladen. mode "rss": pins/feed.json, daraus liefert
+// functions/pins/feed/[file].js die Feeds /pins/feed/en.xml und /pins/feed/de.xml (nur Pins, deren Termin erreicht ist).
+function plan(list) {
   const done = new Set((fs.existsSync(path.join(ROOT, 'pins/gepostet.txt')) ? fs.readFileSync(path.join(ROOT, 'pins/gepostet.txt'), 'utf8') : '').split(/\s+/).filter(Boolean));
-  const todo = list.filter((r) => !done.has(r.key));
-  const tomorrow = new Date(Date.now() + 864e5).toISOString().slice(0, 10);
-  const start = new Date((CFG.start > tomorrow ? CFG.start : tomorrow) + 'T00:00:00Z');
+  const todo = list.filter((r) => !done.has(r.key)), rss = CFG.mode === 'rss';
+  const first = new Date(Date.now() + (rss ? 0 : 864e5)).toISOString().slice(0, 10);
+  const start = new Date((CFG.start > first ? CFG.start : first) + 'T00:00:00Z');
   const q = (s) => '"' + String(s).replace(/"/g, '""') + '"';
-  const seen = new Set();
+  const seen = new Set(), items = [], perLang = {};
   const lines = [['Title', 'Media URL', 'Pinterest board', 'Thumbnail', 'Description', 'Link', 'Publish date', 'Keywords'].join(',')];
   todo.forEach((r, i) => {
-    const tt = (r.k && r.pin.title2) || r.pin.title; if (seen.has(tt)) throw new Error('Titel doppelt (Pinterest lehnt das ab): ' + tt); seen.add(tt);
-    const p = r.pin, title = (r.k && p.title2) || p.title, desc = (r.k && p.description2) || p.description, d = new Date(start.getTime() + Math.floor(i / (CFG.perDay || 1)) * 864e5).toISOString().slice(0, 10);
-    const link = `${CFG.site}${p.lang === 'de' ? '/de/' : '/'}?utm_source=pinterest&utm_medium=social&utm_campaign=${p.id}&utm_content=${r.theme}`;
-    lines.push([q(title.slice(0, 100)), q(`${CFG.site}/pins/img/${r.key}.jpg`), q(CFG.boards[p.board][p.lang]), '', q(desc.slice(0, 500)), q(link), q(`${d}T${CFG.timeUtc[p.lang]}`), q(p.keywords)].join(','));
+    const p = r.pin, title = ((r.k && p.title2) || p.title).slice(0, 100), desc = ((r.k && p.description2) || p.description).slice(0, 500);
+    if (seen.has(title)) throw new Error('Titel doppelt (Pinterest lehnt das ab): ' + title); seen.add(title);
+    const n = rss ? (perLang[p.lang] = (perLang[p.lang] ?? -1) + 1) : i; // RSS: jede Sprache (= ein Feed) hat ihre eigene Tagesfolge
+    const d = new Date(start.getTime() + Math.floor(n / (CFG.perDay || 1)) * 864e5).toISOString().slice(0, 10);
+    const date = `${d}T${(rss ? CFG.timeUtcRss : CFG.timeUtc)[p.lang]}`;
+    const link = `${CFG.site}${p.lang === 'de' ? '/de/' : '/'}?utm_source=pinterest&utm_medium=${rss ? 'rss' : 'social'}&utm_campaign=${p.id}&utm_content=${r.theme}`;
+    const img = `${CFG.site}/pins/img/${r.key}.jpg`;
+    items.push({ key: r.key, lang: p.lang, date, title, description: desc, link, image: img, keywords: p.keywords });
+    lines.push([q(title), q(img), q(CFG.boards[p.board][p.lang]), '', q(desc), q(link), q(date), q(p.keywords)].join(','));
   });
-  fs.writeFileSync(path.join(ROOT, 'pins/pinterest.csv'), lines.join('\n') + '\n');
-  return todo.length;
+  if (rss) fs.writeFileSync(path.join(ROOT, 'pins/feed.json'), JSON.stringify({ _info: 'Erzeugt von tools/pins-bauen.js, nicht von Hand ändern.', items }, null, 1) + '\n');
+  else fs.writeFileSync(path.join(ROOT, 'pins/pinterest.csv'), lines.join('\n') + '\n');
+  return `${rss ? 'pins/feed.json' : 'pins/pinterest.csv'}: ${todo.length} Pins, ${items.length ? items[0].date + ' bis ' + items[items.length - 1].date : '–'}`;
 }
 
 (async () => {
@@ -145,5 +154,5 @@ function csv(list) {
     console.log('✓', r.key);
   }
   await browser.close();
-  console.log(`pinterest.csv: ${csv(list)} Pins zum Hochladen`);
+  console.log(plan(list));
 })().catch((e) => { console.error(e); process.exit(1); });
