@@ -42,6 +42,7 @@ PAARE = [
     ("fetch('fonts/' + id + '.ttf')", "fetch('../fonts/' + id + '.ttf')"),
 
     # Kopfleiste
+    ('<div class="brand"><a href="https://inandoutliner.com/"', '<div class="brand"><a href="https://inandoutliner.com/de/"'),
     ('<span class="tag mono">your perfectly filled vinyl sheet</span>', '<span class="tag mono">deine perfekt gefüllte Vinylfolie</span>'),
     ('aria-label="Units"', 'aria-label="Einheit"'),
     ('<a class="lang mono" href="https://inandoutliner.com/de/" hreflang="de" lang="de" title="Deutsche Version">DE</a>',

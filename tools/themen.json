@@ -1,0 +1,335 @@
+{
+ "_info": "Themenseiten, erzeugt mit python3 tools/themen-bauen.py. Pro Thema (key) eine englische und eine deutsche Seite.",
+ "themen": [
+  {
+   "key": "classroom",
+   "lang": "en",
+   "slug": "classroom-name-labels",
+   "title": "Classroom Name Labels for Cricut – Free SVG for the Whole Class",
+   "description": "Free classroom name label generator for Cricut: paste your class list, pick fonts and get vinyl labels for every student on one 12 × 12 in mat. One SVG, no sign-up.",
+   "h1": "Classroom name labels",
+   "intro": "Paste your class list, one name per line, and pick a few fun fonts. Every student gets at least one label, the rest of the 12 × 12 in mat fills up with extra sizes for cubbies, water bottles, pencil boxes and desks. Download one SVG and cut the whole class at once.",
+   "link": "Classroom labels",
+   "names": "Ava\nLiam\nMia\nNoah\nZoe\nLeo\nElla\nJack\nAria\nLuca\nNora\nEli\nIvy\nMax\nLuna\nSam\nRuby\nOwen\nCleo\nFinn",
+   "fonts": [
+    "bagel-fat-one",
+    "tilt-warp",
+    "young-serif",
+    "unbounded",
+    "syne",
+    "fraunces"
+   ]
+  },
+  {
+   "key": "classroom",
+   "lang": "de",
+   "slug": "kita-namensaufkleber",
+   "title": "Namensaufkleber für Kita & Schule plotten – gratis SVG",
+   "description": "Kostenlose Namensaufkleber für Kita und Schule: Namen der Gruppe eintippen, Schriften wählen und eine ganze 30 × 30 cm Plottermatte mit Aufklebern füllen. Eine SVG für Cricut.",
+   "h1": "Namensaufkleber für Kita & Schule",
+   "intro": "Namen der Gruppe eintippen, einer pro Zeile, und ein paar fröhliche Schriften wählen. Jedes Kind bekommt mindestens einen Aufkleber, der Rest der Matte füllt sich mit weiteren Größen für Garderobe, Trinkflasche, Brotdose und Fach. Eine SVG herunterladen und die ganze Gruppe in einem Schnitt plotten.",
+   "link": "Kita & Schule",
+   "names": "Mia\nBen\nEmma\nPaul\nHanna\nLeon\nLina\nFinn\nIda\nNoah\nLotta\nJonas\nMila\nElias\nLea\nTheo",
+   "fonts": [
+    "bagel-fat-one",
+    "tilt-warp",
+    "young-serif",
+    "unbounded",
+    "syne",
+    "fraunces"
+   ]
+  },
+  {
+   "key": "pantry",
+   "lang": "en",
+   "slug": "pantry-labels",
+   "title": "Pantry Labels for Cricut – Free Vinyl Jar Label Generator (SVG)",
+   "description": "Free pantry label generator for Cricut: type Flour, Sugar, Rice and more, pick fonts and fill a 12 × 12 in mat with jar labels in many sizes. One SVG, no sign-up.",
+   "h1": "Pantry labels",
+   "intro": "Type one word per line, like Flour, Sugar, Rice or Pasta, and pick one or several fonts. Every label lands on the mat at least once, big ones for canisters and small ones for spice jars. Download one SVG and label your whole pantry in one cut.",
+   "link": "Pantry labels",
+   "names": "Flour\nSugar\nRice\nPasta\nOats\nCoffee\nTea\nSalt\nBeans\nCereal\nCocoa\nNuts",
+   "fonts": [
+    "dm-serif-display",
+    "young-serif",
+    "instrument-serif",
+    "fraunces",
+    "archivo-black",
+    "space-grotesk"
+   ]
+  },
+  {
+   "key": "pantry",
+   "lang": "de",
+   "slug": "vorratsglaeser-etiketten",
+   "title": "Etiketten für Vorratsgläser plotten – gratis SVG für Cricut",
+   "description": "Kostenlose Etiketten für Vorratsgläser: Mehl, Zucker, Reis und mehr eintippen, Schriften wählen und eine 30 × 30 cm Matte mit Etiketten in vielen Größen füllen. Eine SVG für den Plotter.",
+   "h1": "Etiketten für Vorratsgläser",
+   "intro": "Ein Wort pro Zeile eintippen, zum Beispiel Mehl, Zucker, Reis oder Nudeln, und eine oder mehrere Schriften wählen. Jedes Etikett kommt mindestens einmal auf die Matte, große für Dosen, kleine für Gewürzgläser. Eine SVG herunterladen und den ganzen Vorratsschrank in einem Schnitt beschriften.",
+   "link": "Vorratsgläser",
+   "names": "Mehl\nZucker\nReis\nNudeln\nHafer\nKaffee\nTee\nSalz\nLinsen\nMüsli\nKakao\nNüsse",
+   "fonts": [
+    "dm-serif-display",
+    "young-serif",
+    "instrument-serif",
+    "fraunces",
+    "archivo-black",
+    "space-grotesk"
+   ]
+  },
+  {
+   "key": "wedding",
+   "lang": "en",
+   "slug": "wedding-place-cards",
+   "title": "Wedding Place Card Names for Cricut – Free Guest Name SVG",
+   "description": "Cut every wedding guest name in one go: type your guest list, pick elegant fonts and get one SVG that fills a 12 × 12 in Cricut mat. For place cards, glasses and favors. Free.",
+   "h1": "Wedding guest names",
+   "intro": "Paste your guest list and choose a few elegant serif fonts. Every guest appears at least once, so you can cut place cards, champagne glass decals and favor tags from one sheet of vinyl. Download one SVG for Design Space, free and without sign-up.",
+   "link": "Wedding place cards",
+   "names": "Charlotte\nWilliam\nAmelia\nHenry\nEleanor\nJames\nGrace\nArthur\nVictoria\nEdward\nIsabel\nThomas",
+   "fonts": [
+    "instrument-serif",
+    "dm-serif-display",
+    "bodoni-moda",
+    "fraunces",
+    "newsreader"
+   ]
+  },
+  {
+   "key": "wedding",
+   "lang": "de",
+   "slug": "hochzeit-tischkarten",
+   "title": "Gästenamen für die Hochzeit plotten – Tischkarten & Gläser, gratis SVG",
+   "description": "Alle Gästenamen für Tischkarten, Sektgläser und Gastgeschenke in einem Rutsch: Gästeliste eintippen, elegante Schriften wählen, eine SVG für die 30 × 30 cm Matte. Kostenlos.",
+   "h1": "Gästenamen für die Hochzeit",
+   "intro": "Gästeliste eintippen und ein paar elegante Schriften wählen. Jeder Gast kommt mindestens einmal vor, so plottest du Tischkarten, Aufkleber für Sektgläser und Gastgeschenke von einem Bogen. Eine SVG für Design Space, kostenlos und ohne Anmeldung.",
+   "link": "Hochzeit",
+   "names": "Charlotte\nMaximilian\nKatharina\nFriedrich\nJohanna\nKonstantin\nAmelie\nLudwig\nSophia\nAnton",
+   "fonts": [
+    "instrument-serif",
+    "dm-serif-display",
+    "bodoni-moda",
+    "fraunces",
+    "newsreader"
+   ]
+  },
+  {
+   "key": "christmas",
+   "lang": "en",
+   "slug": "christmas-stocking-names",
+   "title": "Christmas Stocking Names for Cricut – Free SVG Generator",
+   "description": "Personalize every Christmas stocking: type the family names, pick fonts and fill a 12 × 12 in Cricut mat with name decals for stockings, ornaments and gift tags. Free SVG.",
+   "h1": "Christmas stocking names",
+   "intro": "Type the names of the whole family and pick a few cozy fonts. Every name lands on the mat at least once, in big sizes for stockings and small ones for ornaments and gift tags. Download one SVG and cut all of them before Christmas.",
+   "link": "Christmas stockings",
+   "names": "Grandma\nGrandpa\nMom\nDad\nEmma\nNoah\nLily\nMax\nOliver\nRosie",
+   "fonts": [
+    "fraunces",
+    "dm-serif-display",
+    "young-serif",
+    "bagel-fat-one",
+    "instrument-serif"
+   ]
+  },
+  {
+   "key": "christmas",
+   "lang": "de",
+   "slug": "weihnachten-namen",
+   "title": "Namen für Nikolausstiefel & Geschenke plotten – gratis SVG",
+   "description": "Namen für Nikolausstiefel, Strümpfe und Geschenkanhänger: Familiennamen eintippen, Schriften wählen und eine 30 × 30 cm Matte füllen. Kostenlose SVG für Cricut und Plotter.",
+   "h1": "Namen für Weihnachten",
+   "intro": "Namen der ganzen Familie eintippen und ein paar gemütliche Schriften wählen. Jeder Name kommt mindestens einmal auf die Matte, groß für Stiefel und Strümpfe, klein für Anhänger und Geschenke. Eine SVG herunterladen und alles in einem Schnitt plotten.",
+   "link": "Weihnachten",
+   "names": "Oma\nOpa\nMama\nPapa\nLena\nFelix\nMarie\nJakob\nSophie",
+   "fonts": [
+    "fraunces",
+    "dm-serif-display",
+    "young-serif",
+    "bagel-fat-one",
+    "instrument-serif"
+   ]
+  },
+  {
+   "key": "toys",
+   "lang": "en",
+   "slug": "toy-bin-labels",
+   "title": "Toy Bin Labels for Cricut – Playroom Organization, Free SVG",
+   "description": "Free toy bin label generator for Cricut: type Lego, Books, Cars and more, pick playful fonts and cut a label for every bin from one 12 × 12 in mat. One SVG, no sign-up.",
+   "h1": "Toy bin labels",
+   "intro": "Type the name of every bin or basket, like Lego, Books, Cars or Dolls, and pick a few playful fonts. Each label appears at least once, the rest of the mat fills with extra sizes for shelves and drawers. Download one SVG and tidy up the whole playroom.",
+   "link": "Toy bin labels",
+   "names": "Lego\nBooks\nCars\nDolls\nBlocks\nPuzzles\nArt\nDress up\nTrains\nBalls",
+   "fonts": [
+    "bagel-fat-one",
+    "tilt-warp",
+    "rampart-one",
+    "bungee",
+    "young-serif"
+   ]
+  },
+  {
+   "key": "toys",
+   "lang": "de",
+   "slug": "spielzeugkisten-etiketten",
+   "title": "Etiketten für Spielzeugkisten plotten – Kinderzimmer-Ordnung, gratis SVG",
+   "description": "Etiketten für alle Spielzeugkisten: Lego, Bücher, Autos und mehr eintippen, fröhliche Schriften wählen und alles von einer 30 × 30 cm Matte plotten. Kostenlose SVG.",
+   "h1": "Etiketten für Spielzeugkisten",
+   "intro": "Für jede Kiste und jeden Korb ein Wort eintippen, zum Beispiel Lego, Bücher, Autos oder Puppen, und ein paar fröhliche Schriften wählen. Jedes Etikett kommt mindestens einmal vor, der Rest der Matte füllt sich mit weiteren Größen für Regale und Schubladen.",
+   "link": "Spielzeugkisten",
+   "names": "Lego\nBücher\nAutos\nPuppen\nBausteine\nPuzzle\nMalen\nKostüme\nZüge\nBälle",
+   "fonts": [
+    "bagel-fat-one",
+    "tilt-warp",
+    "rampart-one",
+    "bungee",
+    "young-serif"
+   ]
+  },
+  {
+   "key": "party",
+   "lang": "en",
+   "slug": "party-favor-names",
+   "title": "Party Favor Name Decals for Cricut – Cups, Bags & Balloons, Free SVG",
+   "description": "Cut a name decal for every party guest: type the guest list, pick fun fonts and fill a 12 × 12 in Cricut mat with names for cups, favor bags and balloons. Free SVG.",
+   "h1": "Party favor names",
+   "intro": "Type the guest list and pick a few fun fonts. Every guest gets at least one decal, so each cup, favor bag and balloon has a name, and the leftover space fills with spares. Download one SVG and cut everything for the party in one go.",
+   "link": "Party favors",
+   "names": "Mila\nJude\nAria\nOscar\nIris\nFelix\nNova\nArlo\nPoppy\nMilo",
+   "fonts": [
+    "bagel-fat-one",
+    "rampart-one",
+    "tilt-warp",
+    "bungee",
+    "young-serif"
+   ]
+  },
+  {
+   "key": "party",
+   "lang": "de",
+   "slug": "kindergeburtstag-namen",
+   "title": "Namen für den Kindergeburtstag plotten – Becher & Tüten, gratis SVG",
+   "description": "Für jedes Partykind ein Name: Gästeliste eintippen, fröhliche Schriften wählen und eine 30 × 30 cm Matte mit Namen für Becher, Mitgebseltüten und Ballons füllen. Kostenlos.",
+   "h1": "Namen für den Kindergeburtstag",
+   "intro": "Gästeliste eintippen und ein paar fröhliche Schriften wählen. Jedes Kind bekommt mindestens einen Namen, für Becher, Mitgebseltüten und Ballons, und der Rest der Matte füllt sich mit Ersatz. Eine SVG herunterladen und alles für die Party in einem Schnitt plotten.",
+   "link": "Kindergeburtstag",
+   "names": "Mila\nJonas\nEmil\nLotta\nIda\nMats\nFrieda\nOle\nPaula\nTom",
+   "fonts": [
+    "bagel-fat-one",
+    "rampart-one",
+    "tilt-warp",
+    "bungee",
+    "young-serif"
+   ]
+  },
+  {
+   "key": "valentine",
+   "lang": "en",
+   "slug": "valentines-day-names",
+   "title": "Valentine's Day Name Decals for Cricut – Free SVG",
+   "description": "Personal Valentine's gifts in minutes: type names and words like Love or XOXO, pick fonts and fill a 12 × 12 in Cricut mat with decals for mugs, cards and gifts. Free SVG.",
+   "h1": "Valentine's Day names",
+   "intro": "Type names and little words like Love, XOXO or Be mine, and pick a few romantic fonts. Everything lands on the mat at least once, in big sizes for mugs and small ones for cards and gift boxes. For classroom valentines, paste the class list instead.",
+   "link": "Valentine's Day",
+   "names": "Love\nXOXO\nBe mine\nEmma\nLiam\nMine\nHugs",
+   "fonts": [
+    "instrument-serif",
+    "dm-serif-display",
+    "bagel-fat-one",
+    "fraunces",
+    "bodoni-moda"
+   ]
+  },
+  {
+   "key": "valentine",
+   "lang": "de",
+   "slug": "valentinstag-namen",
+   "title": "Valentinstag plotten: Namen und liebe Worte – gratis SVG",
+   "description": "Persönliche Valentinsgeschenke: Namen und liebe Worte wie Liebe oder Du & ich eintippen, Schriften wählen und eine 30 × 30 cm Matte für Tassen, Karten und Geschenke füllen. Kostenlos.",
+   "h1": "Namen und liebe Worte zum Valentinstag",
+   "intro": "Namen und liebe Worte wie Liebe, Du & ich oder Für dich eintippen und ein paar romantische Schriften wählen. Alles kommt mindestens einmal auf die Matte, groß für Tassen, klein für Karten und Geschenke.",
+   "link": "Valentinstag",
+   "names": "Liebe\nDu & ich\nLena\nJonas\nXOXO\nFür dich",
+   "fonts": [
+    "instrument-serif",
+    "dm-serif-display",
+    "bagel-fat-one",
+    "fraunces",
+    "bodoni-moda"
+   ]
+  },
+  {
+   "key": "craft",
+   "lang": "en",
+   "slug": "craft-room-labels",
+   "title": "Craft Room Labels for Cricut – Organize Vinyl & Supplies, Free SVG",
+   "description": "Label your craft room in one cut: type Vinyl, Iron-on, Tools, Paper and more, pick fonts and fill a 12 × 12 in Cricut mat with labels for drawers and bins. Free SVG.",
+   "h1": "Craft room labels",
+   "intro": "Type a word for every drawer, bin and shelf, like Vinyl, Iron-on, Tools or Paper, and pick your fonts. Each label appears at least once, the rest of the mat fills with extra sizes. Download one SVG and finally get your craft stash organized.",
+   "link": "Craft room labels",
+   "names": "Vinyl\nIron-on\nTools\nPaper\nGlitter\nTape\nPens\nRibbon\nScraps\nBlanks",
+   "fonts": [
+    "space-grotesk",
+    "archivo-black",
+    "syne",
+    "dm-serif-display",
+    "unbounded"
+   ]
+  },
+  {
+   "key": "craft",
+   "lang": "de",
+   "slug": "bastelzimmer-etiketten",
+   "title": "Etiketten fürs Bastelzimmer plotten – Folien & Material ordnen, gratis SVG",
+   "description": "Ordnung im Bastelzimmer: Folie, Flex, Werkzeug, Papier und mehr eintippen, Schriften wählen und Etiketten für Schubladen und Kisten von einer 30 × 30 cm Matte plotten. Kostenlos.",
+   "h1": "Etiketten fürs Bastelzimmer",
+   "intro": "Für jede Schublade, Kiste und jedes Fach ein Wort eintippen, zum Beispiel Folie, Flex, Werkzeug oder Papier, und Schriften wählen. Jedes Etikett kommt mindestens einmal vor, der Rest der Matte füllt sich mit weiteren Größen.",
+   "link": "Bastelzimmer",
+   "names": "Folie\nFlex\nWerkzeug\nPapier\nGlitzer\nKleber\nStifte\nBänder\nReste\nRohlinge",
+   "fonts": [
+    "space-grotesk",
+    "archivo-black",
+    "syne",
+    "dm-serif-display",
+    "unbounded"
+   ]
+  },
+  {
+   "key": "tumbler",
+   "lang": "en",
+   "slug": "tumbler-name-decals",
+   "title": "Tumbler & Water Bottle Name Decals for Cricut – Free SVG",
+   "description": "Name decals for tumblers, cups and water bottles: type the names, pick fonts and get big and small decals on one 12 × 12 in Cricut mat. One free SVG, no sign-up.",
+   "h1": "Tumbler & water bottle names",
+   "intro": "Type the names of everyone who needs a cup, tumbler or water bottle, and pick a few fonts. Every name appears at least once, in big sizes for tumblers and small ones for mugs and lids. Download one SVG and personalize them all in one cut.",
+   "link": "Tumbler names",
+   "names": "Mom\nDad\nJess\nTyler\nKayla\nBen\nMaddie",
+   "fonts": [
+    "dm-serif-display",
+    "unbounded",
+    "fraunces",
+    "tilt-warp",
+    "syne",
+    "instrument-serif"
+   ]
+  },
+  {
+   "key": "tumbler",
+   "lang": "de",
+   "slug": "trinkflaschen-namen",
+   "title": "Namen für Trinkflaschen & Becher plotten – gratis SVG",
+   "description": "Namensaufkleber für Trinkflaschen, Becher und Brotdosen: Namen eintippen, Schriften wählen und große und kleine Aufkleber auf einer 30 × 30 cm Matte plotten. Kostenlos.",
+   "h1": "Namen für Trinkflaschen & Becher",
+   "intro": "Namen eintippen und ein paar Schriften wählen. Jeder Name kommt mindestens einmal vor, groß für Flaschen und Becher, klein für Deckel und Brotdosen. Eine SVG herunterladen und alles in einem Schnitt beschriften.",
+   "link": "Trinkflaschen",
+   "names": "Mama\nPapa\nLea\nTim\nJule\nBen\nNele",
+   "fonts": [
+    "dm-serif-display",
+    "unbounded",
+    "fraunces",
+    "tilt-warp",
+    "syne",
+    "instrument-serif"
+   ]
+  }
+ ]
+}

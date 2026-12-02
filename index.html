@@ -61,6 +61,11 @@ nav a[aria-current="page"] { background: var(--fg); color: var(--bg); }
 .lang:hover { background: rgba(206, 228, 159, .22); }
 .faq { border-top: 1px solid var(--line); padding: 30px 20px 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 22px 28px; }
 .faq h2 { grid-column: 1 / -1; margin: 0; font: 800 clamp(24px, 3.4vw, 40px)/.95 var(--sans); letter-spacing: -.03em; text-transform: uppercase; }
+.ideas { border-top: 1px solid var(--line); padding: 22px 20px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ideas:empty { display: none; }
+.ideas h2 { margin: 0 10px 0 0; font: inherit; color: var(--dim); }
+.ideas a { text-decoration: none; background: var(--tint); padding: 7px 10px; transition: background .2s, color .2s; }
+.ideas a:hover, .ideas a[aria-current="page"] { background: var(--fg); color: var(--bg); }
 .faq h3 { margin: 0 0 6px; font: 700 16px/1.25 var(--sans); }
 .faq p { margin: 0; color: var(--dim); max-width: 60ch; }
 
@@ -186,7 +191,7 @@ footer { border-top: 1px solid var(--line); padding: 22px 20px 30px; display: fl
 </head>
 <body>
 <header>
-  <div class="brand">Mat Filler <span class="tag mono">your perfectly filled vinyl sheet</span></div>
+  <div class="brand"><a href="https://inandoutliner.com/" style="text-decoration:none">Mat Filler</a> <span class="tag mono">your perfectly filled vinyl sheet</span></div>
   <nav class="mono" aria-label="Rubriken" style="display:none">
     <a href="#namensschilder" data-view="namensschilder"><span>Namensschilder</span><span>12″</span></a>
     <a href="#kommerziell" data-view="kommerziell"><span>Kommerziell</span><span id="nK">(00)</span></a>
@@ -280,6 +285,7 @@ footer { border-top: 1px solid var(--line); padding: 22px 20px 30px; display: fl
       </ol>
     </div>
   </div>
+  <section class="ideas mono" aria-label="Ideas"><!--THEMEN--><h2>More ideas</h2><a href="https://inandoutliner.com/" aria-current="page">Name tags</a><a href="https://inandoutliner.com/classroom-name-labels/">Classroom labels</a><a href="https://inandoutliner.com/pantry-labels/">Pantry labels</a><a href="https://inandoutliner.com/wedding-place-cards/">Wedding place cards</a><a href="https://inandoutliner.com/christmas-stocking-names/">Christmas stockings</a><a href="https://inandoutliner.com/toy-bin-labels/">Toy bin labels</a><a href="https://inandoutliner.com/party-favor-names/">Party favors</a><a href="https://inandoutliner.com/valentines-day-names/">Valentine&#x27;s Day</a><a href="https://inandoutliner.com/craft-room-labels/">Craft room labels</a><a href="https://inandoutliner.com/tumbler-name-decals/">Tumbler names</a><!--/THEMEN--></section>
   <section class="faq" aria-labelledby="faqT">
     <h2 id="faqT">Name stickers for Cricut, made easy</h2>
     <div><h3>What does Mat Filler do?</h3><p>It is a free name tag generator for cutting machines. You type a list of names, pick fonts, and it packs a 12 × 12 in mat full of name labels in different sizes, so no vinyl goes to waste. Great for school supplies, water bottles, lunch boxes, party favors and classroom labels.</p></div>
@@ -430,7 +436,7 @@ const NS = (() => {
   const CUTFONTS = GOOGLE.filter((f) => CUT[f.id]);
   const DEF = { names: 'Emma\nLiam\nMia', unit: DE || /^de/i.test(navigator.language || '') ? 'cm' : 'in', sel: ['bagel-fat-one', 'dm-serif-display', 'unbounded', 'young-serif', 'tilt-warp', 'instrument-serif', 'syne', 'fraunces'], box: true, pad: 0.08, gap: 0.12, min: 0.45, max: 3, seed: 0 };
   const KEYS = Object.keys(DEF);
-  const S = Object.assign({}, DEF, ls.get('ns2', {}));
+  const S = Object.assign({}, DEF, ls.get('ns2', {}), window.MF_PRESET || {}); // Themenseiten (tools/themen-bauen.py) setzen Namen und Schriften vor
   const own = new Map(); // id -> {n, fam, buf, sys}
   const fontCache = new Map(), shapeCache = new Map(), marked = new Set();
   let opened = false, layout = null, dbRef = null, tRun = 0, tSave = 0, findQ = '';
