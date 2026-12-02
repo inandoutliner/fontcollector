@@ -57,7 +57,8 @@
       "description": "Personalize every stocking this Christmas: type your family's names, pick a few fonts, and a full 12x12 in mat of name decals is ready to cut. One free SVG for Cricut Design Space, no sign-up, fonts licensed for commercial use. Perfect for stockings, ornaments and gift tags.",
       "keywords": "christmas stocking names, cricut christmas, personalized stockings, vinyl name decals, free svg, cricut name svg, christmas vinyl projects",
       "title2": "Personalized Stocking Name Decals – Cut the Whole Family at Once",
-      "description2": "Make every Christmas stocking personal in one cut. Type the names of the whole family, choose cozy serif or bubbly fonts, and Mat Filler fills a 12x12 in Cricut mat with name decals in many sizes. Free SVG, no sign-up, ready for Design Space."
+      "description2": "Make every Christmas stocking personal in one cut. Type the names of the whole family, choose cozy serif or bubbly fonts, and Mat Filler fills a 12x12 in Cricut mat with name decals in many sizes. Free SVG, no sign-up, ready for Design Space.",
+      "page": "christmas"
     },
     {
       "id": "classroom-labels",
@@ -83,7 +84,8 @@
       "description": "Teacher hack: paste your class list, pick fun fonts and get vinyl name labels for every student on one 12x12 Cricut mat. Great for cubbies, water bottles, pencil boxes and desks. Free SVG, no sign-up, works on iPhone too.",
       "keywords": "classroom name labels, teacher cricut ideas, student name tags, cubby labels, back to school cricut, vinyl name labels, free svg",
       "title2": "Cubby & Water Bottle Labels for Every Student – Free Cricut SVG",
-      "description2": "Back to school in one cut: paste your class list and get a name decal for every cubby, water bottle and pencil box. Mat Filler fills a 12x12 in Cricut mat with your students' names in fun fonts. Free, no sign-up, works on iPhone."
+      "description2": "Back to school in one cut: paste your class list and get a name decal for every cubby, water bottle and pencil box. Mat Filler fills a 12x12 in Cricut mat with your students' names in fun fonts. Free, no sign-up, works on iPhone.",
+      "page": "classroom"
     },
     {
       "id": "fill-the-mat",
@@ -137,7 +139,8 @@
       "description": "Cut every guest name for your wedding place cards, champagne glasses or welcome sign in one go. Type the guest list, choose elegant serif fonts and download a single SVG that fills a 12x12 in Cricut mat. Free, no sign-up, commercial-use fonts.",
       "keywords": "wedding place cards cricut, guest name decals, wedding glass names, cricut wedding ideas, diy wedding, vinyl names, free svg",
       "title2": "DIY Wedding Place Card Names – One Vinyl Sheet, Free SVG",
-      "description2": "Save hours on wedding DIY: type your guest list, pick elegant serif fonts and cut every name for place cards, glasses and favors from one 12x12 in vinyl sheet. Free SVG for Cricut Design Space, no sign-up."
+      "description2": "Save hours on wedding DIY: type your guest list, pick elegant serif fonts and cut every name for place cards, glasses and favors from one 12x12 in vinyl sheet. Free SVG for Cricut Design Space, no sign-up.",
+      "page": "wedding"
     },
     {
       "id": "no-vinyl-waste",
@@ -227,7 +230,8 @@
       "description": "Kids' party coming up? Type the guest list and cut a name decal for every cup, favor bag and balloon in one go. Mat Filler fills a 12x12 in Cricut mat with names in fun fonts and many sizes. Free SVG, no sign-up.",
       "keywords": "party favor cricut, birthday party cricut, name decals for cups, kids party ideas, vinyl names, cricut party, free svg",
       "title2": "Kids Party Cup Names – Cut Every Guest at Once",
-      "description2": "Label every party cup, favor bag and balloon: type the guest list, pick playful fonts and Mat Filler fills a 12x12 in Cricut mat with name decals. One free SVG, no sign-up, works on your phone too."
+      "description2": "Label every party cup, favor bag and balloon: type the guest list, pick playful fonts and Mat Filler fills a 12x12 in Cricut mat with name decals. One free SVG, no sign-up, works on your phone too.",
+      "page": "party"
     },
     {
       "id": "tumbler-names",
@@ -253,7 +257,8 @@
       "description": "Make personalized tumblers, cups and water bottles for the whole family. Type the names, pick fonts and Mat Filler lays out decals in many sizes on one 12x12 in Cricut mat. Download a free SVG for Design Space, no sign-up.",
       "keywords": "tumbler name decal, water bottle names, cup decals cricut, personalized tumbler, vinyl name decal, cricut gift ideas, free svg",
       "title2": "Personalized Tumbler Names – Free Cricut Decal Generator",
-      "description2": "Big names for tumblers, small names for mugs and bottles, all on one 12x12 in sheet. Type the names, pick fonts and download a free SVG for Cricut Design Space. No sign-up, commercial-use fonts."
+      "description2": "Big names for tumblers, small names for mugs and bottles, all on one 12x12 in sheet. Type the names, pick fonts and download a free SVG for Cricut Design Space. No sign-up, commercial-use fonts.",
+      "page": "tumbler"
     },
     {
       "id": "phone-to-cricut",
@@ -303,7 +308,8 @@
       "description": "Für Garderobe, Trinkflasche und Brotdose: Namen der Gruppe eintippen, Schriften wählen, und die ganze 30 x 30 cm Plottermatte füllt sich mit Namensaufklebern in vielen Größen. Eine SVG für Cricut Design Space, kostenlos, ohne Anmeldung.",
       "keywords": "namensaufkleber plotten, kita namen, plotter ideen, cricut namen, namensschilder kinder, vinyl aufkleber, svg kostenlos",
       "title2": "Kita-Namensaufkleber für Garderobe & Trinkflasche – gratis plotten",
-      "description2": "Alle Kinder der Gruppe auf einer 30 x 30 cm Matte: Namen eintippen, fröhliche Schriften wählen, eine SVG herunterladen und mit Cricut oder Plotter schneiden. Kostenlos, ohne Anmeldung, auch am Handy."
+      "description2": "Alle Kinder der Gruppe auf einer 30 x 30 cm Matte: Namen eintippen, fröhliche Schriften wählen, eine SVG herunterladen und mit Cricut oder Plotter schneiden. Kostenlos, ohne Anmeldung, auch am Handy.",
+      "page": "classroom"
     },
     {
       "id": "weihnachten-namen",
@@ -328,7 +334,8 @@
       "description": "Nikolausstiefel, Strümpfe, Geschenkanhänger: Namen der Familie eintippen, Schriften wählen und eine ganze 30 x 30 cm Matte mit Namen als SVG für den Plotter herunterladen. Kostenlos, ohne Anmeldung, alle Schriften kommerziell nutzbar.",
       "keywords": "weihnachten plotten, nikolausstiefel namen, plotter weihnachten, namen plotten, cricut weihnachten, geschenkanhänger, svg kostenlos",
       "title2": "Nikolausstiefel mit Namen plotten – gratis SVG für die ganze Familie",
-      "description2": "Ein Schnitt für alle Stiefel und Strümpfe: Familiennamen eintippen, Schriften wählen und die 30 x 30 cm Matte füllt sich mit Namen in vielen Größen. Kostenlose SVG für Cricut, ohne Anmeldung."
+      "description2": "Ein Schnitt für alle Stiefel und Strümpfe: Familiennamen eintippen, Schriften wählen und die 30 x 30 cm Matte füllt sich mit Namen in vielen Größen. Kostenlose SVG für Cricut, ohne Anmeldung.",
+      "page": "christmas"
     },
     {
       "id": "hochzeit-gaeste",
@@ -353,7 +360,8 @@
       "description": "Alle Gästenamen für Tischkarten, Sektgläser oder das Willkommensschild in einem Rutsch plotten. Gästeliste eintippen, elegante Schriften wählen und eine SVG für die ganze 30 x 30 cm Matte herunterladen. Kostenlos, ohne Anmeldung.",
       "keywords": "hochzeit plotten, tischkarten plotten, gästenamen, plotter hochzeit, cricut hochzeit, sektgläser beschriften, svg kostenlos",
       "title2": "Tischkarten & Sektgläser beschriften – Gästenamen gratis plotten",
-      "description2": "Die ganze Gästeliste auf einem Bogen: Namen eintippen, elegante Schriften wählen und eine SVG für die 30 x 30 cm Matte herunterladen. Ideal für Tischkarten, Gläser und Gastgeschenke. Kostenlos, ohne Anmeldung."
+      "description2": "Die ganze Gästeliste auf einem Bogen: Namen eintippen, elegante Schriften wählen und eine SVG für die 30 x 30 cm Matte herunterladen. Ideal für Tischkarten, Gläser und Gastgeschenke. Kostenlos, ohne Anmeldung.",
+      "page": "wedding"
     },
     {
       "id": "matte-fuellen",
@@ -407,7 +415,8 @@
       "description": "Get your pantry organized for the new year: type Flour, Sugar, Rice, Pasta and everything else, pick fonts, and Mat Filler fills a 12x12 in Cricut mat with vinyl labels in many sizes. One free SVG for Design Space, no sign-up.",
       "title2": "Pantry Organization Labels – Free Cricut Vinyl Label Generator",
       "description2": "Matching jar labels without fiddling in Design Space: type your pantry words, choose one or several fonts and download one SVG with a full 12x12 in mat of labels in big and small sizes. Free, no sign-up, commercial-use fonts.",
-      "keywords": "pantry labels cricut, pantry organization, jar labels vinyl, kitchen labels, cricut organization ideas, free svg labels, new year organization"
+      "keywords": "pantry labels cricut, pantry organization, jar labels vinyl, kitchen labels, cricut organization ideas, free svg labels, new year organization",
+      "page": "pantry"
     },
     {
       "id": "vorrat-etiketten",
@@ -432,7 +441,8 @@
       "description": "Ordnung in der Küche fürs neue Jahr: Mehl, Zucker, Reis, Nudeln und alles andere eintippen, Schriften wählen und die ganze 30 x 30 cm Matte mit Etiketten füllen. Eine SVG für Cricut, kostenlos, ohne Anmeldung.",
       "title2": "Küchen-Etiketten plotten: Vorratsschrank in einem Rutsch",
       "description2": "Einheitliche Etiketten für alle Gläser und Dosen: Wörter eintippen, eine oder mehrere Schriften wählen, eine SVG für die 30 x 30 cm Plottermatte herunterladen. Kostenlos, ohne Anmeldung.",
-      "keywords": "vorratsgläser beschriften, etiketten plotten, küche ordnung, plotter ideen, vorratsschrank, cricut etiketten, svg kostenlos"
+      "keywords": "vorratsgläser beschriften, etiketten plotten, küche ordnung, plotter ideen, vorratsschrank, cricut etiketten, svg kostenlos",
+      "page": "pantry"
     },
     {
       "id": "toy-bin-labels",
@@ -457,7 +467,8 @@
       "description": "Tidy playroom, happy parents: type the bin names (Lego, Books, Cars, Dolls …), pick fun fonts and get vinyl labels for every bin on one 12x12 in Cricut mat. Free SVG, no sign-up, works on iPhone.",
       "title2": "Playroom Organization Labels – Cut Every Toy Bin Label at Once",
       "description2": "Label every toy bin, basket and shelf in one go. Mat Filler lays out your words in many sizes and playful fonts on one 12x12 in mat. Download a free SVG for Cricut Design Space, no account needed.",
-      "keywords": "toy bin labels, playroom organization, cricut labels, kids room ideas, toy storage labels, vinyl labels, free svg"
+      "keywords": "toy bin labels, playroom organization, cricut labels, kids room ideas, toy storage labels, vinyl labels, free svg",
+      "page": "toys"
     },
     {
       "id": "valentinstag-namen",
@@ -482,7 +493,8 @@
       "description": "Persönliche Valentinsgeschenke in Minuten: Namen und liebe Worte wie Liebe oder Du & ich eintippen, Schriften wählen und eine 30 x 30 cm Matte mit Aufklebern für Tassen, Karten und Geschenke füllen. Kostenlos, ohne Anmeldung.",
       "title2": "Valentinsgeschenke personalisieren – Namen gratis plotten",
       "description2": "Tasse, Glas, Karte: Überall ein Name und ein bisschen Liebe. Mat Filler verteilt deine Wörter in vielen Größen auf eine 30 x 30 cm Matte. Eine SVG für Cricut, kostenlos.",
-      "keywords": "valentinstag plotten, valentinstag geschenk, tasse personalisieren, plotter ideen, namen plotten, cricut valentinstag, svg kostenlos"
+      "keywords": "valentinstag plotten, valentinstag geschenk, tasse personalisieren, plotter ideen, namen plotten, cricut valentinstag, svg kostenlos",
+      "page": "valentine"
     },
     {
       "id": "class-valentines",
@@ -507,7 +519,8 @@
       "description": "Valentine's Day for the whole class: paste the class list, pick sweet fonts and get a name decal for every card, treat bag or mailbox on one 12x12 in Cricut mat. Free SVG, no sign-up.",
       "title2": "Valentine Treat Bag Names for Every Classmate – Cricut SVG",
       "description2": "Make classroom valentines personal without hours of work: type all classmates' names, choose fonts and cut every name from one sheet of vinyl. Free Mat Filler SVG for Cricut, no sign-up.",
-      "keywords": "classroom valentines, valentine cricut, valentines day kids, teacher valentine ideas, name decals, cricut valentine, free svg"
+      "keywords": "classroom valentines, valentine cricut, valentines day kids, teacher valentine ideas, name decals, cricut valentine, free svg",
+      "page": "valentine"
     },
     {
       "id": "spielzeug-kisten",
@@ -532,7 +545,8 @@
       "description": "Aufräumen leicht gemacht: Kistennamen wie Lego, Bücher, Autos eintippen, fröhliche Schriften wählen und Etiketten für jede Kiste auf einer 30 x 30 cm Matte plotten. Kostenlos, ohne Anmeldung, auch am Handy.",
       "title2": "Kinderzimmer-Ordnung: Etiketten für Kisten & Regale plotten",
       "description2": "Jede Kiste, jeder Korb, jedes Regalfach bekommt sein Etikett, alles in einem Schnitt. Mat Filler verteilt die Wörter in vielen Größen auf die Matte. Gratis SVG für Cricut.",
-      "keywords": "spielzeugkisten beschriften, kinderzimmer ordnung, etiketten plotten, plotter kinder, cricut deutsch, aufbewahrung, svg kostenlos"
+      "keywords": "spielzeugkisten beschriften, kinderzimmer ordnung, etiketten plotten, plotter kinder, cricut deutsch, aufbewahrung, svg kostenlos",
+      "page": "toys"
     },
     {
       "id": "valentine-names",
@@ -557,7 +571,8 @@
       "description": "Personal Valentine's gifts in minutes: type names and words like Love, XOXO or Be mine, pick fonts and fill a 12x12 in Cricut mat with decals for mugs, cards and gift boxes. One free SVG, no sign-up.",
       "title2": "Personalized Valentine Gifts With Cricut – Free Name Decal SVG",
       "description2": "Mugs, tumblers, cards: put a name and a little love on everything. Mat Filler arranges your words in many sizes on one 12x12 in mat. Free SVG for Cricut Design Space, commercial-use fonts.",
-      "keywords": "valentines day cricut, valentine vinyl decals, personalized valentine gifts, xoxo svg, love svg, cricut gift ideas, free svg"
+      "keywords": "valentines day cricut, valentine vinyl decals, personalized valentine gifts, xoxo svg, love svg, cricut gift ideas, free svg",
+      "page": "valentine"
     },
     {
       "id": "craft-room-labels",
@@ -582,7 +597,8 @@
       "description": "Your craft supplies deserve labels too: type Vinyl, Iron-on, Tools, Paper and more, pick fonts and cut every drawer and bin label from one 12x12 in mat. Free Mat Filler SVG, no sign-up.",
       "title2": "Cricut Craft Room Labels – Drawers, Bins & Shelves in One Cut",
       "description2": "Organize your vinyl, HTV and tools in one cutting session. Mat Filler fills a 12x12 in mat with your label words in many sizes. Download one free SVG for Design Space, no account.",
-      "keywords": "craft room organization, cricut labels, craft storage, vinyl storage, craft room ideas, organization labels, free svg"
+      "keywords": "craft room organization, cricut labels, craft storage, vinyl storage, craft room ideas, organization labels, free svg",
+      "page": "craft"
     }
   ],
   "mode": "rss",

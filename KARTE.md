@@ -1,20 +1,21 @@
 # Inhaltskarte
 
-Automatisch erzeugt mit `werkstatt/werkzeuge/karte.py`. Stand: fe7a404, 2026-12-01: Mat Filler: englische Startseite, Umschalter in/cm, Reiter entfernt, Schrift per Klick wählen
+Automatisch erzeugt mit `werkstatt/werkzeuge/karte.py`. Stand: e751d5f, 2026-12-02: Mat Filler: Valentinstag-Pin – „Namen und liebe Worte“ statt „Namen & Liebesworte“ (#5)
 
 Vorgehen: Abschnitt hier finden → `grep -n "<Titel>" index.html` → nur diesen Bereich lesen.
 
 ## `index.html` – Mat Filler: fill a 12×12 Cricut mat with name tags (free SVG)
-773 Zeilen, 64 KB.
+780 Zeilen, 65 KB.
 
 **Bedien-Bereiche (HTML)**
 
-- 189: `<nav>` Rubriken
-- 199: `<section>` hero
-- 212: `<section>` nsView
+- 195: `<nav>` Rubriken
+- 205: `<section>` hero
+- 218: `<section>` nsView
+- 288: `<section>` Ideas
 
 **Abschnitte im Code** (Suchbegriff = Titel)
 
 | Zeile | Abschnitt | Funktionen |
 |---|---|---|
-| 425–773 | Namensschilder: beliebig viele Namen, jeder mindestens einmal, wieder… | NS (426) |
+| 432–780 | Namensschilder: beliebig viele Namen, jeder mindestens einmal, wieder… | NS (433) |

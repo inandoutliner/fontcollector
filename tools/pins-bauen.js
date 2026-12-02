@@ -14,6 +14,9 @@ const { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '..');
 const CFG = JSON.parse(fs.readFileSync(path.join(ROOT, 'pins/pins.json'), 'utf8'));
 const OUT = path.join(ROOT, 'pins/img');
+const THEMEN = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/themen.json'), 'utf8')).themen;
+// Zielseite: passende Themenseite (pin.page = key in tools/themen.json), sonst die Startseite
+const ziel = (p) => { const t = p.page && THEMEN.find((x) => x.key === p.page && x.lang === p.lang); if (p.page && !t) throw new Error('Themenseite fehlt: ' + p.page + ' ' + p.lang); return CFG.site + (p.lang === 'de' ? '/de/' : '/') + (t ? t.slug + '/' : ''); };
 const ORIGIN = 'https://inandoutliner.com';
 const only = process.argv[2] || '';
 
@@ -124,7 +127,7 @@ function plan(list) {
     const n = rss ? (perLang[p.lang] = (perLang[p.lang] ?? -1) + 1) : i; // RSS: jede Sprache (= ein Feed) hat ihre eigene Tagesfolge
     const d = new Date(start.getTime() + Math.floor(n / (CFG.perDay || 1)) * 864e5).toISOString().slice(0, 10);
     const date = `${d}T${(rss ? CFG.timeUtcRss : CFG.timeUtc)[p.lang]}`;
-    const link = `${CFG.site}${p.lang === 'de' ? '/de/' : '/'}?utm_source=pinterest&utm_medium=${rss ? 'rss' : 'social'}&utm_campaign=${p.id}&utm_content=${r.theme}`;
+    const link = `${ziel(p)}?utm_source=pinterest&utm_medium=${rss ? 'rss' : 'social'}&utm_campaign=${p.id}&utm_content=${r.theme}`;
     const img = `${CFG.site}/pins/img/${r.key}.jpg`;
     items.push({ key: r.key, lang: p.lang, date, title, description: desc, link, image: img, keywords: p.keywords });
     lines.push([q(title), q(img), q(CFG.boards[p.board][p.lang]), '', q(desc), q(link), q(date), q(p.keywords)].join(','));
