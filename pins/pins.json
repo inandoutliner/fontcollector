@@ -1,7 +1,7 @@
 {
   "_info": "Quelle für alle Pinterest-Pins. Neue Pins: Eintrag in 'pins' ergänzen, dann 'node tools/pins-bauen.js' laufen lassen (siehe pins/LIESMICH.md).",
   "site": "https://inandoutliner.com",
-  "start": "2026-12-17",
+  "start": "2026-12-02",
   "perDay": 1,
   "timeUtc": {
     "en": "19:00:00",
@@ -382,6 +382,216 @@
       "keywords": "namen plotten, plotter vorlagen kostenlos, svg generator, cricut deutsch, plotter ideen, namensschilder, vinyl plotten",
       "title2": "Plotter-Vorlage Namen: 30x30 Matte automatisch füllen – gratis",
       "description2": "Kein Verschnitt mehr: Mat Filler verteilt deine Namen in großen und kleinen Größen, bis die ganze 30 x 30 cm Matte voll ist. Eine SVG für Cricut Design Space, kostenlos, ohne Anmeldung, alle Schriften kommerziell nutzbar."
+    },
+    {
+      "id": "pantry-labels",
+      "lang": "en",
+      "board": "names",
+      "themes": [
+        "paper",
+        "dark"
+      ],
+      "kicker": "New year, new pantry",
+      "headline": "Label every jar in your pantry in one cut",
+      "sub": "Type the words, the mat fills itself. Free SVG.",
+      "names": "Flour\nSugar\nRice\nPasta\nOats\nCoffee\nTea\nSalt\nBeans\nCereal\nCocoa\nNuts",
+      "fonts": [
+        "dm-serif-display",
+        "young-serif",
+        "instrument-serif",
+        "fraunces",
+        "archivo-black",
+        "space-grotesk"
+      ],
+      "title": "Pantry Labels for Cricut – Label Every Jar in One Cut (Free SVG)",
+      "description": "Get your pantry organized for the new year: type Flour, Sugar, Rice, Pasta and everything else, pick fonts, and Mat Filler fills a 12x12 in Cricut mat with vinyl labels in many sizes. One free SVG for Design Space, no sign-up.",
+      "title2": "Pantry Organization Labels – Free Cricut Vinyl Label Generator",
+      "description2": "Matching jar labels without fiddling in Design Space: type your pantry words, choose one or several fonts and download one SVG with a full 12x12 in mat of labels in big and small sizes. Free, no sign-up, commercial-use fonts.",
+      "keywords": "pantry labels cricut, pantry organization, jar labels vinyl, kitchen labels, cricut organization ideas, free svg labels, new year organization"
+    },
+    {
+      "id": "vorrat-etiketten",
+      "lang": "de",
+      "board": "tools",
+      "themes": [
+        "paper",
+        "dark"
+      ],
+      "kicker": "Neues Jahr, neue Ordnung",
+      "headline": "Etiketten für alle Vorratsgläser in einem Schnitt",
+      "sub": "Wörter eintippen, Matte füllt sich. Gratis.",
+      "names": "Mehl\nZucker\nReis\nNudeln\nHafer\nKaffee\nTee\nSalz\nLinsen\nMüsli\nKakao\nNüsse",
+      "fonts": [
+        "dm-serif-display",
+        "young-serif",
+        "instrument-serif",
+        "fraunces",
+        "archivo-black"
+      ],
+      "title": "Vorratsgläser beschriften: Etiketten plotten – gratis SVG",
+      "description": "Ordnung in der Küche fürs neue Jahr: Mehl, Zucker, Reis, Nudeln und alles andere eintippen, Schriften wählen und die ganze 30 x 30 cm Matte mit Etiketten füllen. Eine SVG für Cricut, kostenlos, ohne Anmeldung.",
+      "title2": "Küchen-Etiketten plotten: Vorratsschrank in einem Rutsch",
+      "description2": "Einheitliche Etiketten für alle Gläser und Dosen: Wörter eintippen, eine oder mehrere Schriften wählen, eine SVG für die 30 x 30 cm Plottermatte herunterladen. Kostenlos, ohne Anmeldung.",
+      "keywords": "vorratsgläser beschriften, etiketten plotten, küche ordnung, plotter ideen, vorratsschrank, cricut etiketten, svg kostenlos"
+    },
+    {
+      "id": "toy-bin-labels",
+      "lang": "en",
+      "board": "names",
+      "themes": [
+        "lime",
+        "paper"
+      ],
+      "kicker": "Playroom tidy-up",
+      "headline": "Toy bin labels for the whole playroom",
+      "sub": "Lego, books, cars … one mat, one cut.",
+      "names": "Lego\nBooks\nCars\nDolls\nBlocks\nPuzzles\nArt\nDress up\nTrains\nBalls",
+      "fonts": [
+        "bagel-fat-one",
+        "tilt-warp",
+        "rampart-one",
+        "bungee",
+        "young-serif"
+      ],
+      "title": "Toy Bin Labels for Cricut – Playroom Organization (Free SVG)",
+      "description": "Tidy playroom, happy parents: type the bin names (Lego, Books, Cars, Dolls …), pick fun fonts and get vinyl labels for every bin on one 12x12 in Cricut mat. Free SVG, no sign-up, works on iPhone.",
+      "title2": "Playroom Organization Labels – Cut Every Toy Bin Label at Once",
+      "description2": "Label every toy bin, basket and shelf in one go. Mat Filler lays out your words in many sizes and playful fonts on one 12x12 in mat. Download a free SVG for Cricut Design Space, no account needed.",
+      "keywords": "toy bin labels, playroom organization, cricut labels, kids room ideas, toy storage labels, vinyl labels, free svg"
+    },
+    {
+      "id": "valentinstag-namen",
+      "lang": "de",
+      "board": "names",
+      "themes": [
+        "dark",
+        "lime"
+      ],
+      "kicker": "Valentinstag",
+      "headline": "Namen & Liebesworte für Valentinstag plotten",
+      "sub": "Tassen, Karten, Geschenke. Alles in einem Schnitt.",
+      "names": "Liebe\nDu & ich\nLena\nJonas\nXOXO\nFür dich",
+      "fonts": [
+        "instrument-serif",
+        "dm-serif-display",
+        "bagel-fat-one",
+        "fraunces",
+        "bodoni-moda"
+      ],
+      "title": "Valentinstag plotten: Namen & Liebesworte – gratis SVG",
+      "description": "Persönliche Valentinsgeschenke in Minuten: Namen und Wörter wie Liebe oder Du & ich eintippen, Schriften wählen und eine 30 x 30 cm Matte mit Aufklebern für Tassen, Karten und Geschenke füllen. Kostenlos, ohne Anmeldung.",
+      "title2": "Valentinsgeschenke personalisieren – Namen gratis plotten",
+      "description2": "Tasse, Glas, Karte: Überall ein Name und ein bisschen Liebe. Mat Filler verteilt deine Wörter in vielen Größen auf eine 30 x 30 cm Matte. Eine SVG für Cricut, kostenlos.",
+      "keywords": "valentinstag plotten, valentinstag geschenk, tasse personalisieren, plotter ideen, namen plotten, cricut valentinstag, svg kostenlos"
+    },
+    {
+      "id": "class-valentines",
+      "lang": "en",
+      "board": "teacher",
+      "themes": [
+        "paper",
+        "lime"
+      ],
+      "kicker": "Valentine's Day",
+      "headline": "Valentines for the whole class, names done",
+      "sub": "Every classmate's name on one mat. Free.",
+      "names": "Ava\nLiam\nMia\nNoah\nZoe\nLeo\nElla\nJack\nAria\nLuca\nNora\nEli\nIvy\nMax\nLuna\nSam\nRuby\nOwen",
+      "fonts": [
+        "bagel-fat-one",
+        "young-serif",
+        "fraunces",
+        "tilt-warp",
+        "dm-serif-display"
+      ],
+      "title": "Classroom Valentines With Names – Free Cricut SVG for the Whole Class",
+      "description": "Valentine's Day for the whole class: paste the class list, pick sweet fonts and get a name decal for every card, treat bag or mailbox on one 12x12 in Cricut mat. Free SVG, no sign-up.",
+      "title2": "Valentine Treat Bag Names for Every Classmate – Cricut SVG",
+      "description2": "Make classroom valentines personal without hours of work: type all classmates' names, choose fonts and cut every name from one sheet of vinyl. Free Mat Filler SVG for Cricut, no sign-up.",
+      "keywords": "classroom valentines, valentine cricut, valentines day kids, teacher valentine ideas, name decals, cricut valentine, free svg"
+    },
+    {
+      "id": "spielzeug-kisten",
+      "lang": "de",
+      "board": "teacher",
+      "themes": [
+        "lime",
+        "paper"
+      ],
+      "kicker": "Kinderzimmer",
+      "headline": "Etiketten für alle Spielzeugkisten",
+      "sub": "Lego, Bücher, Autos … eine Matte, ein Schnitt.",
+      "names": "Lego\nBücher\nAutos\nPuppen\nBausteine\nPuzzle\nMalen\nKostüme\nZüge\nBälle",
+      "fonts": [
+        "bagel-fat-one",
+        "tilt-warp",
+        "rampart-one",
+        "bungee",
+        "young-serif"
+      ],
+      "title": "Spielzeugkisten beschriften: Etiketten plotten – gratis SVG",
+      "description": "Aufräumen leicht gemacht: Kistennamen wie Lego, Bücher, Autos eintippen, fröhliche Schriften wählen und Etiketten für jede Kiste auf einer 30 x 30 cm Matte plotten. Kostenlos, ohne Anmeldung, auch am Handy.",
+      "title2": "Kinderzimmer-Ordnung: Etiketten für Kisten & Regale plotten",
+      "description2": "Jede Kiste, jeder Korb, jedes Regalfach bekommt sein Etikett, alles in einem Schnitt. Mat Filler verteilt die Wörter in vielen Größen auf die Matte. Gratis SVG für Cricut.",
+      "keywords": "spielzeugkisten beschriften, kinderzimmer ordnung, etiketten plotten, plotter kinder, cricut deutsch, aufbewahrung, svg kostenlos"
+    },
+    {
+      "id": "valentine-names",
+      "lang": "en",
+      "board": "names",
+      "themes": [
+        "dark",
+        "paper"
+      ],
+      "kicker": "Valentine's Day",
+      "headline": "Love, names & XOXO on one vinyl sheet",
+      "sub": "Mugs, cards, gifts. Cut them all at once.",
+      "names": "Love\nXOXO\nBe mine\nEmma\nLiam\nMine\nHugs",
+      "fonts": [
+        "instrument-serif",
+        "dm-serif-display",
+        "bagel-fat-one",
+        "fraunces",
+        "bodoni-moda"
+      ],
+      "title": "Valentine's Day Vinyl Decals – Names & Love Words for Cricut",
+      "description": "Personal Valentine's gifts in minutes: type names and words like Love, XOXO or Be mine, pick fonts and fill a 12x12 in Cricut mat with decals for mugs, cards and gift boxes. One free SVG, no sign-up.",
+      "title2": "Personalized Valentine Gifts With Cricut – Free Name Decal SVG",
+      "description2": "Mugs, tumblers, cards: put a name and a little love on everything. Mat Filler arranges your words in many sizes on one 12x12 in mat. Free SVG for Cricut Design Space, commercial-use fonts.",
+      "keywords": "valentines day cricut, valentine vinyl decals, personalized valentine gifts, xoxo svg, love svg, cricut gift ideas, free svg"
+    },
+    {
+      "id": "craft-room-labels",
+      "lang": "en",
+      "board": "tools",
+      "themes": [
+        "dark",
+        "lime"
+      ],
+      "kicker": "Craft room",
+      "headline": "Finally label your craft room stash",
+      "sub": "Vinyl, iron-on, tools … one mat, one SVG.",
+      "names": "Vinyl\nIron-on\nTools\nPaper\nGlitter\nTape\nPens\nRibbon\nScraps\nBlanks",
+      "fonts": [
+        "space-grotesk",
+        "archivo-black",
+        "syne",
+        "dm-serif-display",
+        "unbounded"
+      ],
+      "title": "Craft Room Organization Labels for Cricut – Free SVG",
+      "description": "Your craft supplies deserve labels too: type Vinyl, Iron-on, Tools, Paper and more, pick fonts and cut every drawer and bin label from one 12x12 in mat. Free Mat Filler SVG, no sign-up.",
+      "title2": "Cricut Craft Room Labels – Drawers, Bins & Shelves in One Cut",
+      "description2": "Organize your vinyl, HTV and tools in one cutting session. Mat Filler fills a 12x12 in mat with your label words in many sizes. Download one free SVG for Design Space, no account.",
+      "keywords": "craft room organization, cricut labels, craft storage, vinyl storage, craft room ideas, organization labels, free svg"
     }
-  ]
+  ],
+  "mode": "rss",
+  "timeUtcRss": {
+    "en": "14:00:00",
+    "de": "14:00:00"
+  },
+  "feeds": {
+    "en": "Free Cricut Tools & SVGs",
+    "de": "Plotter Ideen & Gratis-Tools"
+  }
 }
