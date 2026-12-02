@@ -11,13 +11,17 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://inandoutliner.com/icon-512.png">
 <link rel="canonical" href="https://inandoutliner.com/">
+<link rel="alternate" hreflang="en" href="https://inandoutliner.com/">
+<link rel="alternate" hreflang="de" href="https://inandoutliner.com/de/">
+<link rel="alternate" hreflang="x-default" href="https://inandoutliner.com/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Mat Filler", "url": "https://inandoutliner.com/", "description": "Free name tag generator for Cricut: fills a 12 x 12 in mat with names in many fonts and sizes and exports one SVG.", "applicationCategory": "DesignApplication", "operatingSystem": "Any (web browser)", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "In and Out Liner", "url": "https://inandoutliner.com/"}}</script>
 <script>/* Alte Adresse auf GitHub Pages: auf die eigene Domain umleiten (Hash wie #namensschilder bleibt) */
 if (location.hostname.endsWith('github.io')) location.replace('https://inandoutliner.com/' + location.hash);</script>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Fonts">
+<meta name="apple-mobile-web-app-title" content="Mat Filler">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="theme-color" content="#0b0b0b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -52,9 +56,15 @@ nav a[aria-current="page"] { background: var(--fg); color: var(--bg); }
 .unit button { border: 0; background: var(--tint); color: var(--fg); padding: 6px 10px; cursor: pointer; font: inherit; }
 .unit button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
 .thanks a { color: var(--fg); }
+.lang { text-decoration: none; background: var(--tint); padding: 6px 10px; }
+.lang:hover { background: rgba(206, 228, 159, .22); }
+.faq { border-top: 1px solid var(--line); padding: 30px 20px 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 22px 28px; }
+.faq h2 { grid-column: 1 / -1; margin: 0; font: 800 clamp(24px, 3.4vw, 40px)/.95 var(--sans); letter-spacing: -.03em; text-transform: uppercase; }
+.faq h3 { margin: 0 0 6px; font: 700 16px/1.25 var(--sans); }
+.faq p { margin: 0; color: var(--dim); max-width: 60ch; }
 
 .hero { min-height: 62vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 40px 20px 30px; }
-.hero h1 { margin: 0; font: 800 clamp(48px, 10.5vw, 168px)/.84 var(--sans); letter-spacing: -.045em; text-transform: uppercase; }
+.hero h2 { margin: 0; font: 800 clamp(48px, 10.5vw, 168px)/.84 var(--sans); letter-spacing: -.045em; text-transform: uppercase; }
 .hero p { margin: 26px 0 0; }
 
 .tools { position: sticky; top: 50px; z-index: 4; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; padding: 12px 20px; background: rgba(11, 11, 11, .92); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
@@ -68,7 +78,7 @@ nav a[aria-current="page"] { background: var(--fg); color: var(--bg); }
 .count { margin-left: auto; color: var(--dim); }
 
 .intro { padding: 26px 20px 8px; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: baseline; }
-.intro h2 { margin: 0; font: 800 clamp(30px, 5vw, 64px)/.9 var(--sans); letter-spacing: -.04em; text-transform: uppercase; }
+.intro h1, .intro h2 { margin: 0; font: 800 clamp(30px, 5vw, 64px)/.9 var(--sans); letter-spacing: -.04em; text-transform: uppercase; }
 .intro p { margin: 0; max-width: 520px; color: var(--dim); }
 
 ol.list { list-style: none; margin: 0; padding: 0 20px 40px; }
@@ -183,11 +193,11 @@ footer { border-top: 1px solid var(--line); padding: 22px 20px 30px; display: fl
     <a href="#gemerkt" data-view="gemerkt"><span>Gemerkt</span><span id="nG">(00)</span></a>
     <a href="#lizenzen" data-view="lizenzen"><span>Lizenzen</span><span></span></a>
   </nav>
-  <div class="hr"><div class="unit mono" role="group" aria-label="Units"><button type="button" data-unit="in">in</button><button type="button" data-unit="cm">cm</button></div><a class="kofi mono" href="https://ko-fi.com/inandoutliner" target="_blank" rel="noopener">Support ♥</a></div>
+  <div class="hr"><div class="unit mono" role="group" aria-label="Units"><button type="button" data-unit="in">in</button><button type="button" data-unit="cm">cm</button></div><a class="lang mono" href="https://inandoutliner.com/de/" hreflang="de" lang="de" title="Deutsche Version">DE</a><a class="kofi mono" href="https://ko-fi.com/inandoutliner" target="_blank" rel="noopener">Support ♥</a></div>
 </header>
 
 <section class="hero" id="hero">
-  <h1>Frei zu haben.<br>Frei zu nutzen.</h1>
+  <h2>Frei zu haben.<br>Frei zu nutzen.</h2>
   <p class="mono">Kommerziell nutzbare Schriften — geprüft, sortiert, gesammelt</p>
 </section>
 
@@ -200,7 +210,7 @@ footer { border-top: 1px solid var(--line); padding: 22px 20px 30px; display: fl
 <main id="main"></main>
 
 <section id="nsView" hidden>
-  <div class="intro"><h2>Name tags</h2><p>Type your names and pick a few fonts. Every name lands on the 12 × 12 in mat at least once, and repeats in many sizes until the sheet is full. Download one SVG and cut it on your Cricut. Free, no sign-up, and every built-in font is licensed for commercial use.</p></div>
+  <div class="intro"><h1>Name tags</h1><p>Type your names and pick a few fonts. Every name lands on the 12 × 12 in mat at least once, and repeats in many sizes until the sheet is full. Download one SVG and cut it on your Cricut. Free, no sign-up, and every built-in font is licensed for commercial use.</p></div>
   <div class="ns">
     <div class="ns-names">
         <h3 class="mono"><label for="nsNames">1 · Names, one per line</label><span id="nsCount">0</span></h3>
@@ -269,6 +279,15 @@ footer { border-top: 1px solid var(--line); padding: 22px 20px 30px; display: fl
       </ol>
     </div>
   </div>
+  <section class="faq" aria-labelledby="faqT">
+    <h2 id="faqT">Name stickers for Cricut, made easy</h2>
+    <div><h3>What does Mat Filler do?</h3><p>It is a free name tag generator for cutting machines. You type a list of names, pick fonts, and it packs a 12 × 12 in mat full of name labels in different sizes, so no vinyl goes to waste. Great for school supplies, water bottles, lunch boxes, party favors and classroom labels.</p></div>
+    <div><h3>How do I get the names into Cricut Design Space?</h3><p>Download the SVG, then in Design Space choose Upload, pick the file and add it to the canvas. It comes in at exactly 12 × 12 in as one layer. Select all, Attach, then Make It on a 12 × 12 in mat with vinyl.</p></div>
+    <div><h3>Can I sell what I make?</h3><p>Yes. All built-in fonts are Google Fonts under the SIL Open Font License, which allows commercial use. If you upload your own fonts, check their license first.</p></div>
+    <div><h3>Does it cost anything?</h3><p>No. Mat Filler is free, needs no account and works in the browser on computer, iPad and iPhone. Your names and fonts stay on your device. If it saves you time, you can buy me a coffee on Ko-fi.</p></div>
+    <div><h3>What is the weeding box?</h3><p>An optional frame cut around each name. It makes weeding much faster because you can peel the vinyl between the tags in one go. Untick “Weeding box” if you only want the letters.</p></div>
+    <div><h3>Does it work with Silhouette or Brother?</h3><p>The SVG is a plain vector file with one black path, so any cutting software that imports SVG can use it, for example Silhouette Studio (Designer Edition), Brother CanvasWorkspace or Sure Cuts A Lot.</p></div>
+  </section>
 </section>
 
 <footer class="mono">
@@ -280,6 +299,9 @@ footer { border-top: 1px solid var(--line); padding: 22px 20px 30px; display: fl
 <script src="https://cdn.jsdelivr.net/npm/clipper-lib@6.4.2/clipper.js"></script>
 <script>
 'use strict';
+// Sprache: index.html ist englisch, de/index.html (erzeugt mit tools/seiten-bauen.py) setzt lang="de"
+const DE = document.documentElement.lang === 'de';
+const tr = (en, de) => (DE ? de : en);
 const GF = (n) => 'https://fonts.google.com/specimen/' + n.replace(/ /g, '+');
 const FS = (s) => 'https://www.fontshare.com/fonts/' + s;
 const CATS = [['all', 'Alle'], ['g', 'Grotesk'], ['s', 'Serif'], ['d', 'Display'], ['m', 'Mono'], ['x', 'Experimentell']];
@@ -405,7 +427,7 @@ const NS = (() => {
   const MAT = 12, MARGIN = 0.25, AREA = MAT - 2 * MARGIN, U = 100; // Export-Einheit: 1/100 Zoll
   const MAXSEL = 20, MAXNAMES = 150, POOLMIN = 160;
   const CUTFONTS = GOOGLE.filter((f) => CUT[f.id]);
-  const DEF = { names: 'Emma\nLiam\nMia', unit: /^de/i.test(navigator.language || '') ? 'cm' : 'in', sel: ['bagel-fat-one', 'dm-serif-display', 'unbounded', 'young-serif', 'tilt-warp', 'instrument-serif', 'syne', 'fraunces'], box: true, pad: 0.08, gap: 0.12, min: 0.45, max: 3, seed: 0 };
+  const DEF = { names: 'Emma\nLiam\nMia', unit: DE || /^de/i.test(navigator.language || '') ? 'cm' : 'in', sel: ['bagel-fat-one', 'dm-serif-display', 'unbounded', 'young-serif', 'tilt-warp', 'instrument-serif', 'syne', 'fraunces'], box: true, pad: 0.08, gap: 0.12, min: 0.45, max: 3, seed: 0 };
   const KEYS = Object.keys(DEF);
   const S = Object.assign({}, DEF, ls.get('ns2', {}));
   const own = new Map(); // id -> {n, fam, buf, sys}
@@ -413,7 +435,7 @@ const NS = (() => {
   let opened = false, layout = null, dbRef = null, tRun = 0, tSave = 0, findQ = '';
   const fmtIn = (v) => v.toFixed(2).replace('.', ',') + '″';
   const fmtCm = (v) => (v * 2.54).toFixed(1).replace('.', ',') + ' cm';
-  const fmtLen = (v) => S.unit === 'cm' ? (v * 2.54).toFixed(1) + ' cm' : v.toFixed(2) + ' in';
+  const fmtLen = (v) => { const t = S.unit === 'cm' ? (v * 2.54).toFixed(1) + ' cm' : v.toFixed(2) + ' in'; return DE ? t.replace('.', ',') : t; };
   const slug = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const names = () => S.names.split(/\r?\n/).map((x) => x.trim()).filter(Boolean).slice(0, MAXNAMES);
   const selected = () => S.sel.filter((id) => CUT[id] || own.has(id));
@@ -450,7 +472,7 @@ const NS = (() => {
   async function loadOwn() { for (const [k, v] of await idbAll()) { if (!v || !v.buf) continue; own.set(k, { n: v.n, fam: v.fam || v.n, buf: v.buf, sys: isMac(v.fam || v.n) }); face(k, v.buf); } }
   async function addFiles(files) {
     const msg = $('#nsUpMsg'); let ok = 0, skip = 0, fail = 0; const add = [];
-    msg.textContent = 'Reading ' + files.length + ' files …';
+    msg.textContent = tr('Reading ' + files.length + ' files …', files.length + ' Dateien werden gelesen …');
     for (const file of files) {
       if (!/\.(ttf|otf|woff)$/i.test(file.name)) { skip++; continue; }
       try {
@@ -463,9 +485,9 @@ const NS = (() => {
       } catch (e) { fail++; }
     }
     await idbTx((s) => add.forEach(([k, v]) => s.put(v, k)));
-    const parts = [ok + ' font' + (ok === 1 ? '' : 's') + ' added'];
-    if (skip) parts.push(skip + ' other files skipped (e.g. TTC, WOFF2)');
-    if (fail) parts.push(fail + ' unreadable');
+    const parts = [tr(ok + ' font' + (ok === 1 ? '' : 's') + ' added', ok + (ok === 1 ? ' Schrift' : ' Schriften') + ' hinzugefügt')];
+    if (skip) parts.push(tr(skip + ' other files skipped (e.g. TTC, WOFF2)', skip + ' andere Dateien übersprungen (z. B. TTC, WOFF2)'));
+    if (fail) parts.push(tr(fail + ' unreadable', fail + ' nicht lesbar'));
     msg.textContent = parts.join(', ') + '.';
     drawOwn(); drawFonts();
   }
@@ -474,7 +496,7 @@ const NS = (() => {
     ids.forEach((id) => { own.delete(id); fontCache.delete(id); marked.delete(id); });
     await idbTx((s) => ids.forEach((k) => s.delete(k)));
     S.sel = selected(); save();
-    $('#nsUpMsg').textContent = ids.length + ' font' + (ids.length === 1 ? '' : 's') + ' removed.';
+    $('#nsUpMsg').textContent = tr(ids.length + ' font' + (ids.length === 1 ? '' : 's') + ' removed.', ids.length + (ids.length === 1 ? ' Schrift' : ' Schriften') + ' entfernt.');
     drawOwn(); drawFonts(); schedule();
   }
   // Ordner per Drag & Drop rekursiv lesen
@@ -577,7 +599,7 @@ const NS = (() => {
 
   async function run() {
     const list = names(), sel = selected();
-    $('#nsCount').textContent = list.length + (list.length === 1 ? ' name' : ' names');
+    $('#nsCount').textContent = list.length + (list.length === 1 ? tr(' name', ' Name') : tr(' names', ' Namen'));
     if (!list.length || !sel.length) { layout = null; draw(); return; }
     $('#nsBusy').hidden = false;
     const fonts = await Promise.all(sel.map((id) => getFont(id).catch(() => null)));
@@ -615,15 +637,15 @@ const NS = (() => {
       <g fill="#cee49f" fill-rule="evenodd">${tags}</g></svg>`);
     const n = layout ? layout.length : 0, warn = $('#nsWarn');
     $('#nsS1').textContent = pad(n); $('#nsExport').disabled = !n;
-    if (!n) { ['#nsS2', '#nsS3', '#nsS4'].forEach((s) => ($(s).textContent = '–')); warn.hidden = false; warn.className = 'note mono'; warn.textContent = !names().length ? 'Type at least one name.' : !selected().length ? 'Pick at least one font.' : 'Loading fonts …'; return; }
+    if (!n) { ['#nsS2', '#nsS3', '#nsS4'].forEach((s) => ($(s).textContent = '–')); warn.hidden = false; warn.className = 'note mono'; warn.textContent = !names().length ? tr('Type at least one name.', 'Mindestens einen Namen eintippen.') : !selected().length ? tr('Pick at least one font.', 'Mindestens eine Schrift wählen.') : tr('Loading fonts …', 'Schriften werden geladen …'); return; }
     const used = layout.reduce((s, it) => s + it.bw * it.bh, 0), lo = Math.min(...layout.map((it) => it.th)), hi = Math.max(...layout.map((it) => it.th));
     $('#nsS2').textContent = Math.round(used / (AREA * AREA) * 100) + ' %';
     $('#nsS3').textContent = fmtLen(lo); $('#nsS4').textContent = fmtLen(hi);
     const msgs = [];
     const extra = S.names.split(/\r?\n/).map((x) => x.trim()).filter(Boolean).length - MAXNAMES;
-    if (extra > 0) msgs.push(`Only the first ${MAXNAMES} names are used.`);
-    if (layout.missing > 0) msgs.push(`${layout.missing} ${layout.missing === 1 ? 'name does' : 'names do'} not fit on the mat. Lower “Smallest letter height” or “Largest letter height”, or split the names across two sheets.`);
-    if (lo < 0.3) msgs.push(`Smallest text is only ${fmtLen(lo)} tall, which is hard to weed.`);
+    if (extra > 0) msgs.push(tr(`Only the first ${MAXNAMES} names are used.`, `Nur die ersten ${MAXNAMES} Namen werden verwendet.`));
+    if (layout.missing > 0) msgs.push(tr(`${layout.missing} ${layout.missing === 1 ? 'name does' : 'names do'} not fit on the mat. Lower “Smallest letter height” or “Largest letter height”, or split the names across two sheets.`, `${layout.missing} ${layout.missing === 1 ? 'Name passt' : 'Namen passen'} nicht auf die Matte. „Kleinste Buchstabenhöhe“ oder „Größte Buchstabenhöhe“ verringern oder die Namen auf zwei Bögen verteilen.`));
+    if (lo < 0.3) msgs.push(tr(`Smallest text is only ${fmtLen(lo)} tall, which is hard to weed.`, `Die kleinste Schrift ist nur ${fmtLen(lo)} hoch, das lässt sich schwer entgittern.`));
     warn.hidden = !msgs.length; warn.className = 'note mono warn'; warn.textContent = msgs.join(' ');
   }
   // Export: genau ein Pfad mit fill-rule evenodd, Rahmen und Buchstaben zusammen (wie die Vorschau).
@@ -641,48 +663,48 @@ const NS = (() => {
     if (!window.claude && touch() && navigator.canShare) {
       const file = new File([svg], name, { type: 'image/svg+xml' });
       if (navigator.canShare({ files: [file] })) {
-        try { await navigator.share({ files: [file], title: name }); btn.textContent = 'Shared'; }
-        catch (e) { btn.textContent = e && e.name === 'AbortError' ? 'Cancelled' : 'Sharing not possible'; }
+        try { await navigator.share({ files: [file], title: name }); btn.textContent = tr('Shared', 'Geteilt'); }
+        catch (e) { btn.textContent = e && e.name === 'AbortError' ? tr('Cancelled', 'Abgebrochen') : tr('Sharing not possible', 'Teilen nicht möglich'); }
         setTimeout(label, 2200); return;
       }
     }
     let dl = null; try { dl = window.claude && claude.use ? await claude.use('downloads') : null; } catch (e) { dl = null; }
     if (dl) {
-      try { await dl.save({ filename: name, data: new Blob([svg], { type: 'image/svg+xml' }) }); btn.textContent = 'Saved'; }
-      catch (e) { btn.textContent = e && e.code === 'declined' ? 'Cancelled' : 'Saving failed'; }
+      try { await dl.save({ filename: name, data: new Blob([svg], { type: 'image/svg+xml' }) }); btn.textContent = tr('Saved', 'Gespeichert'); }
+      catch (e) { btn.textContent = e && e.code === 'declined' ? tr('Cancelled', 'Abgebrochen') : tr('Saving failed', 'Speichern fehlgeschlagen'); }
     } else {
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' })); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-      btn.textContent = 'Saved';
+      btn.textContent = tr('Saved', 'Gespeichert');
     }
     setTimeout(label, 2200);
   }
-  function label() { $('#nsExport').textContent = !window.claude && touch() && navigator.canShare ? 'Share SVG for Cricut' : 'Download SVG for Cricut'; }
+  function label() { $('#nsExport').textContent = !window.claude && touch() && navigator.canShare ? tr('Share SVG for Cricut', 'SVG für Cricut teilen') : tr('Download SVG for Cricut', 'SVG für Cricut herunterladen'); }
 
   // --- Oberfläche
-  const GRP = { own: 'Your own', g: 'Sans', s: 'Serif', d: 'Display', m: 'Mono', x: 'Experimental' };
+  const GRP = { own: tr('Your own', 'Eigene'), g: 'Sans', s: 'Serif', d: 'Display', m: 'Mono', x: tr('Experimental', 'Experimentell') };
   // Zwei Felder: 1 Ausgewählt (in Reihenfolge), 2 Schriftsuche (alle übrigen). Doppelklick verschiebt.
   const allFonts = () => [...[...own.entries()].filter(([, o]) => !o.sys).map(([id, o]) => ({ id, n: o.n, c: 'own' })), ...CUTFONTS.map((f) => ({ id: f.id, n: f.n, c: f.c }))];
   function fontBtn(f) {
     const fam = f.c === 'own' ? `'ns-${esc(f.id)}'` : `'${esc(f.n)}'`;
-    return `<button type="button" role="option" data-ns="${esc(f.id)}"><span class="fn" style="font-family:${fam}, var(--sans);font-weight:${CUT[f.id] || 400}">${esc(f.n)}</span><span class="fm">${f.c === 'own' ? 'own file' : GRP[f.c] + ' · ' + (CUT[f.id] === 700 ? 'Bold' : 'Regular')}</span></button>`;
+    return `<button type="button" role="option" data-ns="${esc(f.id)}"><span class="fn" style="font-family:${fam}, var(--sans);font-weight:${CUT[f.id] || 400}">${esc(f.n)}</span><span class="fm">${f.c === 'own' ? tr('own file', 'eigene Datei') : GRP[f.c] + ' · ' + (CUT[f.id] === 700 ? 'Bold' : 'Regular')}</span></button>`;
   }
   function drawFonts() {
     const selIds = selected(), sel = new Set(selIds), q = findQ.toLowerCase(), all = allFonts(), byId = new Map(all.map((f) => [f.id, f]));
     const rest = all.filter((f) => !sel.has(f.id) && (!q || f.n.toLowerCase().includes(q)));
     $('#nsSelCount').textContent = pad(sel.size) + ' / ' + MAXSEL;
     $('#nsAvail').textContent = pad(rest.length);
-    $('#nsSel').innerHTML = selIds.map((id) => byId.get(id)).filter(Boolean).map(fontBtn).join('') || '<div class="grp mono">Empty. Tap a font below to add it.</div>';
+    $('#nsSel').innerHTML = selIds.map((id) => byId.get(id)).filter(Boolean).map(fontBtn).join('') || `<div class="grp mono">${tr('Empty. Tap a font below to add it.', 'Leer. Unten auf eine Schrift tippen, um sie hinzuzufügen.')}</div>`;
     $('#nsFonts').innerHTML = Object.keys(GRP).map((c) => {
       const l = rest.filter((f) => f.c === c); if (!l.length) return '';
       return `<div class="grp mono">${GRP[c]}</div>` + l.map(fontBtn).join('');
-    }).join('') || '<div class="grp mono">No font found.</div>';
+    }).join('') || `<div class="grp mono">${tr('No font found.', 'Keine Schrift gefunden.')}</div>`;
   }
   function moveFont(id) {
     const i = S.sel.indexOf(id), msg = $('#nsPickMsg');
     if (i >= 0) S.sel.splice(i, 1);
-    else if (selected().length >= MAXSEL) { msg.textContent = 'Already 20 fonts. Tap one above to remove it first.'; msg.className = 'note mono warn'; return; }
+    else if (selected().length >= MAXSEL) { msg.textContent = tr('Already 20 fonts. Tap one above to remove it first.', 'Schon 20 Schriften. Erst oben eine antippen, um sie zu entfernen.'); msg.className = 'note mono warn'; return; }
     else S.sel.push(id);
-    msg.className = 'note mono'; msg.textContent = 'Tap a font to add it. Tap it again to remove it.';
+    msg.className = 'note mono'; msg.textContent = tr('Tap a font to add it. Tap it again to remove it.', 'Schrift antippen zum Hinzufügen, nochmal antippen zum Entfernen.');
     S.sel = selected(); save(); drawFonts(); schedule();
   }
   function drawOwn() {
@@ -690,10 +712,10 @@ const NS = (() => {
     const sys = l.filter(([, o]) => o.sys).length;
     $('#nsOwnCount').textContent = pad(l.length);
     $('#nsOwn').hidden = !l.length;
-    $('#nsDelSys').textContent = 'Remove Mac system fonts (' + sys + ')'; $('#nsDelSys').disabled = !sys;
-    $('#nsDelMarked').textContent = 'Delete selected' + (marked.size ? ' (' + marked.size + ')' : ''); $('#nsDelMarked').disabled = !marked.size;
-    $('#nsMarkAll').textContent = marked.size && marked.size === l.length ? 'Deselect all' : 'Select all';
-    $('#nsOwnList').innerHTML = l.map(([id, o]) => `<li><label><input type="checkbox" data-own="${esc(id)}"${marked.has(id) ? ' checked' : ''}><span class="on" style="font-family:'ns-${esc(id)}', var(--sans)">${esc(o.n)}</span>${o.sys ? '<span class="sys">Mac system</span>' : ''}</label></li>`).join('');
+    $('#nsDelSys').textContent = tr('Remove Mac system fonts', 'Mac-Systemschriften entfernen') + ' (' + sys + ')'; $('#nsDelSys').disabled = !sys;
+    $('#nsDelMarked').textContent = tr('Delete selected', 'Markierte löschen') + (marked.size ? ' (' + marked.size + ')' : ''); $('#nsDelMarked').disabled = !marked.size;
+    $('#nsMarkAll').textContent = marked.size && marked.size === l.length ? tr('Deselect all', 'Keine markieren') : tr('Select all', 'Alle markieren');
+    $('#nsOwnList').innerHTML = l.map(([id, o]) => `<li><label><input type="checkbox" data-own="${esc(id)}"${marked.has(id) ? ' checked' : ''}><span class="on" style="font-family:'ns-${esc(id)}', var(--sans)">${esc(o.n)}</span>${o.sys ? `<span class="sys">${tr('Mac system', 'Mac-System')}</span>` : ''}</label></li>`).join('');
   }
   function syncInputs() {
     $('#nsNames').value = S.names; $('#nsBox').checked = S.box;
@@ -736,7 +758,7 @@ const NS = (() => {
   }
   async function open() {
     if (opened) return; opened = true;
-    if (!window.opentype || !window.ClipperLib) { $('#nsBusy').textContent = 'Could not load the tools. Please reload the page.'; return; }
+    if (!window.opentype || !window.ClipperLib) { $('#nsBusy').textContent = tr('Could not load the tools. Please reload the page.', 'Die Werkzeuge konnten nicht laden. Bitte die Seite neu laden.'); return; }
     syncInputs(); wire(); label(); drawFonts(); draw();
     await loadOwn(); drawOwn(); drawFonts(); run();
   }
