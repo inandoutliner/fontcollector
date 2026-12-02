@@ -103,7 +103,7 @@ h1 { font-weight: 700; font-size: 104px; line-height: .98; letter-spacing: -.035
 // Reihenfolge: erst jedes Motiv in seinem ersten Thema, dann im zweiten usw. (gleiche Motive weit auseinander)
 function rows() {
   const out = [], max = Math.max(...CFG.pins.map((p) => p.themes.length));
-  for (let k = 0; k < max; k++) for (const p of CFG.pins) if (p.themes[k]) out.push({ pin: p, theme: p.themes[k], key: `${p.id}-${p.themes[k]}` });
+  for (let k = 0; k < max; k++) for (const p of CFG.pins) if (p.themes[k]) out.push({ pin: p, theme: p.themes[k], key: `${p.id}-${p.themes[k]}`, k });
   return out;
 }
 
@@ -113,11 +113,13 @@ function csv(list) {
   const tomorrow = new Date(Date.now() + 864e5).toISOString().slice(0, 10);
   const start = new Date((CFG.start > tomorrow ? CFG.start : tomorrow) + 'T00:00:00Z');
   const q = (s) => '"' + String(s).replace(/"/g, '""') + '"';
+  const seen = new Set();
   const lines = [['Title', 'Media URL', 'Pinterest board', 'Thumbnail', 'Description', 'Link', 'Publish date', 'Keywords'].join(',')];
   todo.forEach((r, i) => {
-    const p = r.pin, d = new Date(start.getTime() + Math.floor(i / (CFG.perDay || 1)) * 864e5).toISOString().slice(0, 10);
+    const tt = (r.k && r.pin.title2) || r.pin.title; if (seen.has(tt)) throw new Error('Titel doppelt (Pinterest lehnt das ab): ' + tt); seen.add(tt);
+    const p = r.pin, title = (r.k && p.title2) || p.title, desc = (r.k && p.description2) || p.description, d = new Date(start.getTime() + Math.floor(i / (CFG.perDay || 1)) * 864e5).toISOString().slice(0, 10);
     const link = `${CFG.site}${p.lang === 'de' ? '/de/' : '/'}?utm_source=pinterest&utm_medium=social&utm_campaign=${p.id}&utm_content=${r.theme}`;
-    lines.push([q(p.title.slice(0, 100)), q(`${CFG.site}/pins/img/${r.key}.jpg`), q(CFG.boards[p.board][p.lang]), '', q(p.description.slice(0, 500)), q(link), q(`${d}T${CFG.timeUtc[p.lang]}`), q(p.keywords)].join(','));
+    lines.push([q(title.slice(0, 100)), q(`${CFG.site}/pins/img/${r.key}.jpg`), q(CFG.boards[p.board][p.lang]), '', q(desc.slice(0, 500)), q(link), q(`${d}T${CFG.timeUtc[p.lang]}`), q(p.keywords)].join(','));
   });
   fs.writeFileSync(path.join(ROOT, 'pins/pinterest.csv'), lines.join('\n') + '\n');
   return todo.length;

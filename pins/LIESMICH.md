@@ -21,4 +21,5 @@ Alles für die Pins von inandoutliner.com. Die Bilder liegen online unter `https
 - Max. 200 Pins pro CSV, Upload nur am Computer (Browser).
 - Publish date: `2026-12-04T19:00:00` = UTC. Leer = sofort. Fehlerhaftes Datum = Pin wird nicht veröffentlicht.
 - Fehlende Boards legt Pinterest beim Upload selbst an.
+- Jeder Titel darf in einer CSV nur einmal vorkommen (sonst „Mehrere Zeilen mit dem gleichen Titel“). Zweitvarianten nutzen deshalb `title2`/`description2`.
 - API: Testzugang erstellt nur private Pins; öffentlich erst mit „Standard access“ (Antrag mit Demo-Video). Deshalb CSV.
