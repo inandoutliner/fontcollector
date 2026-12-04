@@ -69,6 +69,8 @@ nav a[aria-current="page"] { background: var(--fg); color: var(--bg); }
 .ideas a:hover, .ideas a[aria-current="page"] { background: var(--fg); color: var(--bg); }
 .faq h3 { margin: 0 0 6px; font: 700 16px/1.25 var(--sans); }
 .faq p { margin: 0; color: var(--dim); max-width: 60ch; }
+.faq ol { grid-column: 1 / -1; margin: 0; padding-left: 1.3em; color: var(--dim); max-width: 70ch; display: grid; gap: 8px; }
+.faq ol li::marker { color: var(--fg); font-weight: 700; }
 
 .hero { min-height: 62vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 40px 20px 30px; }
 .hero h2 { margin: 0; font: 800 clamp(48px, 10.5vw, 168px)/.84 var(--sans); letter-spacing: -.045em; text-transform: uppercase; }
@@ -189,6 +191,7 @@ footer { border-top: 1px solid var(--line); padding: 22px 20px 30px; display: fl
 @media (pointer: fine) { .touch-only { display: none !important; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "Which vinyl is dishwasher safe?", "acceptedAnswer": {"@type": "Answer", "text": "Permanent adhesive vinyl like Oracal 651 is the usual choice. Hand washing keeps it looking new the longest, even if the cup itself is dishwasher safe."}}, {"@type": "Question", "name": "What size works on a tumbler?", "acceptedAnswer": {"@type": "Answer", "text": "Most tumblers take names 1 to 2 inches tall, kids’ bottles less. The mat has many sizes, so just pick the one that fits each cup."}}, {"@type": "Question", "name": "Can I make one name in several fonts?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Type one name and pick several fonts, the mat fills with that name in every font and size so you can try which looks best."}}]}</script>
 </head>
 <body>
 <header>
@@ -286,7 +289,12 @@ footer { border-top: 1px solid var(--line); padding: 22px 20px 30px; display: fl
       </ol>
     </div>
   </div>
-  <section class="ideas mono" aria-label="Ideas"><!--THEMEN--><h2>More ideas</h2><a href="https://inandoutliner.com/">Name tags</a><a href="https://inandoutliner.com/classroom-name-labels/">Classroom labels</a><a href="https://inandoutliner.com/pantry-labels/">Pantry labels</a><a href="https://inandoutliner.com/wedding-place-cards/">Wedding place cards</a><a href="https://inandoutliner.com/christmas-stocking-names/">Christmas stockings</a><a href="https://inandoutliner.com/toy-bin-labels/">Toy bin labels</a><a href="https://inandoutliner.com/party-favor-names/">Party favors</a><a href="https://inandoutliner.com/valentines-day-names/">Valentine&#x27;s Day</a><a href="https://inandoutliner.com/craft-room-labels/">Craft room labels</a><a href="https://inandoutliner.com/tumbler-name-decals/" aria-current="page">Tumbler names</a><!--/THEMEN--></section>
+  <section class="ideas mono" aria-label="Ideas"><!--THEMEN--><h2>More ideas</h2><a href="https://inandoutliner.com/">Name tags</a><a href="https://inandoutliner.com/classroom-name-labels/">Classroom labels</a><a href="https://inandoutliner.com/pantry-labels/">Pantry labels</a><a href="https://inandoutliner.com/wedding-place-cards/">Wedding place cards</a><a href="https://inandoutliner.com/christmas-stocking-names/">Christmas stockings</a><a href="https://inandoutliner.com/toy-bin-labels/">Toy bin labels</a><a href="https://inandoutliner.com/party-favor-names/">Party favors</a><a href="https://inandoutliner.com/valentines-day-names/">Valentine&#x27;s Day</a><a href="https://inandoutliner.com/craft-room-labels/">Craft room labels</a><a href="https://inandoutliner.com/tumbler-name-decals/" aria-current="page">Tumbler names</a><a href="https://inandoutliner.com/gift-tag-names/">Gift tags</a><a href="https://inandoutliner.com/easter-basket-names/">Easter baskets</a><!--/THEMEN--></section>
+  <section class="faq" aria-labelledby="themaT">
+    <h2 id="themaT">How to cut tumbler and water bottle names with Cricut</h2>
+    <ol><li>Type the names for every cup, tumbler and bottle, one per line.</li><li>Pick a few fonts so everyone can choose their favorite.</li><li>Download the SVG, then in Design Space choose Upload, add it to the canvas, select all, Attach and Make It on a 12 × 12 in mat with vinyl.</li></ol>
+    <div><h3>Which vinyl is dishwasher safe?</h3><p>Permanent adhesive vinyl like Oracal 651 is the usual choice. Hand washing keeps it looking new the longest, even if the cup itself is dishwasher safe.</p></div><div><h3>What size works on a tumbler?</h3><p>Most tumblers take names 1 to 2 inches tall, kids’ bottles less. The mat has many sizes, so just pick the one that fits each cup.</p></div><div><h3>Can I make one name in several fonts?</h3><p>Yes. Type one name and pick several fonts, the mat fills with that name in every font and size so you can try which looks best.</p></div>
+  </section>
   <section class="faq" aria-labelledby="faqT">
     <h2 id="faqT">Name stickers for Cricut, made easy</h2>
     <div><h3>What does Mat Filler do?</h3><p>It is a free name tag generator for cutting machines. You type a list of names, pick fonts, and it packs a 12 × 12 in mat full of name labels in different sizes, so no vinyl goes to waste. Great for school supplies, water bottles, lunch boxes, party favors and classroom labels.</p></div>

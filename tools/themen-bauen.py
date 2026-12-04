@@ -89,8 +89,25 @@ def seite(src, t):
     s = ersetze(s, r'<div class="intro"><h1>.*?</h1><p>.*?</p></div>', f'<div class="intro"><h1>{e(t["h1"])}</h1><p>{e(t["intro"])}</p></div>', 'Überschrift')
     preset = json.dumps({'names': t['names'], 'sel': t['fonts']}, ensure_ascii=False)
     s = ersetze(s, r'<script src="https://cdnjs\.cloudflare\.com/ajax/libs/opentype', '<script>window.MF_PRESET = ' + preset + ';</script>\n<script src="https://cdnjs.cloudflare.com/ajax/libs/opentype', 'Skript-Einstieg')
+    s = ersetze(s, r'<section class="faq" aria-labelledby="faqT">', thema_block(t) + '\n  <section class="faq" aria-labelledby="faqT">', 'FAQ-Block')
+    s = ersetze(s, r'</head>', faq_ld(t) + '\n</head>', '</head>')
     s = setze_ideen(s, t['lang'], u)
     return s.replace('<!DOCTYPE html>\n', '<!DOCTYPE html>\n' + KOPF, 1).replace('<!-- Automatisch erzeugt aus index.html mit tools/seiten-bauen.py. Nicht von Hand ändern. -->\n', '')
+
+
+def thema_block(t):
+    """Eigener Text pro Thema: Anleitung in 3 Schritten + Fragen und Antworten (gegen doppelte Inhalte)."""
+    e = html.escape
+    steps = ''.join(f'<li>{e(x)}</li>' for x in t['steps'])
+    faq = ''.join(f'<div><h3>{e(q)}</h3><p>{e(a)}</p></div>' for q, a in t['faq'])
+    return (f'<section class="faq" aria-labelledby="themaT">\n    <h2 id="themaT">{e(t["howto"])}</h2>\n'
+            f'    <ol>{steps}</ol>\n    {faq}\n  </section>')
+
+
+def faq_ld(t):
+    data = {'@context': 'https://schema.org', '@type': 'FAQPage', 'inLanguage': t['lang'],
+            'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in t['faq']]}
+    return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace('</', '<\\/') + '</script>'
 
 
 def sitemap():

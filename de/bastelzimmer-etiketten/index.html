@@ -70,6 +70,8 @@ nav a[aria-current="page"] { background: var(--fg); color: var(--bg); }
 .ideas a:hover, .ideas a[aria-current="page"] { background: var(--fg); color: var(--bg); }
 .faq h3 { margin: 0 0 6px; font: 700 16px/1.25 var(--sans); }
 .faq p { margin: 0; color: var(--dim); max-width: 60ch; }
+.faq ol { grid-column: 1 / -1; margin: 0; padding-left: 1.3em; color: var(--dim); max-width: 70ch; display: grid; gap: 8px; }
+.faq ol li::marker { color: var(--fg); font-weight: 700; }
 
 .hero { min-height: 62vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 40px 20px 30px; }
 .hero h2 { margin: 0; font: 800 clamp(48px, 10.5vw, 168px)/.84 var(--sans); letter-spacing: -.045em; text-transform: uppercase; }
@@ -190,6 +192,7 @@ footer { border-top: 1px solid var(--line); padding: 22px 20px 30px; display: fl
 @media (pointer: fine) { .touch-only { display: none !important; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "de", "mainEntity": [{"@type": "Question", "name": "Wo kommen die Etiketten hin?", "acceptedAnswer": {"@type": "Answer", "text": "Schubladen, Boxen, Folienhalter, Papiersortierer, Stiftebecher und Regale. Große Etiketten für Kisten und kleine für Schubladen kommen alle von einer Matte."}}, {"@type": "Question", "name": "Kann ich Folienreste verwerten?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Unter „Feinschliff“ die „Größte Buchstabenhöhe“ kleiner stellen, dann bleiben alle Etiketten klein und passen auf ein Reststück."}}, {"@type": "Question", "name": "Gehen Umlaute?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Die eingebauten Schriften haben ä, ö, ü und ß und die üblichen lateinischen Zeichen."}}]}</script>
 </head>
 <body>
 <header>
@@ -287,7 +290,12 @@ footer { border-top: 1px solid var(--line); padding: 22px 20px 30px; display: fl
       </ol>
     </div>
   </div>
-  <section class="ideas mono" aria-label="Ideas"><!--THEMEN--><h2>Weitere Ideen</h2><a href="https://inandoutliner.com/de/">Namensschilder</a><a href="https://inandoutliner.com/de/kita-namensaufkleber/">Kita &amp; Schule</a><a href="https://inandoutliner.com/de/vorratsglaeser-etiketten/">Vorratsgläser</a><a href="https://inandoutliner.com/de/hochzeit-tischkarten/">Hochzeit</a><a href="https://inandoutliner.com/de/weihnachten-namen/">Weihnachten</a><a href="https://inandoutliner.com/de/spielzeugkisten-etiketten/">Spielzeugkisten</a><a href="https://inandoutliner.com/de/kindergeburtstag-namen/">Kindergeburtstag</a><a href="https://inandoutliner.com/de/valentinstag-namen/">Valentinstag</a><a href="https://inandoutliner.com/de/bastelzimmer-etiketten/" aria-current="page">Bastelzimmer</a><a href="https://inandoutliner.com/de/trinkflaschen-namen/">Trinkflaschen</a><!--/THEMEN--></section>
+  <section class="ideas mono" aria-label="Ideas"><!--THEMEN--><h2>Weitere Ideen</h2><a href="https://inandoutliner.com/de/">Namensschilder</a><a href="https://inandoutliner.com/de/kita-namensaufkleber/">Kita &amp; Schule</a><a href="https://inandoutliner.com/de/vorratsglaeser-etiketten/">Vorratsgläser</a><a href="https://inandoutliner.com/de/hochzeit-tischkarten/">Hochzeit</a><a href="https://inandoutliner.com/de/weihnachten-namen/">Weihnachten</a><a href="https://inandoutliner.com/de/spielzeugkisten-etiketten/">Spielzeugkisten</a><a href="https://inandoutliner.com/de/kindergeburtstag-namen/">Kindergeburtstag</a><a href="https://inandoutliner.com/de/valentinstag-namen/">Valentinstag</a><a href="https://inandoutliner.com/de/bastelzimmer-etiketten/" aria-current="page">Bastelzimmer</a><a href="https://inandoutliner.com/de/trinkflaschen-namen/">Trinkflaschen</a><a href="https://inandoutliner.com/de/geschenkanhaenger-namen/">Geschenkanhänger</a><a href="https://inandoutliner.com/de/osternest-namen/">Ostern</a><!--/THEMEN--></section>
+  <section class="faq" aria-labelledby="themaT">
+    <h2 id="themaT">So plottest du Etiketten fürs Bastelzimmer</h2>
+    <ol><li>Materialien eintippen, eins pro Zeile: Folie, Flex, Werkzeug, Papier.</li><li>Eine klare Schrift für einen ordentlichen Look wählen, oder zwei für Schubladen und Regale mischen.</li><li>SVG herunterladen, in Design Space Hochladen, zur Arbeitsfläche hinzufügen, alles markieren, Anfügen, dann Make It auf der 30 × 30 cm (12 × 12 Zoll) Matte mit Vinyl.</li></ol>
+    <div><h3>Wo kommen die Etiketten hin?</h3><p>Schubladen, Boxen, Folienhalter, Papiersortierer, Stiftebecher und Regale. Große Etiketten für Kisten und kleine für Schubladen kommen alle von einer Matte.</p></div><div><h3>Kann ich Folienreste verwerten?</h3><p>Ja. Unter „Feinschliff“ die „Größte Buchstabenhöhe“ kleiner stellen, dann bleiben alle Etiketten klein und passen auf ein Reststück.</p></div><div><h3>Gehen Umlaute?</h3><p>Ja. Die eingebauten Schriften haben ä, ö, ü und ß und die üblichen lateinischen Zeichen.</p></div>
+  </section>
   <section class="faq" aria-labelledby="faqT">
     <h2 id="faqT">Namensaufkleber mit dem Plotter, ganz einfach</h2>
     <div><h3>Was macht Mat Filler?</h3><p>Ein kostenloser Generator für Namensaufkleber für Schneideplotter. Du tippst eine Liste mit Namen, wählst Schriften, und er füllt eine 12 × 12 Zoll Matte (30 × 30 cm) mit Namensschildern in verschiedenen Größen, damit keine Folie verschwendet wird. Ideal für Schulsachen, Trinkflaschen, Brotdosen, Kita-Fächer, Gastgeschenke und Etiketten.</p></div>
