@@ -558,110 +558,35 @@ const NS = (() => {
       const polys = ClipperLib.Clipper.CleanPolygons(sol, 1.5).filter((q) => q.length > 2);
       let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
       polys.forEach((q) => q.forEach((pt) => { if (pt.X < x0) x0 = pt.X; if (pt.X > x1) x1 = pt.X; if (pt.Y < y0) y0 = pt.Y; if (pt.Y > y1) y1 = pt.Y; }));
-      if (polys.length && y1 > y0) r = { polys, x0, y0, w: x1 - x0, h: y1 - y0 };
+      if (polys.length && y1 > y0) r = { polys, x0, y0, w: x1 - x0, h: y1 - y0, text, font };
     } catch (e) { r = null; }
     shapeCache.set(key, r); return r;
   }
 
-  // --- Entgitter-Stege (Haken „Weeding slits“): feine senkrechte Schnitte durch den Strich, damit Innenteile am Restgitter hängen.
-  // Jeder Schnitt geht oben UND unten bis ganz nach draußen (außerhalb der Buchstaben-Hülle): zwei Stege auf einer Flucht.
-  // 1. Buchten am langen senkrechten Strich (E, F, L, P, M, N, H, T, m, n, h, u …): Schnitt bündig rechts/links neben dem Stamm.
-  // 2. Innenlöcher (o, a, e, B, D, 8 …): am Stamm, falls vorhanden, sonst an der dünnsten Stelle nahe der Mitte.
-  // 3. Tiefe, schmale, seitlich offene Buchten ohne Stamm (e, a, c, s, G). Ein Schnitt darf mehrere Flächen erledigen (8, B, E).
-  // Kein Buchstabe ist einzeln festgelegt. Geplant wird einmal pro Form, die Breite kommt pro Schild dazu.
+  // --- Entgitter-Stege (Haken „Weeding slits“): feine senkrechte Schnitte durch die Striche, damit Innenteile beim
+  // Entgittern am Restgitter hängen. Geplant wird pro Buchstabe, nach den mit Jonathan abgestimmten Regeln (siehe planGlyph).
   const SL = (() => {
     const CL = window.ClipperLib;
     const EM = 10000;
-    // Schnittpunkte eines Strahls mit allen Kanten. axis 0: Linie x = c, Werte = y; axis 1: Linie y = c, Werte = x.
     const BB = new WeakMap();
+    function bbox(q) { let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity; for (const p of q) { if (p.X < x0) x0 = p.X; if (p.X > x1) x1 = p.X; if (p.Y < y0) y0 = p.Y; if (p.Y > y1) y1 = p.Y; } return { x0, y0, x1, y1 }; }
     function bb(q) { let b = BB.get(q); if (!b) BB.set(q, b = bbox(q)); return b; }
+    // Schnittpunkte einer Linie mit allen Kanten. axis 0: senkrechte Linie x = c (Werte = y); axis 1: waagrechte Linie y = c (Werte = x).
     function hits(polys, axis, c) {
       const out = [];
       for (const q of polys) { const b = bb(q); if (axis ? c < b.y0 || c > b.y1 : c < b.x0 || c > b.x1) continue;
         for (let i = 0, n = q.length; i < n; i++) {
-        const a = q[i], b = q[(i + 1) % n];
-        const ac = axis ? a.Y : a.X, bc = axis ? b.Y : b.X, av = axis ? a.X : a.Y, bv = axis ? b.X : b.Y;
-        if ((ac <= c && bc > c) || (bc <= c && ac > c)) out.push(av + (c - ac) / (bc - ac) * (bv - av));
-      } }
+          const a = q[i], d = q[(i + 1) % n];
+          const ac = axis ? a.Y : a.X, dc = axis ? d.Y : d.X, av = axis ? a.X : a.Y, dv = axis ? d.X : d.Y;
+          if ((ac <= c && dc > c) || (dc <= c && ac > c)) out.push(av + (c - ac) / (dc - ac) * (dv - av));
+        } }
       return out.sort((p, q) => p - q);
     }
-    // Wie viele Konturen enthalten den Punkt (0 = außen, ungerade = Schrift, gerade > 0 = Loch)
+    const inPoly = (q, x, y) => CL.Clipper.PointInPolygon({ X: x, Y: y }, q) === 1;
+    // Wie viele Konturen enthalten den Punkt (0 = Luft, ungerade = Schrift, gerade > 0 = Loch)
     const depth = (polys, x, y) => { let d = 0; for (const q of polys) { const b = bb(q); if (x < b.x0 || x > b.x1 || y < b.y0 || y > b.y1) continue; if (CL.Clipper.PointInPolygon({ X: x, Y: y }, q) === 1) d++; } return d; };
     const area = (q) => Math.abs(CL.Clipper.Area(q));
-    function bbox(q) { let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity; for (const p of q) { if (p.X < x0) x0 = p.X; if (p.X > x1) x1 = p.X; if (p.Y < y0) y0 = p.Y; if (p.Y > y1) y1 = p.Y; } return { x0, y0, x1, y1 }; }
-
-    // Von (x, y) senkrecht in Richtung s (1 = nach unten, -1 = nach oben) laufen, bis okExit erfüllt ist (freie Fläche).
-    // Gibt end (Abstand bis zum Rand der freien Fläche) und ink (durchschnittene Strichstärke) zurück.
-    function vrun(polys, x, y, s, okExit) {
-      const h = hits(polys, 0, x).map((t) => (t - y) * s).filter((t) => t > 0.5).sort((p, q) => p - q);
-      let ink = 0, prev = 0;
-      for (const t of h) {
-        const m = y + s * (prev + t) / 2, d = depth(polys, x, m);
-        if (d % 2) ink += t - prev;
-        else if (prev > 0 && okExit(x, m)) return { end: prev, ink };
-        prev = t;
-      }
-      return { end: prev, ink };
-    }
-    // Ein senkrechter Schnitt durch die Fläche q (Loch oder Bucht): nach oben UND nach unten bis ins Freie,
-    // also zwei Stege auf einer Flucht. Gewählt wird die Stelle mit der wenigsten Strichstärke, nahe der Mitte.
-    function vslot(polys, q, w, okExit, xs) {
-      const b = bbox(q), cx = (b.x0 + b.x1) / 2, half = (b.x1 - b.x0) / 2, N = 24;
-      let win = null;
-      const cand = xs || Array.from({ length: N - 3 }, (_, i) => b.x0 + (b.x1 - b.x0) * (i + 2) / N);
-      for (const x of cand) {
-        let top = Infinity, bot = -Infinity, ink = 0, ok = true;
-        for (const o of [-w / 2, 0, w / 2]) {
-          const hq = hits([q], 0, x + o); if (hq.length < 2) { ok = false; break; }
-          const y = (hq[0] + hq[1]) / 2; // Mitte des obersten Abschnitts der Fläche
-          if (CL.Clipper.PointInPolygon({ X: x + o, Y: y }, q) !== 1) { ok = false; break; }
-          const up = vrun(polys, x + o, y, -1, okExit), dn = vrun(polys, x + o, y, 1, okExit);
-          if (!up.ink && !dn.ink) { ok = false; break; }
-          top = Math.min(top, y - up.end); bot = Math.max(bot, y + dn.end); ink = Math.max(ink, up.ink + dn.ink);
-        }
-        if (!ok) continue;
-        const score = ink * (1 + 0.6 * Math.abs(x - cx) / (half || 1));
-        if (!win || score < win.score) win = { score, ink, x, top, bot };
-      }
-      return win;
-    }
-    // Langer senkrechter gerader Rand der Fläche q (Stamm von E, L, B, P, M, n …): x des Rands und Seite, auf der die Fläche liegt.
-    function stem(q, H, mouth) {
-      const b = bbox(q), hgt = b.y1 - b.y0; let best = null;
-      for (let i = 0; i < q.length; i++) {
-        const a = q[i], c = q[(i + 1) % q.length], L = Math.abs(c.Y - a.Y);
-        if (Math.abs(c.X - a.X) > 0.03 * L || L < Math.max(0.2 * hgt, 0.06 * EM)) continue;
-        if (H && H.some((h, k) => segDist((a.X + c.X) / 2, (a.Y + c.Y) / 2, h, H[(k + 1) % H.length]) < 3)) continue; // Hüllkante = Mündung, kein Stamm
-        const x = (a.X + c.X) / 2, my = (a.Y + c.Y) / 2, d = 0.02 * EM;
-        const side = CL.Clipper.PointInPolygon({ X: x + d, Y: my }, q) === 1 ? 1 : CL.Clipper.PointInPolygon({ X: x - d, Y: my }, q) === 1 ? -1 : 0;
-        const k = mouth ? segDist(x, my, mouth[0], mouth[1]) : L; // Bucht: der Stamm am tiefsten Ende, Loch: der längste
-        if (side && (!best || k > best.k)) best = { x, side, L, k };
-      }
-      return best;
-    }
-    // Schnitt an einem Stamm: knapp daneben prüfen, beim Ausschneiden bündig an den Stamm legen
-    function stemSlot(polys, q, W, okExit, H, mouth) {
-      const st = stem(q, H, mouth); if (!st) return null;
-      const sl = vslot(polys, q, W, okExit, [st.x + st.side * W * 0.75]);
-      return sl ? Object.assign(sl, { stemX: st.x, side: st.side }) : null;
-    }
-    function rect(sl, w) {
-      const cx = sl.stemX !== undefined ? sl.stemX + sl.side * w / 2 : sl.x;
-      const x0 = Math.round(cx - w / 2), x1 = Math.round(cx + w / 2), y0 = Math.round(sl.top - w * 0.6), y1 = Math.round(sl.bot + w * 0.6);
-      return [{ X: x0, Y: y0 }, { X: x1, Y: y0 }, { X: x1, Y: y1 }, { X: x0, Y: y1 }];
-    }
-    // Läuft ein schon geplanter Schnitt durch die Fläche q?
-    const covered = (slots, q) => slots.some((sl) => { const h = hits([q], 0, sl.x); return h.length >= 2 && h[0] < sl.bot + 0.02 * EM && h[h.length - 1] > sl.top - 0.02 * EM; });
-    // Punkte im Inneren eines Polygons (Raster), nach Gewicht gefiltert
-    function inner(q, n, keep) {
-      const b = bbox(q), out = [];
-      for (let i = 1; i < n; i++) for (let j = 1; j < n; j++) {
-        const x = b.x0 + (b.x1 - b.x0) * i / n, y = b.y0 + (b.y1 - b.y0) * j / n;
-        if (CL.Clipper.PointInPolygon({ X: x, Y: y }, q) === 1 && (!keep || keep(x, y))) out.push([x, y]);
-      }
-      if (out.length <= 40) return out;
-      const st = out.length / 40; return Array.from({ length: 40 }, (_, i) => out[Math.floor(i * st)]);
-    }
+    const segDist = (px, py, a, b) => { const dx = b.X - a.X, dy = b.Y - a.Y, L = dx * dx + dy * dy || 1; let t = ((px - a.X) * dx + (py - a.Y) * dy) / L; t = Math.max(0, Math.min(1, t)); return Math.hypot(px - (a.X + t * dx), py - (a.Y + t * dy)); };
     function hull(pts) {
       const p = pts.map((q) => [q.X, q.Y]).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
       const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
@@ -670,68 +595,210 @@ const NS = (() => {
       for (let i = p.length - 1; i >= 0; i--) { const q = p[i]; while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], q) <= 0) up.pop(); up.push(q); }
       return lo.slice(0, -1).concat(up.slice(0, -1)).map(([X, Y]) => ({ X, Y }));
     }
-    const segDist = (px, py, a, b) => { const dx = b.X - a.X, dy = b.Y - a.Y, L = dx * dx + dy * dy || 1; let t = ((px - a.X) * dx + (py - a.Y) * dy) / L; t = Math.max(0, Math.min(1, t)); return Math.hypot(px - (a.X + t * dx), py - (a.Y + t * dy)); };
 
-    // Schnittlage für eine Form berechnen (einmal pro Form). opt: {bays, ratio}
-    function plan(polys, opt) {
-      const W = 0.045 * EM, out = [];
-      // „Ganz draußen“ = außerhalb der konvexen Hülle des Buchstabens. So läuft der Schnitt auch durch Buchten
-      // hindurch bis über den äußeren Strich (a: durch den oberen Bogen, e: durch den unteren Strich).
-      const outers = polys.filter((q) => CL.Clipper.Orientation(q)).map((q) => ({ q, H: hull(q), A: area(q) }));
-      const hullOf = (q) => { const p = q[0], o = outers.filter((u) => CL.Clipper.PointInPolygon(p, u.q) !== 0).sort((a, b) => a.A - b.A)[0]; return o ? o.H : null; };
-      const outside = (H) => (x, y) => CL.Clipper.PointInPolygon({ X: x, Y: y }, H) === 0 && depth(polys, x, y) === 0;
-      // Buchten (Hülle minus Kontur) mit Mündung und Tiefe
-      const bays = [];
-      if (opt.bays) for (const { q, H } of outers) {
-        const c = new CL.Clipper();
-        c.AddPath(H, CL.PolyType.ptSubject, true); c.AddPath(q, CL.PolyType.ptClip, true);
-        const pk = new CL.Paths(); c.Execute(CL.ClipType.ctDifference, pk, CL.PolyFillType.pftNonZero, CL.PolyFillType.pftNonZero);
-        for (const P of pk) {
-          if (area(P) < (0.06 * EM) ** 2) continue; // kleine Kerben (Serifen) auslassen
-          let mouth = null, mL = 0; // Mündung: längste Kante der Bucht, die auf der Hülle liegt
-          for (let i = 0; i < P.length; i++) {
-            const a = P[i], b = P[(i + 1) % P.length];
-            const onH = (p) => H.some((h, k) => segDist(p.X, p.Y, h, H[(k + 1) % H.length]) < 3);
-            const L = Math.hypot(b.X - a.X, b.Y - a.Y);
-            if (L > mL && onH(a) && onH(b) && onH({ X: (a.X + b.X) / 2, Y: (a.Y + b.Y) / 2 })) { mL = L; mouth = [a, b]; }
-          }
-          if (!mouth) continue;
-          let dep = 0; P.forEach((p) => { dep = Math.max(dep, segDist(p.X, p.Y, mouth[0], mouth[1])); });
-          if (dep >= 0.12 * EM) bays.push({ P, H, mL, dep, mouth, side: Math.abs(mouth[1].Y - mouth[0].Y) >= Math.abs(mouth[1].X - mouth[0].X) });
+    // Senkrechter Schnitt bei x durch eine Fläche (Loch oder Bucht) eines Buchstabens: von dort nach oben und nach unten,
+    // durch alle Striche, bis außerhalb der Buchstaben-Hülle. w = echte Schlitzbreite.
+    // Regel 10: Jeder durchtrennte Strich muss mindestens 3 Schlitzbreiten dick sein, sonst fällt der ganze Schnitt weg.
+    // Serifen-Schutz (nur bei Schnitten am Stamm, side = Seite der Bucht): Durchtrennt wird nur ein Arm, der die Bucht
+    // mindestens zu 40 % abschließt (L-Fuß, E-Arme). Ein kürzeres Strichende ist eine Serife: Dort endet der Schnitt.
+    function cut(g, x, region, w, side, minArm) {
+      const hq = hits([region], 0, x); if (hq.length < 2) return null;
+      let y = null; for (let i = 0; i + 1 < hq.length; i += 2) { const m = (hq[i] + hq[i + 1]) / 2; if (depth(g.polys, x, m) % 2 === 0) { y = m; break; } }
+      if (y === null) return null;
+      const all = hits(g.polys, 0, x), ends = [];
+      for (const s of [-1, 1]) {
+        const h = all.map((t) => (t - y) * s).filter((t) => t > 0.5).sort((p, q) => p - q);
+        let prev = 0, end = null, ink = 0;
+        for (const t of h) {
+          const m = y + s * (prev + t) / 2, d = depth(g.polys, x, m);
+          if (d % 2) {
+            const th = t - prev;
+            if (side) { // Serife?
+              let over = 0; // längste Ausdehnung des Strichs zur Bucht hin, an mehreren Höhen gemessen (Kehlen an Serifen)
+              for (const f of [0.15, 0.3, 0.5, 0.7, 0.85]) { const yy = y + s * (prev + f * th), hx = hits(g.polys, 1, yy);
+                for (let i = 0; i + 1 < hx.length; i += 2) if (hx[i] <= x && hx[i + 1] >= x) over = Math.max(over, side > 0 ? hx[i + 1] - x : x - hx[i]); }
+              if (over < (minArm || 1.5 * th)) { end = prev; break; }
+            }
+            if (th < 3 * w || th > 0.5 * EM) return null; // zu dünn (Regel 10) oder längs durch einen Strich statt quer
+            ink += th;
+          } else if (prev > 0 && !inPoly(g.H, x, m)) { end = prev; break; }
+          prev = t;
         }
+        ends.push({ end: end === null ? prev : end, ink });
       }
-      // 1. Buchten am Stamm (E, F, L, P, M, N, H, T, m, n, h, u …): Schnitt bündig neben dem langen senkrechten Strich
-      for (const b of bays) {
-        if (covered(out, b.P)) continue;
-        const ss = stemSlot(polys, b.P, W, outside(b.H), b.H, b.mouth);
-        if (ss) { out.push(Object.assign(ss, { rule: 'S' })); b.done = true; }
+      if (!ends[0].ink && !ends[1].ink) return null;
+      return { x, top: y - ends[0].end, bot: y + ends[1].end, both: ends[0].ink > 0 && ends[1].ink > 0 };
+    }
+    // Prüft den Schnitt auch an beiden Schlitzkanten (x ± w/2), damit er jeden Strich ganz durchtrennt
+    function cutW(g, x, region, w, side, minArm) {
+      const c = cut(g, x, region, w, side, minArm); if (!c) return null;
+      for (const o of [-w / 2, w / 2]) { const e = cut(g, x + o, region, w, side, minArm); if (!e) return null; c.top = Math.min(c.top, e.top); c.bot = Math.max(c.bot, e.bot); c.both = c.both && e.both; }
+      return c;
+    }
+    // Wunschstelle x, sonst knapp daneben (bis 0,06 em), falls dort ein Strich zu dünn ist oder die Fläche endet
+    function near(g, x, region, w, both) {
+      for (const d of [0, 1, -1, 2, -2, 3, -3, 5, -5]) { const c = cutW(g, x + d * 0.012 * EM, region, w); if (c && (!both || c.both)) return c; }
+      return null;
+    }
+    // Langer senkrechter gerader Rand (Stamm) einer Fläche q; bei Buchten nur am tiefen Ende (weit weg von der Mündung)
+    function stem(q, H, mouth, dep, g) {
+      const b = bbox(q), hgt = b.y1 - b.y0; let best = null;
+      for (let i = 0; i < q.length; i++) {
+        const a = q[i], c = q[(i + 1) % q.length], L = Math.abs(c.Y - a.Y);
+        if (Math.abs(c.X - a.X) > 0.03 * L || L < Math.max(0.2 * hgt, 0.06 * EM)) continue;
+        const x = (a.X + c.X) / 2, my = (a.Y + c.Y) / 2;
+        if (H && H.some((h, k) => segDist(x, my, h, H[(k + 1) % H.length]) < 3)) continue; // Hüllkante, kein Stamm
+        const k = mouth ? Math.max(segDist(a.X, a.Y, mouth[0], mouth[1]), segDist(c.X, c.Y, mouth[0], mouth[1])) : L; // Bucht: Stamm muss bis ans tiefe Ende reichen
+        if (mouth && k < 0.85 * dep) continue;
+        const d = 0.02 * EM, side = inPoly(q, x + d, my) ? 1 : inPoly(q, x - d, my) ? -1 : 0;
+        if (side && g) { // hinter der Kante muss ein richtiger Stamm stehen (mind. 40 % der Buchstabenhöhe), keine Serife
+          const xs = x - side * 0.015 * EM, h = hits(g.polys, 0, xs); let run = 0;
+          for (let i = 0; i + 1 < h.length; i++) if (h[i] <= my && h[i + 1] >= my && depth(g.polys, xs, (h[i] + h[i + 1]) / 2) % 2) run = h[i + 1] - h[i];
+          if (run < 0.4 * g.h) continue;
+        }
+        if (side && (!best || k > best.k)) best = { x, side, k, my };
       }
-      // 2. Löcher, größte zuerst; mit Stamm (B, D, R, b, d, a …) bündig daneben, solange der Schnitt nicht viel dicker ist als an der dünnsten Stelle
-      const holes = polys.filter((q) => !CL.Clipper.Orientation(q) && area(q) >= (0.05 * EM) ** 2).sort((p, q) => area(q) - area(p));
-      for (const q of holes) {
-        if (covered(out, q)) continue; // z. B. 8, B, P: ein Schnitt geht durch mehrere Flächen
-        const H = hullOf(q); if (!H) continue;
-        const free = vslot(polys, q, W, outside(H)), atStem = stemSlot(polys, q, W, outside(H));
-        const sl = atStem && (!free || atStem.ink <= free.ink * 1.5) ? atStem : free;
-        if (sl) out.push(Object.assign(sl, { rule: 'A' }));
-      }
-      // 3. Tiefe, schmale, seitlich offene Buchten ohne Stamm (e, a, c, s, G)
-      for (const b of bays) {
-        if (b.done || !b.side || b.dep / b.mL < opt.ratio || covered(out, b.P)) continue;
-        const sl = vslot(polys, b.P, W, outside(b.H));
-        if (sl) out.push(Object.assign(sl, { rule: 'B' }));
+      return best;
+    }
+    const atStem = (st, w) => st.x + st.side * w; // Schlitz knapp neben dem Stamm (halbe Schlitzbreite Abstand)
+
+    // Buchten eines Buchstabens: Hülle minus Außenkontur, mit Mündung (Kante auf der Hülle) und Tiefe
+    function bays(o) {
+      const c = new CL.Clipper(); c.AddPath(o.H, CL.PolyType.ptSubject, true); c.AddPath(o.q, CL.PolyType.ptClip, true);
+      const pk = new CL.Paths(); c.Execute(CL.ClipType.ctDifference, pk, CL.PolyFillType.pftNonZero, CL.PolyFillType.pftNonZero);
+      const out = [];
+      for (const P of pk) {
+        if (area(P) < (0.06 * EM) ** 2) continue;
+        let mouth = null, mL = 0;
+        const onH = (p) => o.H.some((h, k) => segDist(p.X, p.Y, h, o.H[(k + 1) % o.H.length]) < 3);
+        for (let i = 0; i < P.length; i++) {
+          const a = P[i], b = P[(i + 1) % P.length], L = Math.hypot(b.X - a.X, b.Y - a.Y);
+          if (L > mL && onH(a) && onH(b) && onH({ X: (a.X + b.X) / 2, Y: (a.Y + b.Y) / 2 })) { mL = L; mouth = [a, b]; }
+        }
+        if (!mouth) continue;
+        let dep = 0; P.forEach((p) => { dep = Math.max(dep, segDist(p.X, p.Y, mouth[0], mouth[1])); });
+        if (dep < 0.12 * EM) continue;
+        // Form des geschlossenen Endes: Spitze (V, W, Y), flach (H, A unten) oder Bogen (n, m, u)
+        const deep = P.filter((p) => segDist(p.X, p.Y, mouth[0], mouth[1]) >= 0.88 * dep);
+        const ux = (mouth[1].X - mouth[0].X) / mL, uy = (mouth[1].Y - mouth[0].Y) / mL, pr = deep.map((p) => p.X * ux + p.Y * uy);
+        const spread = Math.max(...pr) - Math.min(...pr);
+        // mehrere getrennte Spitzen (W oben): tiefe Punkte entlang der Mündung in Gruppen teilen
+        const ord = deep.map((p, i) => [pr[i], p]).sort((a, b) => a[0] - b[0]), groups = [[ord[0]]];
+        for (let i = 1; i < ord.length; i++) { if (ord[i][0] - ord[i - 1][0] > 0.25 * mL) groups.push([]); groups[groups.length - 1].push(ord[i]); }
+        // echte getrennte Spitzen nur, wenn der Rand zwischen ihnen deutlich ansteigt (W: Mittelspitze), nicht beim schiefen Bogen (n)
+        let tips = null;
+        if (groups.length > 1) {
+          const cs = groups.map((gr) => gr.reduce((s, e) => s + e[0], 0) / gr.length), sep = cs.slice(1).every((c, i) =>
+            P.some((p) => { const t = p.X * ux + p.Y * uy; return t > cs[i] && t < c && segDist(p.X, p.Y, mouth[0], mouth[1]) < 0.6 * dep; }));
+          if (sep) tips = groups.map((gr) => gr.reduce((s, e) => s + e[1].X, 0) / gr.length);
+        }
+        let flat = false; const horiz = Math.abs(uy) < 0.35 * Math.abs(ux); // Mündung waagrecht (oben/unten offen)
+        if (horiz)       for (let i = 0; i < P.length; i++) { const a = P[i], b = P[(i + 1) % P.length]; if (Math.abs(b.Y - a.Y) < 0.03 * Math.abs(b.X - a.X) && Math.abs(b.X - a.X) >= 0.4 * mL && segDist(a.X, a.Y, mouth[0], mouth[1]) >= 0.85 * dep) flat = true; }
+        const tipX = deep.reduce((s, p) => s + p.X, 0) / deep.length;
+        // waagrechter Strich als Buchtrand (Arm von E, F, T, Fuß von L): Ecke mit rechtem Winkel, keine spitze Bucht
+        const pbx = bbox(P), horizEdge = P.some((p, i) => { const n = P[(i + 1) % P.length]; return Math.abs(n.Y - p.Y) < 0.03 * Math.abs(n.X - p.X) && Math.abs(n.X - p.X) >= 0.4 * (pbx.x1 - pbx.x0) && !(onH(p) && onH(n)); });
+        const D = deep.reduce((m, p) => (segDist(p.X, p.Y, mouth[0], mouth[1]) > segDist(m.X, m.Y, mouth[0], mouth[1]) ? p : m), deep[0]);
+        const v1 = [mouth[0].X - D.X, mouth[0].Y - D.Y], v2 = [mouth[1].X - D.X, mouth[1].Y - D.Y];
+        const ang = Math.acos(Math.max(-1, Math.min(1, (v1[0] * v2[0] + v1[1] * v2[1]) / (Math.hypot(...v1) * Math.hypot(...v2) || 1)))) * 180 / Math.PI;
+        out.push({ P, H: o.H, mouth, mL, dep, horiz, tips, ang, tip: spread < 0.25 * mL, acute: spread < 0.25 * mL && !horizEdge, flat, tipX, midX: (mouth[0].X + mouth[1].X) / 2 });
       }
       return out;
     }
-    // Schlitze mit echter Breite w (Glyph-Einheiten) aus den Polygonen ausschneiden
-    function apply(polys, slots, w) {
-      const rs = slots.map((s) => rect(s, w));
-      if (!rs.length) return polys;
-      const c = new CL.Clipper(); c.AddPaths(polys, CL.PolyType.ptSubject, true); c.AddPaths(rs, CL.PolyType.ptClip, true);
+
+    // Schnitte für einen Buchstaben g = {polys, ch}. Regeln (mit Jonathan abgestimmt, 4.12.2026):
+    //  1. Jeder Schnitt ist senkrecht und geht oben und unten bis nach draußen, durch jeden Strich ganz durch.
+    //  2. Loch: Großbuchstabe mit Stamm (B, D, P, R) bündig am Stamm, sonst mittig im Loch (o, a, b, d, p, q, g, e, 0, 8 …).
+    //  3. Bucht nach oben/unten offen: Bogen (m, n, h, u, U) mittig über der Lücke; Spitze (V, W, M, N, Y) in der Spitze,
+    //     am Stamm (M, N, K) bündig daneben; flaches Ende (H, A unten, T) kein Schnitt.
+    //  4. Bucht zur Seite offen: am Stamm (E, F, L, K) bündig daneben, nur wenn darunter ein Arm ist (nicht T, r);
+    //     Spitze (X, Y, z) in der Spitze; sonst (c, s, G, C, S, e, 2, 3, 5) immer, möglichst mittig im Buchstaben.
+    //  5. Ein Buchstabe hat möglichst eine Flucht: Läuft ein Schnitt schon durch eine Fläche, bekommt sie keinen zweiten.
+    //  6. Serifen werden nie abgetrennt; 10. Strich dünner als 3 Schlitzbreiten: Schnitt fällt weg.
+    function planGlyph(g, w) {
+      const base = (g.ch || '').normalize('NFD')[0] || '', ROUND = 'CcGSs'.includes(base), POINTED = 'AVWXYZvwxyzkKMN'.includes(base), out = [], polys = g.polys, upper = g.ch && g.ch !== g.ch.toLowerCase();
+      const outers = polys.filter((q) => CL.Clipper.Orientation(q)).map((q) => ({ q, H: hull(q), A: area(q) }));
+      // Läuft schon ein Schnitt durch diese Fläche?
+      const covered = (q) => out.some((s) => {
+        const h = hits([q], 0, s.x);
+        for (let i = 0; i + 1 < h.length; i += 2) {
+          if (!(h[i] < s.bot + 0.02 * EM && h[i + 1] > s.top - 0.02 * EM)) continue;
+          return true; // ein Buchstabe, eine Flucht: Fläche ist schon angeschlossen
+        }
+        return false;
+      });
+      const add = (c) => { if (c) out.push(c); return !!c; };
+      if ('HTI'.includes(base) && base) return out; // abgestimmt: H und T ohne Schnitt
+      const gb = bbox([].concat(...polys)), gx = (gb.x0 + gb.x1) / 2, gh = gb.y1 - gb.y0;
+      // Löcher, größte zuerst
+      const holes = polys.filter((q) => !CL.Clipper.Orientation(q) && area(q) >= (0.05 * EM) ** 2).sort((p, q) => area(q) - area(p));
+      for (const q of holes) {
+        if (covered(q)) continue;
+        const o = outers.filter((u) => CL.Clipper.PointInPolygon(q[0], u.q) !== 0).sort((a, b) => a.A - b.A)[0]; if (!o) continue;
+        const G = { polys, H: o.H, h: gh }, b = bbox(q);
+        const st = upper ? stem(q, null, null, 0, G) : null;
+        if (st && add(cutW(G, atStem(st, w), q, w))) continue;
+        // mittig; bei mehreren Löchern (g, 8) möglichst eine gemeinsame Flucht durch die Mitte der Überlappung
+        let x0 = b.x0, x1 = b.x1;
+        for (const r of holes) { const c = bbox(r); if (r !== q && c.x0 < x1 && c.x1 > x0 && Math.min(x1, c.x1) - Math.max(x0, c.x0) > 4 * w) { x0 = Math.max(x0, c.x0); x1 = Math.min(x1, c.x1); } }
+        const mid = (x0 + x1) / 2;
+        add(near(G, mid, q, w)) || add(near(G, (b.x0 + b.x1) / 2, q, w));
+      }
+      // Buchten
+      // Seitliche Bucht am Stamm: Schnitt bündig daneben, nur wenn ein Arm die Bucht unten abschließt (L-Fuß, E-Arme),
+      // nicht bei T oder r (unten offen, höchstens eine Serife)
+      function corner(G, B, st) {
+        // der Stamm muss der Rücken des Buchstabens sein (E, F, L, K): hinter ihm liegt draußen, nicht eine zweite Bucht (T)
+        const hy = hits(G.polys, 1, st.my), xi = st.x - st.side * 10;
+        const hh = hits([G.H], 1, st.my), hb = hits([B.P], 1, st.my), bw = hb.length > 1 ? hb[hb.length - 1] - hb[0] : 0;
+        for (let i = 0; i + 1 < hy.length; i += 2) if (hy[i] <= xi && hy[i + 1] >= xi && hh.length > 1) { // Luft hinter dem Stamm: Serife ja, halbe Bucht nein
+          const air = st.side > 0 ? hy[i] - hh[0] : hh[hh.length - 1] - hy[i + 1]; if (air > 0.5 * bw) return null; }
+        const pb = bbox(B.P), x = atStem(st, w), c = cutW(G, x, B.P, w, st.side, 0.4 * (pb.x1 - pb.x0)); // Arm = schließt die Bucht mindestens zu 40 % ab, sonst Serife
+        const yb = hits([B.P], 0, x);
+        return c && yb.length > 1 && c.bot > yb[1] + 3 * w ? c : null;                        // der Schnitt muss unter der Bucht durch einen Arm gehen
+      }
+      // erst die nach oben/unten offenen Buchten (Spitzen von M, N, V, W, X), dann die seitlichen
+      const all = []; for (const o of outers) for (const B of bays(o)) all.push([o, B]);
+      all.sort((a, b) => b[1].horiz - a[1].horiz);
+      for (const [o, B] of all) {
+        const G = { polys, H: o.H, h: gh };
+        if (B.horiz && B.flat) continue;                                            // H, A unten: flaches Ende, kein Schnitt
+        if (B.tips && POINTED) { for (const tx of B.tips) if (!out.some((c) => Math.abs(c.x - tx) < 0.1 * EM)) add(near(G, tx + ((bbox(B.P).x0 + bbox(B.P).x1) / 2 >= tx ? 1 : -1) * w, B.P, w)); continue; } // W oben: jede Spitze
+        if (covered(B.P)) continue;
+        if (out.length && B.dep < 0.35 * gh) continue;                                // kleine Nebenbucht (Sporn am u), wenn der Buchstabe schon eine Flucht hat
+        if (B.horiz && !POINTED) { if (B.dep >= 0.35 * gh) add(near(G, B.midX, B.P, w)); continue; } // Bogen (m, n, h, u, U): mittig über der Lücke; flache Kerbe (r oben) nicht
+        if (B.horiz && POINTED && !B.acute) { add(near(G, B.tipX, B.P, w)); continue; } // runde Spitze (V, Y in runden Schriften)
+        const st = stem(B.P, o.H, B.mouth, B.dep, G);
+        if (B.acute && (out.some((c) => Math.abs(c.x - B.tipX) < 0.15 * EM) || (!B.horiz && out.length))) continue; // X, Y, K, R: Spitzen nahe einem Schnitt oder seitlich, wenn schon geschnitten
+        if (B.acute) {                                                              // spitze Bucht (V, W, Y, X, M, N, K): in der Spitze,
+          if (st && Math.abs(st.x - B.tipX) < 0.08 * EM) {                                    // am Stamm bündig daneben (K, M, N)
+            if (!B.horiz) { add(corner(G, B, st)); continue; }                                // seitlich offen: wie E/L, also nicht beim T
+            const pb = bbox(B.P); if (add(cutW(G, atStem(st, w), B.P, w, st.side, 0.4 * (pb.x1 - pb.x0)))) continue; // Serifen am Fuß bleiben
+          }
+          // Spitze: Schlitz ganz in die Bucht legen (eine Schlitzbreite neben dem äußersten Punkt, zur Buchtmitte hin)
+          const pb = bbox(B.P), dir = (pb.x0 + pb.x1) / 2 >= B.tipX ? 1 : -1;
+          add(cutW(G, B.tipX + dir * w, B.P, w)) || add(cutW(G, B.tipX + dir * 2 * w, B.P, w)); continue;
+        }
+        if (st && !ROUND) { if (!out.length) add(corner(G, B, st)); continue; } // nur wenn der Buchstabe noch keine Flucht hat (h, P, R); Bucht am Stamm mit rechtem Winkel (E, F, L; nicht T)
+        if (B.horiz || out.length) continue; // seitliche Bucht nur, wenn der Buchstabe sonst keinen Schnitt hat
+        const pb = bbox(B.P), x = gx > pb.x0 + 2 * w && gx < pb.x1 - 2 * w ? gx : (pb.x0 + pb.x1) / 2; // seitliche Bucht (c, s, G, C, e): möglichst mittig im Buchstaben
+        add(near(G, x, B.P, w, true)) || add(near(G, (pb.x0 + pb.x1) / 2, B.P, w, true)); // muss oben und unten durch einen Strich gehen (nicht r, 7)
+      }
+      return out;
+    }
+    function rect(sl, w) {
+      const x0 = Math.round(sl.x - w / 2), x1 = Math.round(sl.x + w / 2), y0 = Math.round(sl.top - w * 0.6), y1 = Math.round(sl.bot + w * 0.6);
+      return [{ X: x0, Y: y0 }, { X: x1, Y: y0 }, { X: x1, Y: y1 }, { X: x0, Y: y1 }];
+    }
+    // glyphs: [{polys, ch}] in den Koordinaten des ganzen Namens; namePolys: verschmolzene Kontur des Namens
+    function apply(namePolys, glyphs, w) {
+      const rs = [];
+      for (const g of glyphs) { if (!g.plan) g.plan = new Map(); const k = Math.round(w / 4); if (!g.plan.has(k)) g.plan.set(k, planGlyph(g, w)); g.plan.get(k).forEach((s) => rs.push(rect(s, w))); }
+      if (!rs.length) return namePolys;
+      const c = new CL.Clipper(); c.AddPaths(namePolys, CL.PolyType.ptSubject, true); c.AddPaths(rs, CL.PolyType.ptClip, true);
       const out = new CL.Paths(); c.Execute(CL.ClipType.ctDifference, out, CL.PolyFillType.pftNonZero, CL.PolyFillType.pftNonZero);
       return CL.Clipper.CleanPolygons(out, 1.5).filter((q) => q.length > 2);
     }
-    return { plan, apply, rect };
+    return { planGlyph, apply, rect };
   })();
 
   // --- Verteilung: Zeilen über die volle Breite, je Zeile 1 bis 4 Schilder (daher verschiedene Größen).
@@ -806,13 +873,30 @@ const NS = (() => {
   // --- SVG-Pfade: gerade Linien in 1/100 Zoll
   const fU = (v) => +(v * U).toFixed(2);
   // Buchstaben-Polygone eines Schilds, mit Entgitter-Stegen falls eingeschaltet (Breite S.slitW in Zoll, pro Größe gemerkt)
+  // Einzelne Buchstaben (gleiche Lage wie im Namen) für die Stege-Planung: [{polys, ch}]
+  function glyphsOf(sh) {
+    if (sh.glyphs) return sh.glyphs;
+    const out = [];
+    try {
+      const gl = sh.font.stringToGlyphs(sh.text), ps = sh.font.getPaths(sh.text, 0, 0, 1000, { kerning: true });
+      ps.forEach((p, i) => {
+        const paths = flatten(p.commands).map((pl) => pl.map(([a, b]) => ({ X: Math.round(a * 10), Y: Math.round(b * 10) })));
+        if (!paths.length) return;
+        const cl = new ClipperLib.Clipper(); cl.AddPaths(paths, ClipperLib.PolyType.ptSubject, true);
+        const sol = new ClipperLib.Paths(); cl.Execute(ClipperLib.ClipType.ctUnion, sol, ClipperLib.PolyFillType.pftNonZero, ClipperLib.PolyFillType.pftNonZero);
+        const polys = ClipperLib.Clipper.CleanPolygons(sol, 1.5).filter((q) => q.length > 2);
+        const u = gl[i] && gl[i].unicode;
+        if (polys.length) out.push({ polys, ch: u ? String.fromCodePoint(u) : '' });
+      });
+    } catch (e) { /* ohne Stege */ }
+    return (sh.glyphs = out);
+  }
   function polysOf(it) {
     if (!S.slit) return it.sh.polys;
     const sh = it.sh, k = it.th / sh.h, w = Math.min(S.slitW / k, 800); // höchstens 0,08 em, sonst frisst der Schlitz die Schrift
-    if (!sh.plan) sh.plan = SL.plan(sh.polys, { bays: true, ratio: 1.2 });
     if (!sh.cut) sh.cut = new Map();
     const key = Math.round(w / 4);
-    if (!sh.cut.has(key)) sh.cut.set(key, SL.apply(sh.polys, sh.plan, w));
+    if (!sh.cut.has(key)) sh.cut.set(key, SL.apply(sh.polys, glyphsOf(sh), w));
     return sh.cut.get(key);
   }
   function letterPath(it) {
