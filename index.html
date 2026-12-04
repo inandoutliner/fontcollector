@@ -142,6 +142,7 @@ footer { border-top: 1px solid var(--line); padding: 22px 20px 30px; display: fl
 .opt output { text-align: right; white-space: nowrap; }
 .sw { display: flex; gap: 10px; align-items: center; cursor: pointer; }
 .sw input { accent-color: var(--fg); width: 18px; height: 18px; margin: 0; }
+.sw:has(input:disabled), .opt:has(input:disabled) { opacity: .45; cursor: default; }
 .btns { display: flex; flex-wrap: wrap; gap: 6px; }
 .btns button, .btns label { border: 0; background: var(--tint); color: var(--fg); padding: 9px 12px; cursor: pointer; transition: background .2s, color .2s; }
 .btns button:hover, .btns label:hover { background: rgba(206, 228, 159, .22); }
@@ -262,6 +263,10 @@ footer { border-top: 1px solid var(--line); padding: 22px 20px 30px; display: fl
         <div class="opt"><label for="nsGap">Space between tags</label><input type="range" id="nsGap" min="0.06" max="0.5" step="0.01"><output id="nsGapO"></output></div>
         <div class="opt"><label for="nsMin">Smallest letter height</label><input type="range" id="nsMin" min="0.2" max="2" step="0.05"><output id="nsMinO"></output></div>
         <div class="opt"><label for="nsMax">Largest letter height</label><input type="range" id="nsMax" min="0.5" max="6" step="0.1"><output id="nsMaxO"></output></div>
+        <label class="sw"><input type="checkbox" id="nsSlit"> Weeding slits: the insides of o, a, e … peel off with the rest</label>
+        <div class="opt"><label for="nsSlitW">Slit width</label><input type="range" id="nsSlitW" min="0.008" max="0.06" step="0.002"><output id="nsSlitWO"></output></div>
+        <label class="sw"><input type="checkbox" id="nsPeel"> Peel corner: small vinyl triangle in each tag to start peeling</label>
+        <div class="opt"><label for="nsPeelS">Corner size</label><input type="range" id="nsPeelS" min="0.08" max="0.5" step="0.01"><output id="nsPeelSO"></output></div>
       </div>
     </div>
     <div class="ns-mat">
@@ -436,7 +441,7 @@ const NS = (() => {
   const MAT = 12, MARGIN = 0.25, AREA = MAT - 2 * MARGIN, U = 100; // Export-Einheit: 1/100 Zoll
   const MAXSEL = 20, MAXNAMES = 150, POOLMIN = 160;
   const CUTFONTS = GOOGLE.filter((f) => CUT[f.id]);
-  const DEF = { names: 'Emma\nLiam\nMia', unit: DE || /^de/i.test(navigator.language || '') ? 'cm' : 'in', sel: ['bagel-fat-one', 'dm-serif-display', 'unbounded', 'young-serif', 'tilt-warp', 'instrument-serif', 'syne', 'fraunces'], box: true, pad: 0.08, gap: 0.12, min: 0.45, max: 3, seed: 0 };
+  const DEF = { names: 'Emma\nLiam\nMia', unit: DE || /^de/i.test(navigator.language || '') ? 'cm' : 'in', sel: ['bagel-fat-one', 'dm-serif-display', 'unbounded', 'young-serif', 'tilt-warp', 'instrument-serif', 'syne', 'fraunces'], box: true, pad: 0.08, gap: 0.12, min: 0.45, max: 3, seed: 0, slit: false, slitW: 0.016, peel: false, peelS: 0.2 };
   const KEYS = Object.keys(DEF);
   const S = Object.assign({}, DEF, ls.get('ns2', {}), window.MF_PRESET || {}); // Themenseiten (tools/themen-bauen.py) setzen Namen und Schriften vor
   const own = new Map(); // id -> {n, fam, buf, sys}
@@ -444,6 +449,7 @@ const NS = (() => {
   let opened = false, layout = null, dbRef = null, tRun = 0, tSave = 0, findQ = '';
   const fmtIn = (v) => v.toFixed(2).replace('.', ',') + '″';
   const fmtCm = (v) => (v * 2.54).toFixed(1).replace('.', ',') + ' cm';
+  const fmtSmall = (v) => { const t = S.unit === 'cm' ? (v * 25.4).toFixed(1) + ' mm' : v.toFixed(3) + ' in'; return DE ? t.replace('.', ',') : t; };
   const fmtLen = (v) => { const t = S.unit === 'cm' ? (v * 2.54).toFixed(1) + ' cm' : v.toFixed(2) + ' in'; return DE ? t.replace('.', ',') : t; };
   const slug = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const names = () => S.names.split(/\r?\n/).map((x) => x.trim()).filter(Boolean).slice(0, MAXNAMES);
@@ -557,6 +563,177 @@ const NS = (() => {
     shapeCache.set(key, r); return r;
   }
 
+  // --- Entgitter-Stege (Haken „Weeding slits“): feine senkrechte Schnitte durch den Strich, damit Innenteile am Restgitter hängen.
+  // Jeder Schnitt geht oben UND unten bis ganz nach draußen (außerhalb der Buchstaben-Hülle): zwei Stege auf einer Flucht.
+  // 1. Buchten am langen senkrechten Strich (E, F, L, P, M, N, H, T, m, n, h, u …): Schnitt bündig rechts/links neben dem Stamm.
+  // 2. Innenlöcher (o, a, e, B, D, 8 …): am Stamm, falls vorhanden, sonst an der dünnsten Stelle nahe der Mitte.
+  // 3. Tiefe, schmale, seitlich offene Buchten ohne Stamm (e, a, c, s, G). Ein Schnitt darf mehrere Flächen erledigen (8, B, E).
+  // Kein Buchstabe ist einzeln festgelegt. Geplant wird einmal pro Form, die Breite kommt pro Schild dazu.
+  const SL = (() => {
+    const CL = window.ClipperLib;
+    const EM = 10000;
+    // Schnittpunkte eines Strahls mit allen Kanten. axis 0: Linie x = c, Werte = y; axis 1: Linie y = c, Werte = x.
+    const BB = new WeakMap();
+    function bb(q) { let b = BB.get(q); if (!b) BB.set(q, b = bbox(q)); return b; }
+    function hits(polys, axis, c) {
+      const out = [];
+      for (const q of polys) { const b = bb(q); if (axis ? c < b.y0 || c > b.y1 : c < b.x0 || c > b.x1) continue;
+        for (let i = 0, n = q.length; i < n; i++) {
+        const a = q[i], b = q[(i + 1) % n];
+        const ac = axis ? a.Y : a.X, bc = axis ? b.Y : b.X, av = axis ? a.X : a.Y, bv = axis ? b.X : b.Y;
+        if ((ac <= c && bc > c) || (bc <= c && ac > c)) out.push(av + (c - ac) / (bc - ac) * (bv - av));
+      } }
+      return out.sort((p, q) => p - q);
+    }
+    // Wie viele Konturen enthalten den Punkt (0 = außen, ungerade = Schrift, gerade > 0 = Loch)
+    const depth = (polys, x, y) => { let d = 0; for (const q of polys) { const b = bb(q); if (x < b.x0 || x > b.x1 || y < b.y0 || y > b.y1) continue; if (CL.Clipper.PointInPolygon({ X: x, Y: y }, q) === 1) d++; } return d; };
+    const area = (q) => Math.abs(CL.Clipper.Area(q));
+    function bbox(q) { let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity; for (const p of q) { if (p.X < x0) x0 = p.X; if (p.X > x1) x1 = p.X; if (p.Y < y0) y0 = p.Y; if (p.Y > y1) y1 = p.Y; } return { x0, y0, x1, y1 }; }
+
+    // Von (x, y) senkrecht in Richtung s (1 = nach unten, -1 = nach oben) laufen, bis okExit erfüllt ist (freie Fläche).
+    // Gibt end (Abstand bis zum Rand der freien Fläche) und ink (durchschnittene Strichstärke) zurück.
+    function vrun(polys, x, y, s, okExit) {
+      const h = hits(polys, 0, x).map((t) => (t - y) * s).filter((t) => t > 0.5).sort((p, q) => p - q);
+      let ink = 0, prev = 0;
+      for (const t of h) {
+        const m = y + s * (prev + t) / 2, d = depth(polys, x, m);
+        if (d % 2) ink += t - prev;
+        else if (prev > 0 && okExit(x, m)) return { end: prev, ink };
+        prev = t;
+      }
+      return { end: prev, ink };
+    }
+    // Ein senkrechter Schnitt durch die Fläche q (Loch oder Bucht): nach oben UND nach unten bis ins Freie,
+    // also zwei Stege auf einer Flucht. Gewählt wird die Stelle mit der wenigsten Strichstärke, nahe der Mitte.
+    function vslot(polys, q, w, okExit, xs) {
+      const b = bbox(q), cx = (b.x0 + b.x1) / 2, half = (b.x1 - b.x0) / 2, N = 24;
+      let win = null;
+      const cand = xs || Array.from({ length: N - 3 }, (_, i) => b.x0 + (b.x1 - b.x0) * (i + 2) / N);
+      for (const x of cand) {
+        let top = Infinity, bot = -Infinity, ink = 0, ok = true;
+        for (const o of [-w / 2, 0, w / 2]) {
+          const hq = hits([q], 0, x + o); if (hq.length < 2) { ok = false; break; }
+          const y = (hq[0] + hq[1]) / 2; // Mitte des obersten Abschnitts der Fläche
+          if (CL.Clipper.PointInPolygon({ X: x + o, Y: y }, q) !== 1) { ok = false; break; }
+          const up = vrun(polys, x + o, y, -1, okExit), dn = vrun(polys, x + o, y, 1, okExit);
+          if (!up.ink && !dn.ink) { ok = false; break; }
+          top = Math.min(top, y - up.end); bot = Math.max(bot, y + dn.end); ink = Math.max(ink, up.ink + dn.ink);
+        }
+        if (!ok) continue;
+        const score = ink * (1 + 0.6 * Math.abs(x - cx) / (half || 1));
+        if (!win || score < win.score) win = { score, ink, x, top, bot };
+      }
+      return win;
+    }
+    // Langer senkrechter gerader Rand der Fläche q (Stamm von E, L, B, P, M, n …): x des Rands und Seite, auf der die Fläche liegt.
+    function stem(q, H, mouth) {
+      const b = bbox(q), hgt = b.y1 - b.y0; let best = null;
+      for (let i = 0; i < q.length; i++) {
+        const a = q[i], c = q[(i + 1) % q.length], L = Math.abs(c.Y - a.Y);
+        if (Math.abs(c.X - a.X) > 0.03 * L || L < Math.max(0.2 * hgt, 0.06 * EM)) continue;
+        if (H && H.some((h, k) => segDist((a.X + c.X) / 2, (a.Y + c.Y) / 2, h, H[(k + 1) % H.length]) < 3)) continue; // Hüllkante = Mündung, kein Stamm
+        const x = (a.X + c.X) / 2, my = (a.Y + c.Y) / 2, d = 0.02 * EM;
+        const side = CL.Clipper.PointInPolygon({ X: x + d, Y: my }, q) === 1 ? 1 : CL.Clipper.PointInPolygon({ X: x - d, Y: my }, q) === 1 ? -1 : 0;
+        const k = mouth ? segDist(x, my, mouth[0], mouth[1]) : L; // Bucht: der Stamm am tiefsten Ende, Loch: der längste
+        if (side && (!best || k > best.k)) best = { x, side, L, k };
+      }
+      return best;
+    }
+    // Schnitt an einem Stamm: knapp daneben prüfen, beim Ausschneiden bündig an den Stamm legen
+    function stemSlot(polys, q, W, okExit, H, mouth) {
+      const st = stem(q, H, mouth); if (!st) return null;
+      const sl = vslot(polys, q, W, okExit, [st.x + st.side * W * 0.75]);
+      return sl ? Object.assign(sl, { stemX: st.x, side: st.side }) : null;
+    }
+    function rect(sl, w) {
+      const cx = sl.stemX !== undefined ? sl.stemX + sl.side * w / 2 : sl.x;
+      const x0 = Math.round(cx - w / 2), x1 = Math.round(cx + w / 2), y0 = Math.round(sl.top - w * 0.6), y1 = Math.round(sl.bot + w * 0.6);
+      return [{ X: x0, Y: y0 }, { X: x1, Y: y0 }, { X: x1, Y: y1 }, { X: x0, Y: y1 }];
+    }
+    // Läuft ein schon geplanter Schnitt durch die Fläche q?
+    const covered = (slots, q) => slots.some((sl) => { const h = hits([q], 0, sl.x); return h.length >= 2 && h[0] < sl.bot + 0.02 * EM && h[h.length - 1] > sl.top - 0.02 * EM; });
+    // Punkte im Inneren eines Polygons (Raster), nach Gewicht gefiltert
+    function inner(q, n, keep) {
+      const b = bbox(q), out = [];
+      for (let i = 1; i < n; i++) for (let j = 1; j < n; j++) {
+        const x = b.x0 + (b.x1 - b.x0) * i / n, y = b.y0 + (b.y1 - b.y0) * j / n;
+        if (CL.Clipper.PointInPolygon({ X: x, Y: y }, q) === 1 && (!keep || keep(x, y))) out.push([x, y]);
+      }
+      if (out.length <= 40) return out;
+      const st = out.length / 40; return Array.from({ length: 40 }, (_, i) => out[Math.floor(i * st)]);
+    }
+    function hull(pts) {
+      const p = pts.map((q) => [q.X, q.Y]).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+      const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+      const lo = [], up = [];
+      for (const q of p) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], q) <= 0) lo.pop(); lo.push(q); }
+      for (let i = p.length - 1; i >= 0; i--) { const q = p[i]; while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], q) <= 0) up.pop(); up.push(q); }
+      return lo.slice(0, -1).concat(up.slice(0, -1)).map(([X, Y]) => ({ X, Y }));
+    }
+    const segDist = (px, py, a, b) => { const dx = b.X - a.X, dy = b.Y - a.Y, L = dx * dx + dy * dy || 1; let t = ((px - a.X) * dx + (py - a.Y) * dy) / L; t = Math.max(0, Math.min(1, t)); return Math.hypot(px - (a.X + t * dx), py - (a.Y + t * dy)); };
+
+    // Schnittlage für eine Form berechnen (einmal pro Form). opt: {bays, ratio}
+    function plan(polys, opt) {
+      const W = 0.045 * EM, out = [];
+      // „Ganz draußen“ = außerhalb der konvexen Hülle des Buchstabens. So läuft der Schnitt auch durch Buchten
+      // hindurch bis über den äußeren Strich (a: durch den oberen Bogen, e: durch den unteren Strich).
+      const outers = polys.filter((q) => CL.Clipper.Orientation(q)).map((q) => ({ q, H: hull(q), A: area(q) }));
+      const hullOf = (q) => { const p = q[0], o = outers.filter((u) => CL.Clipper.PointInPolygon(p, u.q) !== 0).sort((a, b) => a.A - b.A)[0]; return o ? o.H : null; };
+      const outside = (H) => (x, y) => CL.Clipper.PointInPolygon({ X: x, Y: y }, H) === 0 && depth(polys, x, y) === 0;
+      // Buchten (Hülle minus Kontur) mit Mündung und Tiefe
+      const bays = [];
+      if (opt.bays) for (const { q, H } of outers) {
+        const c = new CL.Clipper();
+        c.AddPath(H, CL.PolyType.ptSubject, true); c.AddPath(q, CL.PolyType.ptClip, true);
+        const pk = new CL.Paths(); c.Execute(CL.ClipType.ctDifference, pk, CL.PolyFillType.pftNonZero, CL.PolyFillType.pftNonZero);
+        for (const P of pk) {
+          if (area(P) < (0.06 * EM) ** 2) continue; // kleine Kerben (Serifen) auslassen
+          let mouth = null, mL = 0; // Mündung: längste Kante der Bucht, die auf der Hülle liegt
+          for (let i = 0; i < P.length; i++) {
+            const a = P[i], b = P[(i + 1) % P.length];
+            const onH = (p) => H.some((h, k) => segDist(p.X, p.Y, h, H[(k + 1) % H.length]) < 3);
+            const L = Math.hypot(b.X - a.X, b.Y - a.Y);
+            if (L > mL && onH(a) && onH(b) && onH({ X: (a.X + b.X) / 2, Y: (a.Y + b.Y) / 2 })) { mL = L; mouth = [a, b]; }
+          }
+          if (!mouth) continue;
+          let dep = 0; P.forEach((p) => { dep = Math.max(dep, segDist(p.X, p.Y, mouth[0], mouth[1])); });
+          if (dep >= 0.12 * EM) bays.push({ P, H, mL, dep, mouth, side: Math.abs(mouth[1].Y - mouth[0].Y) >= Math.abs(mouth[1].X - mouth[0].X) });
+        }
+      }
+      // 1. Buchten am Stamm (E, F, L, P, M, N, H, T, m, n, h, u …): Schnitt bündig neben dem langen senkrechten Strich
+      for (const b of bays) {
+        if (covered(out, b.P)) continue;
+        const ss = stemSlot(polys, b.P, W, outside(b.H), b.H, b.mouth);
+        if (ss) { out.push(Object.assign(ss, { rule: 'S' })); b.done = true; }
+      }
+      // 2. Löcher, größte zuerst; mit Stamm (B, D, R, b, d, a …) bündig daneben, solange der Schnitt nicht viel dicker ist als an der dünnsten Stelle
+      const holes = polys.filter((q) => !CL.Clipper.Orientation(q) && area(q) >= (0.05 * EM) ** 2).sort((p, q) => area(q) - area(p));
+      for (const q of holes) {
+        if (covered(out, q)) continue; // z. B. 8, B, P: ein Schnitt geht durch mehrere Flächen
+        const H = hullOf(q); if (!H) continue;
+        const free = vslot(polys, q, W, outside(H)), atStem = stemSlot(polys, q, W, outside(H));
+        const sl = atStem && (!free || atStem.ink <= free.ink * 1.5) ? atStem : free;
+        if (sl) out.push(Object.assign(sl, { rule: 'A' }));
+      }
+      // 3. Tiefe, schmale, seitlich offene Buchten ohne Stamm (e, a, c, s, G)
+      for (const b of bays) {
+        if (b.done || !b.side || b.dep / b.mL < opt.ratio || covered(out, b.P)) continue;
+        const sl = vslot(polys, b.P, W, outside(b.H));
+        if (sl) out.push(Object.assign(sl, { rule: 'B' }));
+      }
+      return out;
+    }
+    // Schlitze mit echter Breite w (Glyph-Einheiten) aus den Polygonen ausschneiden
+    function apply(polys, slots, w) {
+      const rs = slots.map((s) => rect(s, w));
+      if (!rs.length) return polys;
+      const c = new CL.Clipper(); c.AddPaths(polys, CL.PolyType.ptSubject, true); c.AddPaths(rs, CL.PolyType.ptClip, true);
+      const out = new CL.Paths(); c.Execute(CL.ClipType.ctDifference, out, CL.PolyFillType.pftNonZero, CL.PolyFillType.pftNonZero);
+      return CL.Clipper.CleanPolygons(out, 1.5).filter((q) => q.length > 2);
+    }
+    return { plan, apply, rect };
+  })();
+
   // --- Verteilung: Zeilen über die volle Breite, je Zeile 1 bis 4 Schilder (daher verschiedene Größen).
   // Viele Zufallsvarianten durchrechnen, die mit der vollsten Matte gewinnt.
   function rand(seed) { let s = (Math.abs(seed) * 9301 + 49297) % 2147483647 || 1; return () => (s = s * 16807 % 2147483647) / 2147483647; }
@@ -628,13 +805,35 @@ const NS = (() => {
 
   // --- SVG-Pfade: gerade Linien in 1/100 Zoll
   const fU = (v) => +(v * U).toFixed(2);
+  // Buchstaben-Polygone eines Schilds, mit Entgitter-Stegen falls eingeschaltet (Breite S.slitW in Zoll, pro Größe gemerkt)
+  function polysOf(it) {
+    if (!S.slit) return it.sh.polys;
+    const sh = it.sh, k = it.th / sh.h, w = Math.min(S.slitW / k, 800); // höchstens 0,08 em, sonst frisst der Schlitz die Schrift
+    if (!sh.plan) sh.plan = SL.plan(sh.polys, { bays: true, ratio: 1.2 });
+    if (!sh.cut) sh.cut = new Map();
+    const key = Math.round(w / 4);
+    if (!sh.cut.has(key)) sh.cut.set(key, SL.apply(sh.polys, sh.plan, w));
+    return sh.cut.get(key);
+  }
   function letterPath(it) {
     const k = it.th / it.sh.h, ox = it.x + it.p, oy = it.y + it.p;
-    return it.sh.polys.map((q) => 'M' + q.map((pt) => fU(ox + (pt.X - it.sh.x0) * k) + ' ' + fU(oy + (pt.Y - it.sh.y0) * k)).join('L') + 'Z').join('');
+    return polysOf(it).map((q) => 'M' + q.map((pt) => fU(ox + (pt.X - it.sh.x0) * k) + ' ' + fU(oy + (pt.Y - it.sh.y0) * k)).join('L') + 'Z').join('');
   }
   function boxPath(it) { const x0 = fU(it.x), y0 = fU(it.y), x1 = fU(it.x + it.bw), y1 = fU(it.y + it.bh); return `M${x0} ${y0}H${x1}V${y1}H${x0}Z`; }
+  // Ablöse-Ecke (Haken „Peel corner“, nur mit Rahmen): kleines Folien-Dreieck in einer Rahmenecke, das stehen bleibt.
+  // Daran lassen sich Transferfolie und Trägerpapier leicht trennen. Bevorzugt oben links; reicht dort der Platz bis
+  // zur Schrift nicht, nimmt sie die Ecke mit dem meisten Platz. Die Schenkel liegen auf dem Rahmen.
+  function peelPath(it) {
+    const k = it.th / it.sh.h, clear = 0.04, minL = 0.06;
+    const pts = it.sh.polys.flat().map((q) => [it.p + (q.X - it.sh.x0) * k, it.p + (q.Y - it.sh.y0) * k]);
+    const room = [[0, 0], [1, 0], [1, 1], [0, 1]].map(([fx, fy]) => ({ fx, fy, L: Math.min(...pts.map(([u, v]) => (fx ? it.bw - u : u) + (fy ? it.bh - v : v))) - clear * Math.SQRT2 }));
+    const c = room[0].L >= S.peelS ? room[0] : room.reduce((a, b) => (b.L > a.L ? b : a));
+    const L = Math.min(S.peelS, c.L, it.bw / 2, it.bh / 2); if (L < minL) return '';
+    const x = it.x + (c.fx ? it.bw : 0), y = it.y + (c.fy ? it.bh : 0), sx = c.fx ? -1 : 1, sy = c.fy ? -1 : 1;
+    return `M${fU(x)} ${fU(y)}L${fU(x + sx * L)} ${fU(y)}L${fU(x)} ${fU(y + sy * L)}Z`;
+  }
   // Vorschau: pro Schild Rahmen + Buchstaben (evenodd, Buchstaben erscheinen ausgespart)
-  function tagPath(it) { return (S.box ? boxPath(it) : '') + letterPath(it); }
+  function tagPath(it) { return (S.box ? boxPath(it) + (S.peel ? peelPath(it) : '') : '') + letterPath(it); }
   function draw() {
     const mat = $('#nsMat'), grid = [];
     for (let i = 1; i < MAT; i++) grid.push(`M${i * U} 0V${MAT * U}M0 ${i * U}H${MAT * U}`);
@@ -727,18 +926,23 @@ const NS = (() => {
     $('#nsOwnList').innerHTML = l.map(([id, o]) => `<li><label><input type="checkbox" data-own="${esc(id)}"${marked.has(id) ? ' checked' : ''}><span class="on" style="font-family:'ns-${esc(id)}', var(--sans)">${esc(o.n)}</span>${o.sys ? `<span class="sys">${tr('Mac system', 'Mac-System')}</span>` : ''}</label></li>`).join('');
   }
   function syncInputs() {
-    $('#nsNames').value = S.names; $('#nsBox').checked = S.box;
-    ['pad', 'gap', 'min', 'max'].forEach((k) => ($('#ns' + k[0].toUpperCase() + k.slice(1)).value = S[k]));
+    $('#nsNames').value = S.names; $('#nsBox').checked = S.box; $('#nsSlit').checked = S.slit; $('#nsPeel').checked = S.peel;
+    ['pad', 'gap', 'min', 'max', 'slitW', 'peelS'].forEach((k) => ($('#ns' + k[0].toUpperCase() + k.slice(1)).value = S[k]));
     outs();
   }
   function outs() {
-    ['pad', 'gap', 'min', 'max'].forEach((k) => ($('#ns' + k[0].toUpperCase() + k.slice(1) + 'O').textContent = fmtLen(+S[k])));
+    ['pad', 'gap', 'min', 'max', 'peelS'].forEach((k) => ($('#ns' + k[0].toUpperCase() + k.slice(1) + 'O').textContent = fmtLen(+S[k])));
+    $('#nsSlitWO').textContent = fmtSmall(+S.slitW);
     document.querySelectorAll('.unit button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.unit === S.unit)));
-    $('#nsPad').disabled = !S.box;
+    $('#nsPad').disabled = !S.box; $('#nsPeel').disabled = !S.box;
+    $('#nsSlitW').disabled = !S.slit; $('#nsPeelS').disabled = !(S.box && S.peel);
   }
   function wire() {
     $('#nsNames').addEventListener('input', (e) => { S.names = e.target.value; save(); schedule(); });
     $('#nsBox').addEventListener('change', (e) => { S.box = e.target.checked; outs(); save(); schedule(); });
+    $('#nsSlit').addEventListener('change', (e) => { S.slit = e.target.checked; outs(); save(); draw(); });
+    $('#nsPeel').addEventListener('change', (e) => { S.peel = e.target.checked; outs(); save(); draw(); });
+    ['slitW', 'peelS'].forEach((k) => $('#ns' + k[0].toUpperCase() + k.slice(1)).addEventListener('input', (e) => { S[k] = +e.target.value; outs(); save(); draw(); }));
     ['pad', 'gap', 'min', 'max'].forEach((k) => $('#ns' + k[0].toUpperCase() + k.slice(1)).addEventListener('input', (e) => { S[k] = +e.target.value; outs(); save(); schedule(); }));
     $('#nsFind').addEventListener('input', (e) => { findQ = e.target.value.trim(); drawFonts(); });
     // Ein Klick bzw. Tipp verschiebt eine Schrift (narrensicher, kein Doppelklick nötig)
