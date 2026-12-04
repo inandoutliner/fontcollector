@@ -610,7 +610,7 @@ const NS = (() => {
       const all = hits(g.polys, 0, x), ends = [];
       for (const s of [-1, 1]) {
         const h = all.map((t) => (t - y) * s).filter((t) => t > 0.5).sort((p, q) => p - q);
-        let prev = 0, end = null, ink = 0;
+        let prev = 0, end = null, ink = 0, airW = 0;
         for (const t of h) {
           const m = y + s * (prev + t) / 2, d = depth(g.polys, x, m);
           if (d % 2) {
@@ -619,11 +619,18 @@ const NS = (() => {
               let over = 0; // längste Ausdehnung des Strichs zur Bucht hin, an mehreren Höhen gemessen (Kehlen an Serifen)
               for (const f of [0.15, 0.3, 0.5, 0.7, 0.85]) { const yy = y + s * (prev + f * th), hx = hits(g.polys, 1, yy);
                 for (let i = 0; i + 1 < hx.length; i += 2) if (hx[i] <= x && hx[i + 1] >= x) over = Math.max(over, side > 0 ? hx[i + 1] - x : x - hx[i]); }
-              if (over < (minArm || 1.5 * th)) { end = prev; break; }
+              const ext = side > 0 ? g.x1 - x : x - g.x0; // ein Arm reicht mindestens bis zur halben Restbreite des Buchstabens, eine Serife nicht
+              if (over < Math.max(minArm || 1.5 * th, 0.4 * airW, 0.5 * ext)) { end = prev; break; } // und schließt die Fläche davor zu 40 % ab (F unten: nur Serife)
             }
             if (th < 3 * w || th > 0.5 * EM) return null; // zu dünn (Regel 10) oder längs durch einen Strich statt quer
             ink += th;
-          } else if (prev > 0 && !inPoly(g.H, x, m)) { end = prev; break; }
+          } else {
+            if (prev > 0 && !inPoly(g.H, x, m)) { end = prev; break; }
+            if (side) { // Breite dieser Fläche zur Bucht hin (bis zum nächsten Strich oder zur Hülle)
+              const hx = hits(g.polys, 1, m).concat(hits([g.H], 1, m)).filter((v) => (v - x) * side > 0).map((v) => (v - x) * side);
+              airW = hx.length ? Math.min(...hx) : 0;
+            }
+          }
           prev = t;
         }
         ends.push({ end: end === null ? prev : end, ink });
@@ -634,7 +641,8 @@ const NS = (() => {
     // Prüft den Schnitt auch an beiden Schlitzkanten (x ± w/2), damit er jeden Strich ganz durchtrennt
     function cutW(g, x, region, w, side, minArm) {
       const c = cut(g, x, region, w, side, minArm); if (!c) return null;
-      for (const o of [-w / 2, w / 2]) { const e = cut(g, x + o, region, w, side, minArm); if (!e) return null; c.top = Math.min(c.top, e.top); c.bot = Math.max(c.bot, e.bot); c.both = c.both && e.both; }
+      const t0 = c.top, b0 = c.bot; // Ränder dürfen den Schnitt nur wenig verlängern (schräge Strichkanten), nie durch eine Serife, an der die Mitte stoppt
+      for (const o of [-w / 2, w / 2]) { const e = cut(g, x + o, region, w, side, minArm); if (!e) return null; c.top = Math.max(Math.min(c.top, e.top), t0 - 3 * w); c.bot = Math.min(Math.max(c.bot, e.bot), b0 + 3 * w); c.both = c.both && e.both; }
       return c;
     }
     // Wunschstelle x, sonst knapp daneben (bis 0,06 em), falls dort ein Strich zu dünn ist oder die Fläche endet
@@ -736,9 +744,9 @@ const NS = (() => {
       for (const q of holes) {
         if (covered(q)) continue;
         const o = outers.filter((u) => CL.Clipper.PointInPolygon(q[0], u.q) !== 0).sort((a, b) => a.A - b.A)[0]; if (!o) continue;
-        const G = { polys, H: o.H, h: gh }, b = bbox(q);
+        const G = { polys, H: o.H, h: gh, x0: gb.x0, x1: gb.x1 }, b = bbox(q);
         const st = upper ? stem(q, null, null, 0, G) : null;
-        if (st && add(cutW(G, atStem(st, w), q, w))) continue;
+        if (st && add(cutW(G, atStem(st, w), q, w, st.side, 0.4 * (b.x1 - b.x0)))) continue; // Fuß-Serife von P, R bleibt
         // mittig; bei mehreren Löchern (g, 8) möglichst eine gemeinsame Flucht durch die Mitte der Überlappung
         let x0 = b.x0, x1 = b.x1;
         for (const r of holes) { const c = bbox(r); if (r !== q && c.x0 < x1 && c.x1 > x0 && Math.min(x1, c.x1) - Math.max(x0, c.x0) > 4 * w) { x0 = Math.max(x0, c.x0); x1 = Math.min(x1, c.x1); } }
@@ -762,7 +770,7 @@ const NS = (() => {
       const all = []; for (const o of outers) for (const B of bays(o)) all.push([o, B]);
       all.sort((a, b) => b[1].horiz - a[1].horiz);
       for (const [o, B] of all) {
-        const G = { polys, H: o.H, h: gh };
+        const G = { polys, H: o.H, h: gh, x0: gb.x0, x1: gb.x1 };
         if (B.horiz && B.flat) continue;                                            // H, A unten: flaches Ende, kein Schnitt
         if (B.tips && POINTED) { for (const tx of B.tips) if (!out.some((c) => Math.abs(c.x - tx) < 0.1 * EM)) add(near(G, tx + ((bbox(B.P).x0 + bbox(B.P).x1) / 2 >= tx ? 1 : -1) * w, B.P, w)); continue; } // W oben: jede Spitze
         if (covered(B.P)) continue;
