@@ -572,13 +572,13 @@ const NS = (() => {
   }
 
   // --- Entgitter-Stege (Haken „Weeding slits“): feine Schlitze durch den Strich, damit Innenteile am Restgitter hängen.
-  // Regel A: jedes Innenloch (o, a, e, B, 8 …) bekommt einen Schlitz ins Freie, an der dünnsten Stelle, bevorzugt unten.
-  // Regel B: tiefe, schmale, seitlich offene Buchten (e unten, a oben, c, s, G) bekommen einen zweiten Schlitz quer über den Strich.
-  // Allgemeine Regeln, kein Buchstabe ist einzeln festgelegt. Geplant wird einmal pro Form, die Breite kommt pro Schild dazu.
+  // Jedes Innenloch (o, a, e, B, 8 …) bekommt EINEN senkrechten Schnitt, der oben UND unten bis ganz nach draußen geht
+  // (außerhalb der Buchstaben-Hülle): zwei Stege auf einer Flucht, an der Stelle mit der wenigsten Strichstärke nahe der Mitte.
+  // So läuft der Schnitt beim a durch den oberen Bogen, beim e durch den unteren Strich, bei 8/B durch beide Löcher.
+  // Tiefe, schmale, seitlich offene Buchten ohne Loch (c, s, G) bekommen denselben Schnitt. Kein Buchstabe ist einzeln festgelegt.
   const SL = (() => {
     const CL = window.ClipperLib;
     const EM = 10000;
-    const DIRS = [[0, 1, 1], [0, -1, 1.2], [1, 1, 1.15], [1, -1, 1.15]]; // [Achse (0 = senkrecht, 1 = waagrecht), Richtung, Gewicht]: unten bevorzugt
     // Schnittpunkte eines Strahls mit allen Kanten. axis 0: Linie x = c, Werte = y; axis 1: Linie y = c, Werte = x.
     const BB = new WeakMap();
     function bb(q) { let b = BB.get(q); if (!b) BB.set(q, b = bbox(q)); return b; }
@@ -594,46 +594,50 @@ const NS = (() => {
     }
     // Wie viele Konturen enthalten den Punkt (0 = außen, ungerade = Schrift, gerade > 0 = Loch)
     const depth = (polys, x, y) => { let d = 0; for (const q of polys) { const b = bb(q); if (x < b.x0 || x > b.x1 || y < b.y0 || y > b.y1) continue; if (CL.Clipper.PointInPolygon({ X: x, Y: y }, q) === 1) d++; } return d; };
-    const pt = (axis, c, v) => axis ? [v, c] : [c, v];
     const area = (q) => Math.abs(CL.Clipper.Area(q));
     function bbox(q) { let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity; for (const p of q) { if (p.X < x0) x0 = p.X; if (p.X > x1) x1 = p.X; if (p.Y < y0) y0 = p.Y; if (p.Y > y1) y1 = p.Y; } return { x0, y0, x1, y1 }; }
 
-    // Von Startwert v (auf Linie c) in Richtung s: erstes Verlassen der Schrift. Gibt {a: Eintritt, b: Austritt} oder null.
-    // inside: Start liegt schon in der Schrift (Loch-Rand) -> a = v.
-    function run(polys, axis, c, v, s, startsInInk) {
-      const h = hits(polys, axis, c).map((t) => (t - v) * s).filter((t) => t > 0.5).sort((p, q) => p - q);
-      if (startsInInk) return h.length ? { a: 0, b: h[0] } : null;
-      return h.length >= 2 ? { a: h[0], b: h[1] } : null;
+    // Von (x, y) senkrecht in Richtung s (1 = nach unten, -1 = nach oben) laufen, bis okExit erfüllt ist (freie Fläche).
+    // Gibt end (Abstand bis zum Rand der freien Fläche) und ink (durchschnittene Strichstärke) zurück.
+    function vrun(polys, x, y, s, okExit) {
+      const h = hits(polys, 0, x).map((t) => (t - y) * s).filter((t) => t > 0.5).sort((p, q) => p - q);
+      let ink = 0, prev = 0;
+      for (const t of h) {
+        const m = y + s * (prev + t) / 2, d = depth(polys, x, m);
+        if (d % 2) ink += t - prev;
+        else if (prev > 0 && okExit(x, m)) return { end: prev, ink };
+        prev = t;
+      }
+      return { end: prev, ink };
     }
-
-    // Bester Schlitz von einer Startmenge aus. starts: Liste [x, y]; fromHole: Start ist der Lochrand (schon in der Schrift).
-    function best(polys, starts, w, maxT, okExit) {
+    // Ein senkrechter Schnitt durch die Fläche q (Loch oder Bucht): nach oben UND nach unten bis ins Freie,
+    // also zwei Stege auf einer Flucht. Gewählt wird die Stelle mit der wenigsten Strichstärke, nahe der Mitte.
+    function vslot(polys, q, w, okExit) {
+      const b = bbox(q), cx = (b.x0 + b.x1) / 2, half = (b.x1 - b.x0) / 2, N = 24;
       let win = null;
-      for (const [axis, s, wt] of DIRS) for (const st of starts) {
-        const c0 = axis ? st[1] : st[0], v0 = axis ? st[0] : st[1];
-        let lo = Infinity, hi = -Infinity, ok = true;
+      for (let i = 2; i < N - 1; i++) {
+        const x = b.x0 + (b.x1 - b.x0) * i / N;
+        let top = Infinity, bot = -Infinity, ink = 0, ok = true;
         for (const o of [-w / 2, 0, w / 2]) {
-          const c = c0 + o, r = run(polys, axis, c, v0, s, false);
-          if (!r) { ok = false; break; }
-          const [ix, iy] = pt(axis, c, v0 + s * (r.a + r.b) / 2); // Mitte des Strichs muss Schrift sein
-          if (depth(polys, ix, iy) % 2 !== 1) { ok = false; break; }
-          const [ex, ey] = pt(axis, c, v0 + s * (r.b + w * 0.6));
-          if (!okExit(ex, ey)) { ok = false; break; }
-          lo = Math.min(lo, r.a); hi = Math.max(hi, r.b);
+          const hq = hits([q], 0, x + o); if (hq.length < 2) { ok = false; break; }
+          const y = (hq[0] + hq[1]) / 2; // Mitte des obersten Abschnitts der Fläche
+          if (CL.Clipper.PointInPolygon({ X: x + o, Y: y }, q) !== 1) { ok = false; break; }
+          const up = vrun(polys, x + o, y, -1, okExit), dn = vrun(polys, x + o, y, 1, okExit);
+          if (!up.ink || !dn.ink) { ok = false; break; }
+          top = Math.min(top, y - up.end); bot = Math.max(bot, y + dn.end); ink = Math.max(ink, up.ink + dn.ink);
         }
         if (!ok) continue;
-        const th = hi - lo; if (th > maxT) continue;
-        const score = th * wt;
-        if (!win || score < win.score) win = { score, axis, s, c: c0, v0, a: Math.max(0, lo - w), b: hi + w * 0.6 };
+        const score = ink * (1 + 0.6 * Math.abs(x - cx) / (half || 1));
+        if (!win || score < win.score) win = { score, x, top, bot };
       }
       return win;
     }
     function rect(sl, w) {
-      const { axis, s, c, v0, a, b } = sl, p = [];
-      const v1 = v0 + s * a, v2 = v0 + s * b;
-      for (const [cc, vv] of [[c - w / 2, v1], [c + w / 2, v1], [c + w / 2, v2], [c - w / 2, v2]]) { const [x, y] = pt(axis, cc, vv); p.push({ X: Math.round(x), Y: Math.round(y) }); }
-      return p;
+      const x0 = Math.round(sl.x - w / 2), x1 = Math.round(sl.x + w / 2), y0 = Math.round(sl.top - w * 0.6), y1 = Math.round(sl.bot + w * 0.6);
+      return [{ X: x0, Y: y0 }, { X: x1, Y: y0 }, { X: x1, Y: y1 }, { X: x0, Y: y1 }];
     }
+    // Läuft ein schon geplanter Schnitt durch die Fläche q?
+    const covered = (slots, q) => slots.some((sl) => { const h = hits([q], 0, sl.x); return h.length >= 2 && h[0] < sl.bot && h[h.length - 1] > sl.top; });
     // Punkte im Inneren eines Polygons (Raster), nach Gewicht gefiltert
     function inner(q, n, keep) {
       const b = bbox(q), out = [];
@@ -654,18 +658,23 @@ const NS = (() => {
     }
     const segDist = (px, py, a, b) => { const dx = b.X - a.X, dy = b.Y - a.Y, L = dx * dx + dy * dy || 1; let t = ((px - a.X) * dx + (py - a.Y) * dy) / L; t = Math.max(0, Math.min(1, t)); return Math.hypot(px - (a.X + t * dx), py - (a.Y + t * dy)); };
 
-    // Schlitzlage für eine Form berechnen (einmal pro Form). opt: {ratio}
+    // Schnittlage für eine Form berechnen (einmal pro Form). opt: {bays, ratio}
     function plan(polys, opt) {
-      const W = 0.045 * EM, maxT = 0.32 * EM, out = [];
-      const ext = (x, y) => depth(polys, x, y) === 0;
-      // Regel A: Löcher (Orientierung negativ), ins Freie
-      for (const q of polys) {
-        if (CL.Clipper.Orientation(q) || area(q) < (0.05 * EM) ** 2) continue;
-        const starts = inner(q, 10, (x, y) => { const d = depth(polys, x, y); return d > 0 && d % 2 === 0; }); // nur echte Lochfläche
-        const sl = best(polys, starts, W, maxT, ext);
+      const W = 0.045 * EM, out = [];
+      // „Ganz draußen“ = außerhalb der konvexen Hülle des Buchstabens. So läuft der Schnitt auch durch Buchten
+      // hindurch bis über den äußeren Strich (a: durch den oberen Bogen, e: durch den unteren Strich).
+      const outers = polys.filter((q) => CL.Clipper.Orientation(q)).map((q) => ({ q, H: hull(q), A: area(q) }));
+      const hullOf = (q) => { const p = q[0], o = outers.filter((u) => CL.Clipper.PointInPolygon(p, u.q) !== 0).sort((a, b) => a.A - b.A)[0]; return o ? o.H : null; };
+      const outside = (H) => (x, y) => CL.Clipper.PointInPolygon({ X: x, Y: y }, H) === 0 && depth(polys, x, y) === 0;
+      // Regel A: jedes Loch, größte zuerst, bekommt einen senkrechten Schnitt mit Steg oben und unten
+      const holes = polys.filter((q) => !CL.Clipper.Orientation(q) && area(q) >= (0.05 * EM) ** 2).sort((p, q) => area(q) - area(p));
+      for (const q of holes) {
+        if (covered(out, q)) continue; // z. B. 8, B: ein Schnitt geht durch beide Löcher
+        const H = hullOf(q); if (!H) continue;
+        const sl = vslot(polys, q, W, outside(H));
         if (sl) out.push(Object.assign(sl, { rule: 'A' }));
       }
-      // Regel B: tiefe, schmale Buchten der Außenkontur
+      // Regel B: tiefe, schmale, seitlich offene Buchten (c, s, G, e/a falls noch nicht geschnitten), ebenfalls oben und unten
       if (opt.bays) for (const q of polys) {
         if (!CL.Clipper.Orientation(q)) continue;
         const H = hull(q), c = new CL.Clipper();
@@ -682,12 +691,10 @@ const NS = (() => {
             if (L > mL && onH(a) && onH(b) && onH({ X: (a.X + b.X) / 2, Y: (a.Y + b.Y) / 2 })) { mL = L; mouth = [a, b]; }
           }
           if (!mouth) continue;
-          const dl = (x, y) => segDist(x, y, mouth[0], mouth[1]);
-          let dep = 0; P.forEach((p) => { dep = Math.max(dep, dl(p.X, p.Y)); });
-          if (dep < 0.12 * EM || dep / mL < opt.ratio || Math.abs(mouth[1].Y - mouth[0].Y) < Math.abs(mouth[1].X - mouth[0].X)) continue; // nur seitlich offene Buchten (e, a, c, s, G), nicht m, n, u, M, W
-          const starts = inner(P, 14, (x, y) => dl(x, y) > dep * 0.45);
-          const notP = (x, y) => ext(x, y) && CL.Clipper.PointInPolygon({ X: x, Y: y }, P) !== 1;
-          const sl = best(polys, starts, W, maxT, notP);
+          let dep = 0; P.forEach((p) => { dep = Math.max(dep, segDist(p.X, p.Y, mouth[0], mouth[1])); });
+          if (dep < 0.12 * EM || dep / mL < opt.ratio || Math.abs(mouth[1].Y - mouth[0].Y) < Math.abs(mouth[1].X - mouth[0].X)) continue; // nur seitlich offene Buchten, nicht m, n, u, M, W
+          if (covered(out, P)) continue;
+          const sl = vslot(polys, P, W, outside(H));
           if (sl) out.push(Object.assign(sl, { rule: 'B' }));
         }
       }
@@ -695,7 +702,7 @@ const NS = (() => {
     }
     // Schlitze mit echter Breite w (Glyph-Einheiten) aus den Polygonen ausschneiden
     function apply(polys, slots, w) {
-      const rs = slots.filter((s) => s.axis !== undefined).map((s) => rect(s, w));
+      const rs = slots.map((s) => rect(s, w));
       if (!rs.length) return polys;
       const c = new CL.Clipper(); c.AddPaths(polys, CL.PolyType.ptSubject, true); c.AddPaths(rs, CL.PolyType.ptClip, true);
       const out = new CL.Paths(); c.Execute(CL.ClipType.ctDifference, out, CL.PolyFillType.pftNonZero, CL.PolyFillType.pftNonZero);
