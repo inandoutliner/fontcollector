@@ -70,6 +70,8 @@ nav a[aria-current="page"] { background: var(--fg); color: var(--bg); }
 .ideas a:hover, .ideas a[aria-current="page"] { background: var(--fg); color: var(--bg); }
 .faq h3 { margin: 0 0 6px; font: 700 16px/1.25 var(--sans); }
 .faq p { margin: 0; color: var(--dim); max-width: 60ch; }
+.faq ol { grid-column: 1 / -1; margin: 0; padding-left: 1.3em; color: var(--dim); max-width: 70ch; display: grid; gap: 8px; }
+.faq ol li::marker { color: var(--fg); font-weight: 700; }
 
 .hero { min-height: 62vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 40px 20px 30px; }
 .hero h2 { margin: 0; font: 800 clamp(48px, 10.5vw, 168px)/.84 var(--sans); letter-spacing: -.045em; text-transform: uppercase; }
@@ -190,6 +192,7 @@ footer { border-top: 1px solid var(--line); padding: 22px 20px 30px; display: fl
 @media (pointer: fine) { .touch-only { display: none !important; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "de", "mainEntity": [{"@type": "Question", "name": "Was kann ich mit den Namen beschriften?", "acceptedAnswer": {"@type": "Answer", "text": "Mitgebseltüten, Becher, Luftballons, Tischkarten und Bastelsets. Jedes Kind bekommt mindestens einen Namen, weitere Größen füllen den Rest der Matte."}}, {"@type": "Question", "name": "Geht das auch auf Papiertüten oder Karton?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Entweder aus Folie plotten und aufkleben oder direkt aus Tonkarton schneiden. Der Entgitterrahmen ist freiwillig, ohne Haken kommen nur die Buchstaben."}}, {"@type": "Question", "name": "Wie lange dauert das?", "acceptedAnswer": {"@type": "Answer", "text": "Namen eintippen und herunterladen dauert etwa zwei Minuten. Das Plotten einer ganzen Matte ein paar Minuten mehr."}}]}</script>
 </head>
 <body>
 <header>
@@ -287,7 +290,12 @@ footer { border-top: 1px solid var(--line); padding: 22px 20px 30px; display: fl
       </ol>
     </div>
   </div>
-  <section class="ideas mono" aria-label="Ideas"><!--THEMEN--><h2>Weitere Ideen</h2><a href="https://inandoutliner.com/de/">Namensschilder</a><a href="https://inandoutliner.com/de/kita-namensaufkleber/">Kita &amp; Schule</a><a href="https://inandoutliner.com/de/vorratsglaeser-etiketten/">Vorratsgläser</a><a href="https://inandoutliner.com/de/hochzeit-tischkarten/">Hochzeit</a><a href="https://inandoutliner.com/de/weihnachten-namen/">Weihnachten</a><a href="https://inandoutliner.com/de/spielzeugkisten-etiketten/">Spielzeugkisten</a><a href="https://inandoutliner.com/de/kindergeburtstag-namen/" aria-current="page">Kindergeburtstag</a><a href="https://inandoutliner.com/de/valentinstag-namen/">Valentinstag</a><a href="https://inandoutliner.com/de/bastelzimmer-etiketten/">Bastelzimmer</a><a href="https://inandoutliner.com/de/trinkflaschen-namen/">Trinkflaschen</a><!--/THEMEN--></section>
+  <section class="ideas mono" aria-label="Ideas"><!--THEMEN--><h2>Weitere Ideen</h2><a href="https://inandoutliner.com/de/">Namensschilder</a><a href="https://inandoutliner.com/de/kita-namensaufkleber/">Kita &amp; Schule</a><a href="https://inandoutliner.com/de/vorratsglaeser-etiketten/">Vorratsgläser</a><a href="https://inandoutliner.com/de/hochzeit-tischkarten/">Hochzeit</a><a href="https://inandoutliner.com/de/weihnachten-namen/">Weihnachten</a><a href="https://inandoutliner.com/de/spielzeugkisten-etiketten/">Spielzeugkisten</a><a href="https://inandoutliner.com/de/kindergeburtstag-namen/" aria-current="page">Kindergeburtstag</a><a href="https://inandoutliner.com/de/valentinstag-namen/">Valentinstag</a><a href="https://inandoutliner.com/de/bastelzimmer-etiketten/">Bastelzimmer</a><a href="https://inandoutliner.com/de/trinkflaschen-namen/">Trinkflaschen</a><a href="https://inandoutliner.com/de/geschenkanhaenger-namen/">Geschenkanhänger</a><a href="https://inandoutliner.com/de/osternest-namen/">Ostern</a><!--/THEMEN--></section>
+  <section class="faq" aria-labelledby="themaT">
+    <h2 id="themaT">So plottest du Namen für den Kindergeburtstag</h2>
+    <ol><li>Gästeliste einfügen, ein Kind pro Zeile.</li><li>Bunte, kräftige Schriften wählen, die zum Motto passen.</li><li>SVG herunterladen, in Design Space Hochladen, zur Arbeitsfläche hinzufügen, alles markieren, Anfügen, dann Make It auf der 30 × 30 cm (12 × 12 Zoll) Matte mit Vinyl.</li></ol>
+    <div><h3>Was kann ich mit den Namen beschriften?</h3><p>Mitgebseltüten, Becher, Luftballons, Tischkarten und Bastelsets. Jedes Kind bekommt mindestens einen Namen, weitere Größen füllen den Rest der Matte.</p></div><div><h3>Geht das auch auf Papiertüten oder Karton?</h3><p>Ja. Entweder aus Folie plotten und aufkleben oder direkt aus Tonkarton schneiden. Der Entgitterrahmen ist freiwillig, ohne Haken kommen nur die Buchstaben.</p></div><div><h3>Wie lange dauert das?</h3><p>Namen eintippen und herunterladen dauert etwa zwei Minuten. Das Plotten einer ganzen Matte ein paar Minuten mehr.</p></div>
+  </section>
   <section class="faq" aria-labelledby="faqT">
     <h2 id="faqT">Namensaufkleber mit dem Plotter, ganz einfach</h2>
     <div><h3>Was macht Mat Filler?</h3><p>Ein kostenloser Generator für Namensaufkleber für Schneideplotter. Du tippst eine Liste mit Namen, wählst Schriften, und er füllt eine 12 × 12 Zoll Matte (30 × 30 cm) mit Namensschildern in verschiedenen Größen, damit keine Folie verschwendet wird. Ideal für Schulsachen, Trinkflaschen, Brotdosen, Kita-Fächer, Gastgeschenke und Etiketten.</p></div>

@@ -69,6 +69,8 @@ nav a[aria-current="page"] { background: var(--fg); color: var(--bg); }
 .ideas a:hover, .ideas a[aria-current="page"] { background: var(--fg); color: var(--bg); }
 .faq h3 { margin: 0 0 6px; font: 700 16px/1.25 var(--sans); }
 .faq p { margin: 0; color: var(--dim); max-width: 60ch; }
+.faq ol { grid-column: 1 / -1; margin: 0; padding-left: 1.3em; color: var(--dim); max-width: 70ch; display: grid; gap: 8px; }
+.faq ol li::marker { color: var(--fg); font-weight: 700; }
 
 .hero { min-height: 62vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 40px 20px 30px; }
 .hero h2 { margin: 0; font: 800 clamp(48px, 10.5vw, 168px)/.84 var(--sans); letter-spacing: -.045em; text-transform: uppercase; }
@@ -189,6 +191,7 @@ footer { border-top: 1px solid var(--line); padding: 22px 20px 30px; display: fl
 @media (pointer: fine) { .touch-only { display: none !important; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "What can I make with the small words?", "acceptedAnswer": {"@type": "Answer", "text": "Mugs, glass jars, cards, treat bags, gift boxes and classroom Valentine cards. Small words look great on candy jars, large ones on mugs and pillows."}}, {"@type": "Question", "name": "Can I cut red and pink vinyl?", "acceptedAnswer": {"@type": "Answer", "text": "The SVG is all black on purpose, so Design Space treats it as one cut. Load any color you like, or cut the same SVG twice in two colors."}}, {"@type": "Question", "name": "Can I make Valentines for a whole class?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Paste the class list and every child gets at least one name. Add a line like “Be mine” to fill the gaps."}}]}</script>
 </head>
 <body>
 <header>
@@ -286,7 +289,12 @@ footer { border-top: 1px solid var(--line); padding: 22px 20px 30px; display: fl
       </ol>
     </div>
   </div>
-  <section class="ideas mono" aria-label="Ideas"><!--THEMEN--><h2>More ideas</h2><a href="https://inandoutliner.com/">Name tags</a><a href="https://inandoutliner.com/classroom-name-labels/">Classroom labels</a><a href="https://inandoutliner.com/pantry-labels/">Pantry labels</a><a href="https://inandoutliner.com/wedding-place-cards/">Wedding place cards</a><a href="https://inandoutliner.com/christmas-stocking-names/">Christmas stockings</a><a href="https://inandoutliner.com/toy-bin-labels/">Toy bin labels</a><a href="https://inandoutliner.com/party-favor-names/">Party favors</a><a href="https://inandoutliner.com/valentines-day-names/" aria-current="page">Valentine&#x27;s Day</a><a href="https://inandoutliner.com/craft-room-labels/">Craft room labels</a><a href="https://inandoutliner.com/tumbler-name-decals/">Tumbler names</a><!--/THEMEN--></section>
+  <section class="ideas mono" aria-label="Ideas"><!--THEMEN--><h2>More ideas</h2><a href="https://inandoutliner.com/">Name tags</a><a href="https://inandoutliner.com/classroom-name-labels/">Classroom labels</a><a href="https://inandoutliner.com/pantry-labels/">Pantry labels</a><a href="https://inandoutliner.com/wedding-place-cards/">Wedding place cards</a><a href="https://inandoutliner.com/christmas-stocking-names/">Christmas stockings</a><a href="https://inandoutliner.com/toy-bin-labels/">Toy bin labels</a><a href="https://inandoutliner.com/party-favor-names/">Party favors</a><a href="https://inandoutliner.com/valentines-day-names/" aria-current="page">Valentine&#x27;s Day</a><a href="https://inandoutliner.com/craft-room-labels/">Craft room labels</a><a href="https://inandoutliner.com/tumbler-name-decals/">Tumbler names</a><a href="https://inandoutliner.com/gift-tag-names/">Gift tags</a><a href="https://inandoutliner.com/easter-basket-names/">Easter baskets</a><!--/THEMEN--></section>
+  <section class="faq" aria-labelledby="themaT">
+    <h2 id="themaT">How to cut Valentine’s Day names with Cricut</h2>
+    <ol><li>Type names and short words like Love, XOXO or Be mine, one per line.</li><li>Pick romantic serif fonts and one bold font for contrast.</li><li>Download the SVG, then in Design Space choose Upload, add it to the canvas, select all, Attach and Make It on a 12 × 12 in mat with vinyl.</li></ol>
+    <div><h3>What can I make with the small words?</h3><p>Mugs, glass jars, cards, treat bags, gift boxes and classroom Valentine cards. Small words look great on candy jars, large ones on mugs and pillows.</p></div><div><h3>Can I cut red and pink vinyl?</h3><p>The SVG is all black on purpose, so Design Space treats it as one cut. Load any color you like, or cut the same SVG twice in two colors.</p></div><div><h3>Can I make Valentines for a whole class?</h3><p>Yes. Paste the class list and every child gets at least one name. Add a line like “Be mine” to fill the gaps.</p></div>
+  </section>
   <section class="faq" aria-labelledby="faqT">
     <h2 id="faqT">Name stickers for Cricut, made easy</h2>
     <div><h3>What does Mat Filler do?</h3><p>It is a free name tag generator for cutting machines. You type a list of names, pick fonts, and it packs a 12 × 12 in mat full of name labels in different sizes, so no vinyl goes to waste. Great for school supplies, water bottles, lunch boxes, party favors and classroom labels.</p></div>
