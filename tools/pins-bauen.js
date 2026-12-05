@@ -115,17 +115,23 @@ function rows() {
 // functions/pins/feed/[file].js die Feeds /pins/feed/en.xml und /pins/feed/de.xml (nur Pins, deren Termin erreicht ist).
 function plan(list) {
   const done = new Set((fs.existsSync(path.join(ROOT, 'pins/gepostet.txt')) ? fs.readFileSync(path.join(ROOT, 'pins/gepostet.txt'), 'utf8') : '').split(/\s+/).filter(Boolean));
-  const todo = list.filter((r) => !done.has(r.key)), rss = CFG.mode === 'rss';
+  const rss = CFG.mode === 'rss', feedFile = path.join(ROOT, 'pins/feed.json');
+  // RSS: was schon in feed.json steht, behält Termin und Text (Pinterest hat es evtl. schon geholt); Neues kommt pro Sprache dahinter
+  const keep = rss && fs.existsSync(feedFile) ? JSON.parse(fs.readFileSync(feedFile, 'utf8')).items.filter((i) => !done.has(i.key)) : [];
+  const kept = new Set(keep.map((i) => i.key));
+  const todo = list.filter((r) => !done.has(r.key) && !kept.has(r.key));
   const first = new Date(Date.now() + (rss ? 0 : 864e5)).toISOString().slice(0, 10);
   const start = new Date((CFG.start > first ? CFG.start : first) + 'T00:00:00Z');
   const q = (s) => '"' + String(s).replace(/"/g, '""') + '"';
-  const seen = new Set(), items = [], perLang = {};
+  const seen = new Set(keep.map((i) => i.title)), items = [...keep], perLang = {}, last = {};
+  for (const i of keep) if (!last[i.lang] || i.date > last[i.lang]) last[i.lang] = i.date;
   const lines = [['Title', 'Media URL', 'Pinterest board', 'Thumbnail', 'Description', 'Link', 'Publish date', 'Keywords'].join(',')];
   todo.forEach((r, i) => {
     const p = r.pin, title = ((r.k && p.title2) || p.title).slice(0, 100), desc = ((r.k && p.description2) || p.description).slice(0, 500);
     if (seen.has(title)) throw new Error('Titel doppelt (Pinterest lehnt das ab): ' + title); seen.add(title);
     const n = rss ? (perLang[p.lang] = (perLang[p.lang] ?? -1) + 1) : i; // RSS: jede Sprache (= ein Feed) hat ihre eigene Tagesfolge
-    const d = new Date(start.getTime() + Math.floor(n / (CFG.perDay || 1)) * 864e5).toISOString().slice(0, 10);
+    const base = rss && last[p.lang] ? Math.max(start.getTime(), Date.parse(last[p.lang].slice(0, 10) + 'T00:00:00Z') + 864e5) : start.getTime();
+    const d = new Date(base + Math.floor(n / (CFG.perDay || 1)) * 864e5).toISOString().slice(0, 10);
     const date = `${d}T${(rss ? CFG.timeUtcRss : CFG.timeUtc)[p.lang]}`;
     const link = `${ziel(p)}?utm_source=pinterest&utm_medium=${rss ? 'rss' : 'social'}&utm_campaign=${p.id}&utm_content=${r.theme}`;
     const img = `${CFG.site}/pins/img/${r.key}.jpg`;
@@ -134,7 +140,7 @@ function plan(list) {
   });
   if (rss) fs.writeFileSync(path.join(ROOT, 'pins/feed.json'), JSON.stringify({ _info: 'Erzeugt von tools/pins-bauen.js, nicht von Hand ändern.', items }, null, 1) + '\n');
   else fs.writeFileSync(path.join(ROOT, 'pins/pinterest.csv'), lines.join('\n') + '\n');
-  return `${rss ? 'pins/feed.json' : 'pins/pinterest.csv'}: ${todo.length} Pins, ${items.length ? items[0].date + ' bis ' + items[items.length - 1].date : '–'}`;
+  return `${rss ? 'pins/feed.json' : 'pins/pinterest.csv'}: ${todo.length} neue Pins` + (items.length ? ', ' + ['en', 'de'].map((l) => l + ' bis ' + items.filter((i) => i.lang === l).map((i) => i.date).sort().pop()).join(', ') : '');
 }
 
 (async () => {

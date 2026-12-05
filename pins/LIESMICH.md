@@ -24,7 +24,7 @@ Lokal testen: `npx wrangler pages dev .` im Repo, dann `http://localhost:8788/pi
 2. `node tools/pins-bauen.js` (nur ein Motiv: `node tools/pins-bauen.js <id>`), braucht Playwright.
 3. Bilder ansehen, committen, pushen. Bei `rss` ist das alles: Ab `start` erscheint täglich ein Pin pro Sprache.
 4. Bei `csv`: Jonathan lädt `pinterest.csv` hoch (Bilder müssen vorher online sein), danach die Schlüssel in `gepostet.txt` eintragen.
-5. Bevor eine neue Serie angehängt wird: alle Schlüssel aus `feed.json`, deren Termin vorbei ist, in `gepostet.txt` übernehmen und `start` auf den Tag nach dem letzten Termin setzen.
+5. Neue Serie: einfach Motive in `pins.json` ergänzen und das Skript laufen lassen. Was schon in `feed.json` steht, behält Termin und Text; Neues kommt pro Sprache hinter den letzten Termin. Nichts aus `feed.json` von Hand löschen.
 
 ## Regeln von Pinterest (Stand 12/2026)
 
