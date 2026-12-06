@@ -48,6 +48,8 @@ PAARE = [
     ('<a class="lang mono" href="https://inandoutliner.com/de/" hreflang="de" lang="de" title="Deutsche Version">DE</a>',
      '<a class="lang mono" href="https://inandoutliner.com/" hreflang="en" lang="en" title="English version">EN</a>'),
     ('rel="noopener">Support ♥</a>', 'rel="noopener">Unterstützen ♥</a>'),
+    ('title="SVG designs on Etsy"><span class="wide">Etsy </span>Shop ↗</a>', 'title="SVG-Designs auf Etsy"><span class="wide">Etsy-</span>Shop ↗</a>'),
+    ('rel="noopener">Etsy Shop</a> · <a href="https://ko-fi.com', 'rel="noopener">Etsy-Shop</a> · <a href="https://ko-fi.com'),
 
     # Werkzeug
     ('<h1>Name tags</h1><p>Type your names and pick a few fonts. Every name lands on the 12 × 12 in mat at least once, and repeats in many sizes until the sheet is full. Download one SVG and cut it on your Cricut. Free, no sign-up, and every built-in font is licensed for commercial use.</p>',

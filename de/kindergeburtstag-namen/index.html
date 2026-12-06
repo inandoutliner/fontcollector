@@ -61,6 +61,9 @@ nav a[aria-current="page"] { background: var(--fg); color: var(--bg); }
 .thanks a { color: var(--fg); }
 .lang { text-decoration: none; background: var(--tint); padding: 6px 10px; }
 .lang:hover { background: rgba(206, 228, 159, .22); }
+.shop { text-decoration: none; padding: 5px 9px; border: 1px solid var(--fg); white-space: nowrap; transition: background .2s, color .2s; }
+.shop:hover { background: var(--fg); color: var(--bg); }
+@media (max-width: 480px) { .hr { gap: 6px; } .shop, .lang, .kofi, .unit button { padding-left: 7px; padding-right: 7px; } .shop .wide { display: none; } }
 .faq { border-top: 1px solid var(--line); padding: 30px 20px 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 22px 28px; }
 .faq h2 { grid-column: 1 / -1; margin: 0; font: 800 clamp(24px, 3.4vw, 40px)/.95 var(--sans); letter-spacing: -.03em; text-transform: uppercase; }
 .ideas { border-top: 1px solid var(--line); padding: 22px 20px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
@@ -205,7 +208,7 @@ footer { border-top: 1px solid var(--line); padding: 22px 20px 30px; display: fl
     <a href="#gemerkt" data-view="gemerkt"><span>Gemerkt</span><span id="nG">(00)</span></a>
     <a href="#lizenzen" data-view="lizenzen"><span>Lizenzen</span><span></span></a>
   </nav>
-  <div class="hr"><div class="unit mono" role="group" aria-label="Einheit"><button type="button" data-unit="in">in</button><button type="button" data-unit="cm">cm</button></div><a class="lang mono" href="https://inandoutliner.com/party-favor-names/" hreflang="en" lang="en" title="English version">EN</a><a class="kofi mono" href="https://ko-fi.com/inandoutliner" target="_blank" rel="noopener">Unterstützen ♥</a></div>
+  <div class="hr"><div class="unit mono" role="group" aria-label="Einheit"><button type="button" data-unit="in">in</button><button type="button" data-unit="cm">cm</button></div><a class="lang mono" href="https://inandoutliner.com/party-favor-names/" hreflang="en" lang="en" title="English version">EN</a><a class="shop mono" href="https://www.etsy.com/shop/InAndOutliner" target="_blank" rel="noopener" title="SVG-Designs auf Etsy"><span class="wide">Etsy-</span>Shop ↗</a><a class="kofi mono" href="https://ko-fi.com/inandoutliner" target="_blank" rel="noopener">Unterstützen ♥</a></div>
 </header>
 
 <section class="hero" id="hero">
@@ -312,7 +315,7 @@ footer { border-top: 1px solid var(--line); padding: 22px 20px 30px; display: fl
 
 <footer class="mono">
   <span>Eingebaute Schriften: Google Fonts unter der SIL Open Font License. Was du damit schneidest, darfst du verkaufen.</span>
-  <span>Mat Filler von In and Out Liner · 12/2026 · <a href="https://ko-fi.com/inandoutliner" target="_blank" rel="noopener">Ko-fi</a></span>
+  <span>Mat Filler von In and Out Liner · 12/2026 · <a href="https://www.etsy.com/shop/InAndOutliner" target="_blank" rel="noopener">Etsy-Shop</a> · <a href="https://ko-fi.com/inandoutliner" target="_blank" rel="noopener">Ko-fi</a></span>
 </footer>
 
 <script>window.MF_PRESET = {"names": "Mila\nJonas\nEmil\nLotta\nIda\nMats\nFrieda\nOle\nPaula\nTom", "sel": ["bagel-fat-one", "rampart-one", "tilt-warp", "bungee", "young-serif"]};</script>
