@@ -1,0 +1,270 @@
+{
+  "_info": "Quelle für Instagram/TikTok-Beiträge. Bauen: node tools/social-bauen.js (siehe social/LIESMICH.md). Mat-Vorschau kommt aus pins/pins.json (Feld pin).",
+  "site": "https://inandoutliner.com",
+  "handle": "@inandoutliner",
+  "time": "19:00",
+  "timezone": "Europe/Berlin",
+  "posts": [
+    {
+      "id": "meet-mat-filler", "date": "2026-12-08", "format": "carousel", "pin": "fill-the-mat", "theme": "dark",
+      "kicker": "Free tool · no sign-up", "headline": "Fill a whole Cricut mat with names. Free.",
+      "slides": [
+        ["1 · Type your names", "One per line. Every name lands on the mat at least once."],
+        ["2 · Pick your fonts", "Tap to add up to 20. All 46 built-in fonts are OK to sell with."],
+        ["3 · Download one SVG", "Repeats in many sizes fill the rest of the 12 × 12 in mat."],
+        ["4 · Cut it", "Design Space: Upload, Add to Canvas, select all, Attach, Make It."]
+      ],
+      "caption": "I built a free tool that fills a whole 12×12 Cricut mat with names ✂️\n\nType a list of names, pick a few fonts, and Mat Filler puts every name on the mat at least once. Then it fills the gaps with repeats in different sizes, so almost no vinyl goes to waste. You download one SVG and cut it in Design Space.\n\nNo sign-up, no watermark, and every built-in font is licensed for commercial use.\n\nTry it: link in bio (inandoutliner.com)\nSave this for your next name project.",
+      "hashtags": "#cricut #cricutprojects #vinyldecals #svgfiles",
+      "alt": "A 12 by 12 inch cutting mat filled edge to edge with names in many fonts and sizes, each name in its own weeding box."
+    },
+    {
+      "id": "gift-tags", "date": "2026-12-09", "format": "carousel", "pin": "gift-tags", "theme": "paper", "page": "gifttags",
+      "kicker": "Christmas gift tags", "headline": "A name for every gift, cut in one go",
+      "slides": [
+        ["Type everyone on your list", "One name per line. Grandma, the neighbors, the dog."],
+        ["Pick two fonts", "A script-like serif and a bold one. Hit Shuffle until you like the layout."],
+        ["Stick them anywhere", "Kraft tags, wooden tags, boxes or straight onto wrapping paper."],
+        ["Paper instead of vinyl?", "Untick the weeding box and cut the names straight from cardstock or glitter paper."]
+      ],
+      "caption": "Wrapping 30 presents? Cut all the name tags at once 🎁\n\nType everyone on your gift list, pick two fonts and Mat Filler fills a 12×12 mat with their names in different sizes. Big ones for boxes, small ones for tags and bags.\n\nWorks with adhesive vinyl on kraft or wooden tags, or cut the names straight from cardstock.\n\nFree, no sign-up: link in bio.\nSave this for your wrapping night.",
+      "hashtags": "#cricutchristmas #gifttags #giftwrapping #cricutprojects",
+      "alt": "A cutting mat full of first names for Christmas gift tags in elegant serif and bold fonts."
+    },
+    {
+      "id": "stocking-names", "date": "2026-12-11", "format": "carousel", "pin": "christmas-stockings", "theme": "dark", "page": "christmas",
+      "kicker": "Christmas stockings", "headline": "Stocking names for the whole family in 5 minutes",
+      "slides": [
+        ["Everyone who gets a stocking", "Type one name per line. Pets are welcome too."],
+        ["Felt stockings?", "Cut on iron-on vinyl. Mirror the design in Design Space and put the vinyl shiny side down."],
+        ["Small names left over?", "Use them on ornaments, crackers, place settings and Santa's cookie jar."],
+        ["Selling at a market?", "All built-in fonts use the SIL Open Font License. Commercial use is allowed."]
+      ],
+      "caption": "Every stocking gets a name this year 🧦\n\nType the family (pets included), pick a cozy serif and a playful bold font, and download one SVG with all the names in many sizes.\n\nFelt stockings: use iron-on vinyl and mirror the design before you cut.\nThe small names: ornaments, place cards, Santa's cookie jar.\n\nFree tool, link in bio. Save this before the holidays get busy.",
+      "hashtags": "#christmasstockings #cricutchristmas #htv #cricutmade",
+      "alt": "A dark cutting mat filled with family names like Grandma, Grandpa, Mom, Dad, Emma and Noah for Christmas stockings."
+    },
+    {
+      "id": "how-it-works-reel", "date": "2026-12-12", "format": "reel", "pin": "fill-the-mat", "theme": "lime",
+      "kicker": "Free · no sign-up", "headline": "Names in. Full mat out.",
+      "slides": [
+        ["Type your names", "One per line."],
+        ["Pick your fonts", "Up to 20."],
+        ["Download one SVG", "12 × 12 in, ready for Design Space."],
+        ["Cut it", "No vinyl wasted."]
+      ],
+      "caption": "Names in, full mat out ✂️\n\nMat Filler packs every name onto a 12×12 Cricut mat and fills the gaps with repeats in different sizes. One SVG, one cut.\n\nFree, no sign-up: link in bio (inandoutliner.com)",
+      "hashtags": "#cricut #cricuttips #vinylcrafts #svgfiles",
+      "alt": "Short slideshow: type names, pick fonts, download one SVG and cut a full mat of name labels."
+    },
+    {
+      "id": "no-vinyl-waste", "date": "2026-12-14", "format": "carousel", "pin": "no-vinyl-waste", "theme": "lime",
+      "kicker": "Vinyl saving tip", "headline": "Stop wasting vinyl. Use every inch of the mat.",
+      "slides": [
+        ["The problem", "One name per cut leaves most of the sheet as scrap."],
+        ["Fill the gaps", "Mat Filler repeats your names in different sizes until the 12 × 12 in sheet is full."],
+        ["Check the numbers", "Above the preview you see how many tags you get and how much of the mat is filled."],
+        ["Got scraps?", "Lower “Largest letter height” under Fine-tuning and cut small labels from leftovers."]
+      ],
+      "caption": "How much vinyl ends up in your scrap bin? 🫣\n\nCutting one name at a time leaves most of the sheet unused. Mat Filler puts every name on the mat at least once and fills the rest with repeats in different sizes, so the whole 12×12 sheet becomes usable labels.\n\nTip for scraps: lower the largest letter height and cut small labels from your leftovers.\n\nFree tool, link in bio.",
+      "hashtags": "#cricuttips #vinylcrafts #cricuthacks #craftingtips",
+      "alt": "A cutting mat completely filled with name labels in different sizes, leaving almost no empty vinyl."
+    },
+    {
+      "id": "tumbler-names", "date": "2026-12-15", "format": "carousel", "pin": "tumbler-names", "theme": "paper", "page": "tumbler",
+      "kicker": "Last-minute gift", "headline": "Names for every tumbler, cup and bottle",
+      "slides": [
+        ["Type the names", "One per cup, tumbler or bottle."],
+        ["Size guide", "Tumblers: names about 1–2 in tall. Kids' bottles: smaller. The mat has every size."],
+        ["Can't pick a font?", "Type one name, pick several fonts and compare them all on one mat."],
+        ["Make it last", "Permanent vinyl like Oracal 651. Hand washing keeps it looking new the longest."]
+      ],
+      "caption": "Last-minute gift idea: a tumbler with their name on it 🥤\n\nType the names, pick a few fonts and you get every name in several sizes on one mat. Tumblers usually take names 1 to 2 inches tall, kids' bottles a bit smaller.\n\nCan't decide on a font? Type just one name and select several fonts to compare them side by side.\n\nFree, link in bio. Save this for gift season.",
+      "hashtags": "#tumblers #personalizedgifts #cricutgifts #vinyldecals",
+      "alt": "A cutting mat with names in many sizes ready to be applied to tumblers, cups and water bottles."
+    },
+    {
+      "id": "phone-to-cricut", "date": "2026-12-16", "format": "carousel", "pin": "phone-to-cricut", "theme": "dark",
+      "kicker": "No computer needed", "headline": "From your phone straight to Design Space",
+      "slides": [
+        ["Open inandoutliner.com", "It runs in the browser on iPhone and iPad. No app, no account."],
+        ["Download the SVG", "Share the file and choose “Save to Files”."],
+        ["Design Space app", "Upload, pick the image, Add to Canvas. It comes in at exactly 12 × 12 in."],
+        ["Select all → Attach → Make It", "The layout stays exactly like the preview."]
+      ],
+      "caption": "No computer? No problem 📱\n\nMat Filler runs in your phone's browser. Type the names, pick fonts, download the SVG, choose “Save to Files”, then upload it in the Design Space app. It lands at exactly 12×12 in.\n\nSelect all, Attach, Make It. Done.\n\nFree, no account: link in bio. Save this for later.",
+      "hashtags": "#cricutdesignspace #cricuttips #cricutjoy #svgfiles",
+      "alt": "A phone-friendly guide next to a mat of name labels, showing the steps from browser to Design Space."
+    },
+    {
+      "id": "party-favors", "date": "2026-12-18", "format": "carousel", "pin": "party-favors", "theme": "lime", "page": "party",
+      "kicker": "Party prep", "headline": "Name decals for every party guest",
+      "slides": [
+        ["Paste the guest list", "One guest per line. Everyone gets at least one name."],
+        ["Label everything", "Favor bags, cups, balloons, place cards and goodie boxes."],
+        ["Bright, bold fonts", "Pick fonts that match the party theme."],
+        ["About two minutes", "Typing and downloading is quick. Then cut the whole 12 × 12 in mat."]
+      ],
+      "caption": "Hosting the holiday or New Year's party? 🎉\n\nPaste the guest list, pick bright fonts, and every guest's name lands on one 12×12 mat in several sizes. Big ones for cups and balloons, small ones for favor bags and place cards.\n\nTyping and downloading takes about two minutes.\n\nFree tool, link in bio.",
+      "hashtags": "#partyfavors #partydecor #cricutprojects #diyparty",
+      "alt": "A bright green cutting mat filled with children's names in bold party fonts."
+    },
+    {
+      "id": "gift-tags-reel", "date": "2026-12-19", "format": "reel", "pin": "gift-tags", "theme": "dark", "page": "gifttags",
+      "kicker": "Gift tags", "headline": "Every gift gets a name",
+      "slides": [
+        ["Type the gift list", "One name per line."],
+        ["Pick two fonts", "Then hit Shuffle."],
+        ["Download one SVG", "All names, many sizes."],
+        ["Cut once", "Tags, boxes, wrapping paper."]
+      ],
+      "caption": "Every gift gets a name, and you only cut once 🎁\n\nFree tool, link in bio (inandoutliner.com)",
+      "hashtags": "#cricutchristmas #gifttags #giftwrappingideas #cricut",
+      "alt": "Short slideshow showing a mat of gift tag names being created step by step."
+    },
+    {
+      "id": "design-space-steps", "date": "2026-12-21", "format": "carousel", "pin": "fill-the-mat", "theme": "paper",
+      "kicker": "Design Space guide", "headline": "Got the SVG? Here's how to cut it",
+      "slides": [
+        ["1 · Upload", "In Design Space: Upload, then pick the SVG."],
+        ["2 · Add to Canvas", "It comes in at exactly 12 × 12 in, as one layer."],
+        ["3 · Select all → Attach", "So the layout stays exactly as it is."],
+        ["4 · Make It", "12 × 12 in mat, material: vinyl."],
+        ["No boxes wanted?", "Untick “Weeding box” before you download."]
+      ],
+      "caption": "Save this: how to cut a Mat Filler SVG in Design Space 📌\n\n1. Upload, pick the SVG\n2. Add to Canvas (it's exactly 12×12 in, one layer)\n3. Select all, Attach\n4. Make It on a 12×12 mat with vinyl\n\nOnly want the letters? Untick “Weeding box” before downloading.\n\nThe tool is free: link in bio.",
+      "hashtags": "#cricutdesignspace #cricutforbeginners #cricuttips #svgfiles",
+      "alt": "A step-by-step guide for uploading and cutting the name mat SVG in Cricut Design Space."
+    },
+    {
+      "id": "commercial-fonts", "date": "2026-12-22", "format": "carousel", "pin": "commercial-fonts", "theme": "dark",
+      "kicker": "For small shops", "headline": "20 fonts on one mat. All OK to sell.",
+      "slides": [
+        ["46 built-in fonts", "All Google Fonts under the SIL Open Font License."],
+        ["Sell what you make", "Commercial use is allowed: Etsy, craft markets, custom orders."],
+        ["Up to 20 at once", "Tap fonts to add them and compare them on one mat."],
+        ["Your own fonts", "Upload TTF, OTF or WOFF. They stay in your browser. Check their license before selling."]
+      ],
+      "caption": "Selling what you cut? Check the font license first 👀\n\nAll 46 fonts built into Mat Filler are Google Fonts under the SIL Open Font License, which allows commercial use. Pick up to 20 and compare them on one mat.\n\nYou can upload your own fonts too. They stay in your browser, but check their license before you sell anything.\n\nFree, link in bio.",
+      "hashtags": "#commercialusefonts #cricutbusiness #smallbusiness #fonts",
+      "alt": "A dark mat showing the same names in twenty different fonts, all licensed for commercial use."
+    },
+    {
+      "id": "weeding-tips", "date": "2026-12-23", "format": "carousel", "pin": "party-favors", "theme": "paper",
+      "kicker": "Weeding tip", "headline": "Weed a full mat of names in minutes",
+      "slides": [
+        ["Weeding box", "A frame cut around each name. Peel the vinyl between the tags in one go."],
+        ["Peel corner", "Tick it under Fine-tuning: a small vinyl triangle in each tag to start peeling."],
+        ["Adjustable", "The corner size starts at 0.2 in and can be changed."],
+        ["Only the letters?", "Untick “Weeding box”. Great for cardstock and paper."]
+      ],
+      "caption": "Weeding 60 little names doesn't have to take all evening ✂️\n\nMat Filler can cut a weeding box around every name, so you peel the vinyl between the tags in one go. Turn on “Peel corner” and each tag gets a tiny triangle to start peeling from.\n\nCutting paper instead? Untick the weeding box and you only get the letters.\n\nFree, link in bio. Save this for your next big batch.",
+      "hashtags": "#weeding #cricuttips #vinylweeding #cricuthacks",
+      "alt": "A mat of party names, each inside a rectangular weeding box for fast weeding."
+    },
+    {
+      "id": "pantry-labels", "date": "2026-12-28", "format": "carousel", "pin": "pantry-labels", "theme": "paper", "page": "pantry",
+      "kicker": "New year, new pantry", "headline": "Label every jar in your pantry in one cut",
+      "slides": [
+        ["List every jar", "Flour, Sugar, Oats, Rice … one word per line."],
+        ["Calm or contrast", "One font for a matching look, or a serif plus a bold font."],
+        ["Big and small", "Large words for canisters, small ones for spice jars, all on one mat."],
+        ["Before washing", "Apply to a clean, dry jar, press firmly and wait a day."]
+      ],
+      "caption": "New year, labeled pantry 🫙\n\nType every jar and canister, pick one calm font (or a serif plus a bold one) and get all the labels on one 12×12 mat. Long words come out smaller, short ones bigger, so canisters and spice jars are covered in one cut.\n\nTip: apply to a clean, dry jar and wait a day before washing.\n\nFree tool, link in bio.",
+      "hashtags": "#pantryorganization #pantrylabels #cricutprojects #organizedhome",
+      "alt": "A cutting mat full of pantry words like Flour, Sugar, Oats and Rice in matching fonts."
+    },
+    {
+      "id": "craft-room-labels", "date": "2026-12-29", "format": "carousel", "pin": "craft-room-labels", "theme": "dark", "page": "craft",
+      "kicker": "Craft room reset", "headline": "Finally label your craft room stash",
+      "slides": [
+        ["List your supplies", "Vinyl, Iron-on, Tools, Paper … one per line."],
+        ["Boxes to drawers", "Big labels for boxes, small ones for drawers, all from one mat."],
+        ["Use your scraps", "Lower “Largest letter height” and cut on leftover vinyl."],
+        ["Any language", "The built-in fonts include German umlauts and common Latin characters."]
+      ],
+      "caption": "Is your craft room the last room you'd label? Same 😅\n\nList your supplies, pick one clean font and cut every label at once: big ones for boxes and bins, small ones for drawers and pen cups.\n\nPerfect use for vinyl scraps: lower the largest letter height so all labels stay small.\n\nFree, link in bio.",
+      "hashtags": "#craftroom #craftroomorganization #cricutprojects #vinylscraps",
+      "alt": "A dark mat with craft supply labels such as Vinyl, Iron-on, Tools and Paper."
+    },
+    {
+      "id": "pantry-reel", "date": "2026-12-30", "format": "reel", "pin": "pantry-labels", "theme": "dark", "page": "pantry",
+      "kicker": "Pantry labels", "headline": "Label every jar in one cut",
+      "slides": [
+        ["Type the jars", "One word per line."],
+        ["Pick one font", "For a calm look."],
+        ["Download one SVG", "Big and small labels."],
+        ["Cut & stick", "Clean jar, press firmly."]
+      ],
+      "caption": "Every jar labeled, one cut 🫙\n\nFree tool, link in bio (inandoutliner.com)",
+      "hashtags": "#pantryorganization #cricut #organization #pantrylabels",
+      "alt": "Short slideshow showing pantry labels being created on a full cutting mat."
+    },
+    {
+      "id": "toy-bin-labels", "date": "2027-01-01", "format": "carousel", "pin": "toy-bin-labels", "theme": "lime", "page": "toys",
+      "kicker": "After Christmas", "headline": "New toys, new bins, new labels",
+      "slides": [
+        ["One word per bin", "Lego, Books, Cars, Dolls."],
+        ["Kid-friendly fonts", "Chunky, playful letters that pre-readers can recognize by shape."],
+        ["Fabric bins?", "Use iron-on vinyl and mirror the design first."],
+        ["Add their name", "One more line and it lands on the mat in several sizes."]
+      ],
+      "caption": "Christmas is over and the toys need a home 🧸\n\nType one word per bin, pick chunky fonts kids can recognize and cut all the labels on one mat. Add your child's name as an extra line and it shows up in several sizes too.\n\nFabric bins: use iron-on vinyl and mirror the design before cutting.\n\nFree tool, link in bio.",
+      "hashtags": "#playroomorganization #toystorage #cricutprojects #kidsroom",
+      "alt": "A green and black mat with toy bin labels like Lego, Books, Cars and Dolls in playful fonts."
+    },
+    {
+      "id": "classroom-labels", "date": "2027-01-02", "format": "carousel", "pin": "classroom-labels", "theme": "paper", "page": "classroom",
+      "kicker": "Back after the break", "headline": "Name labels for your whole class on one mat",
+      "slides": [
+        ["Paste the class list", "From a spreadsheet or email, one student per line."],
+        ["Easy-to-read fonts", "Rounded, bold fonts are easiest for kids. Pick 3 to 6."],
+        ["How many?", "A class of 20 usually gives 60 to 120 labels: cubbies, folders, bottles."],
+        ["Which vinyl?", "Permanent for bottles and backpacks, removable for desks that change every year."]
+      ],
+      "caption": "Teachers: a fresh set of name labels before school starts again ✏️\n\nPaste your class list, pick 3 to 6 easy-to-read fonts, and every student gets several labels for cubbies, folders and water bottles. A class of 20 usually gives 60 to 120 labels from one mat.\n\nFree, no sign-up: link in bio. Share this with a teacher friend.",
+      "hashtags": "#teachersofinstagram #classroomorganization #teacherhacks #cricutteacher",
+      "alt": "A white mat full of student first names in rounded, easy-to-read fonts for classroom labels."
+    },
+    {
+      "id": "class-valentines", "date": "2027-01-04", "format": "carousel", "pin": "class-valentines", "theme": "paper", "page": "valentine",
+      "kicker": "Start early", "headline": "Class Valentines with every name done",
+      "slides": [
+        ["Paste the class list", "Every child gets at least one name."],
+        ["Fill the gaps", "Add “Be mine”, “XOXO” or “Love” as extra lines."],
+        ["Two colors?", "The SVG is all black on purpose. Cut it twice, in red and pink."],
+        ["Where to stick them", "Cards, treat bags, candy jars and little boxes."]
+      ],
+      "caption": "Valentine's Day is 6 weeks away. Get the names done now 💌\n\nPaste the class list, add a few words like “Be mine” or “XOXO”, and every child gets their name on one mat. Cut it twice for red and pink.\n\nFree tool, link in bio. Save this for February.",
+      "hashtags": "#classvalentines #valentinesdiy #cricutvalentines #teachersofinstagram",
+      "alt": "A mat with children's names and words like Be mine and XOXO for class Valentine cards."
+    },
+    {
+      "id": "wedding-guests", "date": "2027-01-05", "format": "carousel", "pin": "wedding-guests", "theme": "paper", "page": "wedding",
+      "kicker": "Just engaged?", "headline": "Guest names for place cards & glasses",
+      "slides": [
+        ["Paste the guest list", "First names for glasses, full names for place cards."],
+        ["One or two fonts", "Elegant serifs keep the table setting calm."],
+        ["How many fit?", "Usually 30 to 50 short first names per mat. Big wedding? Cut it in batches."],
+        ["Rented glasses?", "Removable vinyl peels off easily afterwards."]
+      ],
+      "caption": "Engaged over the holidays? Congrats! 💍\n\nWhen you get to the details: paste your guest list, pick one or two elegant fonts and get every name on one mat, big for place cards and small for glasses and favors.\n\nAbout 30 to 50 short first names fit on one 12×12 mat. For a big wedding, cut it in batches.\n\nFree tool, link in bio. Save this for later.",
+      "hashtags": "#weddingdiy #cricutwedding #placecards #weddingplanning",
+      "alt": "A mat of wedding guest names in elegant serif fonts for place cards and glass decals."
+    },
+    {
+      "id": "wedding-reel", "date": "2027-01-06", "format": "reel", "pin": "wedding-season", "theme": "dark", "page": "wedding",
+      "kicker": "Wedding DIY", "headline": "Every guest name, one sheet",
+      "slides": [
+        ["Paste the guest list", "One name per line."],
+        ["Pick an elegant serif", "Or two."],
+        ["Download one SVG", "Every name, many sizes."],
+        ["Place cards, glasses, favors", "All from one mat."]
+      ],
+      "caption": "Every guest name from one sheet of vinyl 💍\n\nFree tool, link in bio (inandoutliner.com)",
+      "hashtags": "#weddingdiy #cricutwedding #weddingplanning #cricut",
+      "alt": "Short slideshow showing wedding guest names cut from one sheet of vinyl."
+    }
+  ]
+}
