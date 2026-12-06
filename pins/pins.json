@@ -599,6 +599,162 @@
       "description2": "Organize your vinyl, HTV and tools in one cutting session. Mat Filler fills a 12x12 in mat with your label words in many sizes. Download one free SVG for Design Space, no account.",
       "keywords": "craft room organization, cricut labels, craft storage, vinyl storage, craft room ideas, organization labels, free svg",
       "page": "craft"
+    },
+    {
+      "id": "easter-baskets",
+      "lang": "en",
+      "board": "names",
+      "page": "easter",
+      "themes": [
+        "lime",
+        "paper"
+      ],
+      "kicker": "Easter",
+      "headline": "Easter basket names for the whole family",
+      "sub": "Every kid's name on one mat. Free SVG.",
+      "names": "Emma\nNoah\nLily\nJack\nMia\nLeo\nRosie\nFinn\nIvy\nSam",
+      "fonts": [
+        "bagel-fat-one",
+        "young-serif",
+        "tilt-warp",
+        "fraunces",
+        "rampart-one"
+      ],
+      "title": "Easter Basket Names for Cricut – Free SVG for Every Kid",
+      "description": "Personalize every Easter basket and bucket in one cut: type the kids' names, pick playful fonts and Mat Filler fills a 12x12 in Cricut mat with name decals in many sizes. Free SVG, no sign-up.",
+      "title2": "Personalized Easter Buckets – Cut All the Names at Once",
+      "description2": "Easter baskets, buckets and egg-hunt bags with a name on each: type the names, choose fonts and download one SVG with a full 12x12 in mat of decals. Free online tool for Cricut, works on iPhone.",
+      "keywords": "easter basket names, personalized easter basket, easter cricut, easter bucket vinyl, kids easter ideas, name decals, free svg"
+    },
+    {
+      "id": "osternest",
+      "lang": "de",
+      "board": "names",
+      "page": "easter",
+      "themes": [
+        "lime",
+        "paper"
+      ],
+      "kicker": "Ostern",
+      "headline": "Namen für alle Osternester plotten",
+      "sub": "Jedes Kind auf einer Matte. Gratis-SVG.",
+      "names": "Lena\nFelix\nMarie\nJakob\nSophie\nPaul\nIda\nTheo\nLotta\nBen",
+      "fonts": [
+        "bagel-fat-one",
+        "young-serif",
+        "tilt-warp",
+        "fraunces",
+        "rampart-one"
+      ],
+      "title": "Osternest mit Namen plotten – gratis SVG für alle Kinder",
+      "description": "Jedes Osternest und jeder Eimer bekommt einen Namen: Namen der Kinder eintippen, fröhliche Schriften wählen und die ganze 30 x 30 cm Matte mit Aufklebern füllen. Eine SVG für Cricut, kostenlos, ohne Anmeldung.",
+      "title2": "Ostereimer & Körbchen personalisieren – Namen gratis plotten",
+      "description2": "Für Osterkörbchen, Eimer und Suchbeutel: Namen eintippen, Schriften wählen, eine SVG für die 30 x 30 cm Plottermatte herunterladen. Kostenlos, ohne Anmeldung, auch am Handy.",
+      "keywords": "osternest plotten, ostern plotten, osterkörbchen namen, plotter ostern, cricut ostern, namen plotten, svg kostenlos"
+    },
+    {
+      "id": "gift-tags",
+      "lang": "en",
+      "board": "names",
+      "page": "gifttags",
+      "themes": [
+        "paper",
+        "dark"
+      ],
+      "kicker": "Gift tags",
+      "headline": "A name for every gift, cut in one go",
+      "sub": "Tags, boxes, bags. One mat, one SVG.",
+      "names": "Mom\nDad\nGrandma\nGrandpa\nEmma\nNoah\nLily\nJack\nAunt Sue\nBen\nMia\nMax",
+      "fonts": [
+        "instrument-serif",
+        "fraunces",
+        "dm-serif-display",
+        "bagel-fat-one",
+        "young-serif"
+      ],
+      "title": "Gift Tag Names for Cricut – Label Every Present (Free SVG)",
+      "description": "No more handwritten tags: type everyone on your gift list, pick fonts and Mat Filler fills a 12x12 in Cricut mat with name decals for tags, boxes and bags. One free SVG, no sign-up.",
+      "title2": "Personalized Gift Labels – Every Name on One Vinyl Sheet",
+      "description2": "Birthdays, holidays, thank-you gifts: put a name on every box and bag. Mat Filler lays out your gift list in many sizes on one 12x12 in mat. Free SVG for Cricut Design Space.",
+      "keywords": "gift tag names, personalized gift labels, cricut gift tags, vinyl name labels, gift wrapping ideas, name decals, free svg"
+    },
+    {
+      "id": "geschenkanhaenger",
+      "lang": "de",
+      "board": "names",
+      "page": "gifttags",
+      "themes": [
+        "paper",
+        "dark"
+      ],
+      "kicker": "Geschenke",
+      "headline": "Für jedes Geschenk ein Name, alles in einem Schnitt",
+      "sub": "Anhänger, Boxen, Tüten. Eine Matte, eine SVG.",
+      "names": "Mama\nPapa\nOma\nOpa\nLena\nFelix\nMarie\nJakob\nTante Uschi\nBen\nMia\nMax",
+      "fonts": [
+        "instrument-serif",
+        "fraunces",
+        "dm-serif-display",
+        "bagel-fat-one",
+        "young-serif"
+      ],
+      "title": "Geschenkanhänger mit Namen plotten – gratis SVG",
+      "description": "Schluss mit Kuli-Anhängern: alle Namen von der Geschenkeliste eintippen, Schriften wählen und eine 30 x 30 cm Matte mit Namen für Anhänger, Boxen und Tüten füllen. Kostenlos, ohne Anmeldung.",
+      "title2": "Geschenke personalisieren – alle Namen auf einem Bogen plotten",
+      "description2": "Geburtstag, Weihnachten, Dankeschön: Jede Box und Tüte bekommt einen Namen. Mat Filler verteilt deine Liste in vielen Größen auf die Matte. Eine SVG für Cricut, kostenlos.",
+      "keywords": "geschenkanhänger plotten, geschenke personalisieren, namen plotten, plotter geschenk, cricut deutsch, geschenkverpackung, svg kostenlos"
+    },
+    {
+      "id": "wedding-season",
+      "lang": "en",
+      "board": "wedding",
+      "page": "wedding",
+      "themes": [
+        "dark",
+        "lime"
+      ],
+      "kicker": "Planning a 2027 wedding?",
+      "headline": "Every guest name, cut from one sheet",
+      "sub": "Place cards, glasses, favors. Free SVG.",
+      "names": "Olivia\nBenjamin\nSophia\nLucas\nIsla\nTheodore\nHazel\nOliver\nIvy\nSamuel\nClara\nHenry",
+      "fonts": [
+        "instrument-serif",
+        "bodoni-moda",
+        "dm-serif-display",
+        "fraunces",
+        "newsreader"
+      ],
+      "title": "Wedding DIY With Cricut – All Guest Names on One Vinyl Sheet",
+      "description": "Planning a 2027 wedding? Save hours of DIY: paste the guest list, choose elegant serif fonts and cut every name for place cards, champagne glasses and favors from one 12x12 in mat. Free SVG, no sign-up.",
+      "title2": "Elegant Guest Name Decals for Weddings – Free Cricut Generator",
+      "description2": "Serif guest names in many sizes, ready for place cards, glasses and welcome signs. Type the list, pick fonts, download one SVG for Cricut Design Space. Free, commercial-use fonts.",
+      "keywords": "wedding diy cricut, guest name decals, place card names, wedding planning 2027, cricut wedding, vinyl names, free svg"
+    },
+    {
+      "id": "hochzeit-planen",
+      "lang": "de",
+      "board": "wedding",
+      "page": "wedding",
+      "themes": [
+        "dark",
+        "lime"
+      ],
+      "kicker": "Hochzeit 2027?",
+      "headline": "Alle Gästenamen von einem Bogen plotten",
+      "sub": "Tischkarten, Gläser, Gastgeschenke. Gratis.",
+      "names": "Clara\nMaximilian\nEmilia\nLeonard\nMathilda\nValentin\nGreta\nJulius\nFrieda\nAnton",
+      "fonts": [
+        "instrument-serif",
+        "bodoni-moda",
+        "dm-serif-display",
+        "fraunces",
+        "newsreader"
+      ],
+      "title": "Hochzeit selber machen: alle Gästenamen von einem Bogen plotten",
+      "description": "Hochzeit 2027 in Planung? Gästeliste eintippen, elegante Schriften wählen und alle Namen für Tischkarten, Sektgläser und Gastgeschenke von einer 30 x 30 cm Matte plotten. Kostenlose SVG, ohne Anmeldung.",
+      "title2": "Elegante Gästenamen für die Hochzeit – gratis Plotter-Vorlage",
+      "description2": "Gästenamen in Serifenschrift und vielen Größen, fertig für Tischkarten, Gläser und Willkommensschild. Liste eintippen, Schriften wählen, eine SVG für Cricut herunterladen. Kostenlos.",
+      "keywords": "hochzeit diy, hochzeit plotten, gästenamen plotten, tischkarten, hochzeit 2027, cricut hochzeit, svg kostenlos"
     }
   ],
   "mode": "rss",
