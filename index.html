@@ -57,6 +57,14 @@ nav a[aria-current="page"] { background: var(--fg); color: var(--bg); }
 .unit button { border: 0; background: var(--tint); color: var(--fg); padding: 6px 10px; cursor: pointer; font: inherit; }
 .unit button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
 .thanks a { color: var(--fg); }
+.fb { margin: 12px 0 0; display: grid; gap: 8px; color: var(--dim); }
+.fb .row1 { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.fb button { border: 0; background: var(--tint); color: var(--fg); padding: 7px 11px; cursor: pointer; font: inherit; }
+.fb button:hover, .fb button[aria-pressed="true"] { background: rgba(206, 228, 159, .22); }
+.fb.hi .q { color: var(--fg); }
+.fb form { display: grid; gap: 6px; }
+.fb textarea { width: 100%; min-height: 84px; resize: vertical; background: var(--tint); color: var(--fg); border: 1px solid var(--line); padding: 8px; font: inherit; box-sizing: border-box; }
+.fb .hp { position: absolute; left: -9999px; }
 .lang { text-decoration: none; background: var(--tint); padding: 6px 10px; }
 .lang:hover { background: rgba(206, 228, 159, .22); }
 .shop { text-decoration: none; padding: 5px 9px; border: 1px solid var(--fg); white-space: nowrap; transition: background .2s, color .2s; }
@@ -317,6 +325,28 @@ footer { border-top: 1px solid var(--line); padding: 22px 20px 30px; display: fl
 // Sprache: index.html ist englisch, de/index.html (erzeugt mit tools/seiten-bauen.py) setzt lang="de"
 const DE = document.documentElement.lang === 'de';
 const tr = (en, de) => (DE ? de : en);
+// Lernschleife: anonyme Zähler, was auf der Seite passiert (functions/api/e.js). Keine Cookies, keine Namen, keine IP.
+// Nur auf inandoutliner.com, nicht im Claude-Artefakt, und nicht bei „Do Not Track“ / „Global Privacy Control“.
+const LIVE = /(^|\.)inandoutliner\.com$/.test(location.hostname) && !window.claude && !navigator.globalPrivacyControl && navigator.doNotTrack !== '1';
+const trackSent = new Set();
+function track(e, d = '', once = true) {
+  const k = e + '|' + d; if (!LIVE || (once && trackSent.has(k))) return; trackSent.add(k);
+  try { navigator.sendBeacon('/api/e', JSON.stringify({ e, d: String(d).slice(0, 80), p: location.pathname })); } catch (x) {}
+}
+addEventListener('error', (ev) => track('error', (ev.message || 'unknown') + (ev.lineno ? ' @' + ev.lineno : '')));
+addEventListener('unhandledrejection', (ev) => track('error', 'promise: ' + String(ev.reason && ev.reason.message || ev.reason)));
+// Frust-Klicks: 3 Klicks in unter einer Sekunde auf dasselbe Element
+let rageT = [], rageEl = null;
+document.addEventListener('click', (ev) => {
+  const el = ev.target.closest('button, a, label, input, svg, .mat') || ev.target, now = Date.now();
+  if (el.id === 'nsShuffle' || el.dataset.ns || el.type === 'range') return; // dort ist schnelles Klicken normal
+  if (el !== rageEl) { rageEl = el; rageT = []; }
+  rageT = rageT.filter((t) => now - t < 1000).concat(now);
+  if (rageT.length >= 3) { track('rage', el.id || (el.tagName.toLowerCase() + (el.className && typeof el.className === 'string' ? '.' + el.className.split(' ')[0] : ''))); rageT = []; }
+  const a = ev.target.closest('a[href^="http"]');
+  if (a && a.hostname !== location.hostname) track('out', a.hostname.replace(/^www\./, ''));
+}, true);
+track('open');
 const GF = (n) => 'https://fonts.google.com/specimen/' + n.replace(/ /g, '+');
 const FS = (s) => 'https://www.fontshare.com/fonts/' + s;
 const CATS = [['all', 'Alle'], ['g', 'Grotesk'], ['s', 'Serif'], ['d', 'Display'], ['m', 'Mono'], ['x', 'Experimentell']];
@@ -486,6 +516,7 @@ const NS = (() => {
   function face(id, buf) { try { const ff = new FontFace('ns-' + id, buf); ff.load().then((x) => document.fonts.add(x)).catch(() => {}); } catch (e) {} }
   async function loadOwn() { for (const [k, v] of await idbAll()) { if (!v || !v.buf) continue; own.set(k, { n: v.n, fam: v.fam || v.n, buf: v.buf, sys: isMac(v.fam || v.n) }); face(k, v.buf); } }
   async function addFiles(files) {
+    track('own_font');
     const msg = $('#nsUpMsg'); let ok = 0, skip = 0, fail = 0; const add = [];
     msg.textContent = tr('Reading ' + files.length + ' files …', files.length + ' Dateien werden gelesen …');
     for (const file of files) {
@@ -673,6 +704,7 @@ const NS = (() => {
     if (extra > 0) msgs.push(tr(`Only the first ${MAXNAMES} names are used.`, `Nur die ersten ${MAXNAMES} Namen werden verwendet.`));
     if (layout.missing > 0) msgs.push(tr(`${layout.missing} ${layout.missing === 1 ? 'name does' : 'names do'} not fit on the mat. Lower “Smallest letter height” or “Largest letter height”, or split the names across two sheets.`, `${layout.missing} ${layout.missing === 1 ? 'Name passt' : 'Namen passen'} nicht auf die Matte. „Kleinste Buchstabenhöhe“ oder „Größte Buchstabenhöhe“ verringern oder die Namen auf zwei Bögen verteilen.`));
     if (lo < 0.3) msgs.push(tr(`Smallest text is only ${fmtLen(lo)} tall, which is hard to weed.`, `Die kleinste Schrift ist nur ${fmtLen(lo)} hoch, das lässt sich schwer entgittern.`));
+    if (layout.missing > 0) track('warn', 'not all fit'); if (lo < 0.3) track('warn', 'tiny text');
     warn.hidden = !msgs.length; warn.className = 'note mono warn'; warn.textContent = msgs.join(' ');
   }
   // Export: genau ein Pfad mit fill-rule evenodd, Rahmen und Buchstaben zusammen (wie die Vorschau).
@@ -684,26 +716,59 @@ const NS = (() => {
   }
   const touch = () => window.matchMedia && matchMedia('(pointer: coarse)').matches;
   async function download() {
-    const svg = exportSvg(); if (!svg) return;
+    const svg = exportSvg(); if (!svg) { track('download_fail', 'empty', false); return; }
+    track('download_click', '', false);
     const name = 'mat-filler-' + slug(names().join('-')).slice(0, 40) + '-12x12in.svg', btn = $('#nsExport');
     // iPhone/iPad außerhalb des Artefakts: Teilen-Menü (In Dateien sichern, AirDrop, Design Space …)
     if (!window.claude && touch() && navigator.canShare) {
       const file = new File([svg], name, { type: 'image/svg+xml' });
       if (navigator.canShare({ files: [file] })) {
-        try { await navigator.share({ files: [file], title: name }); btn.textContent = tr('Shared', 'Geteilt'); }
-        catch (e) { btn.textContent = e && e.name === 'AbortError' ? tr('Cancelled', 'Abgebrochen') : tr('Sharing not possible', 'Teilen nicht möglich'); }
+        try { await navigator.share({ files: [file], title: name }); btn.textContent = tr('Shared', 'Geteilt'); done('share'); }
+        catch (e) { const ab = e && e.name === 'AbortError'; track(ab ? 'download_cancel' : 'download_fail', 'share', false); btn.textContent = ab ? tr('Cancelled', 'Abgebrochen') : tr('Sharing not possible', 'Teilen nicht möglich'); }
         setTimeout(label, 2200); return;
       }
     }
     let dl = null; try { dl = window.claude && claude.use ? await claude.use('downloads') : null; } catch (e) { dl = null; }
     if (dl) {
-      try { await dl.save({ filename: name, data: new Blob([svg], { type: 'image/svg+xml' }) }); btn.textContent = tr('Saved', 'Gespeichert'); }
+      try { await dl.save({ filename: name, data: new Blob([svg], { type: 'image/svg+xml' }) }); btn.textContent = tr('Saved', 'Gespeichert'); done('artifact'); }
       catch (e) { btn.textContent = e && e.code === 'declined' ? tr('Cancelled', 'Abgebrochen') : tr('Saving failed', 'Speichern fehlgeschlagen'); }
     } else {
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' })); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-      btn.textContent = tr('Saved', 'Gespeichert');
+      btn.textContent = tr('Saved', 'Gespeichert'); done('file');
     }
     setTimeout(label, 2200);
+  }
+  // Nach dem Download: Zahl der Schilder/Namen/Schriften als grobe Gruppe zählen, Feedback-Frage hervorheben
+  function done(how) {
+    const g = (n) => (n <= 1 ? '1' : n <= 5 ? '2-5' : n <= 20 ? '6-20' : '21+');
+    track('download', how, false); track('download_names', g(names().length), false); track('download_fonts', g(selected().length), false);
+    const fb = $('#fb'); if (fb) { fb.classList.add('hi'); $('#fbQ').textContent = tr('Download worked? Tell me how it went:', 'Download geklappt? Sag mir, wie es lief:'); }
+  }
+  // Feedback-Kasten unter dem Download (functions/api/feedback.js). Anonym, ohne Namen oder E-Mail.
+  function feedbackBox() {
+    if (window.claude) return; // im Claude-Artefakt gibt es keinen Server
+    const box = document.createElement('div'); box.className = 'fb mono'; box.id = 'fb';
+    box.innerHTML = `<div class="row1"><span class="q" id="fbQ">${tr('How was it?', 'Wie war es?')}</span>
+      <button type="button" data-r="up" aria-label="${tr('Good', 'Gut')}">👍</button><button type="button" data-r="down" aria-label="${tr('Not good', 'Nicht gut')}">👎</button>
+      <button type="button" data-r="idea">${tr('Idea or problem?', 'Idee oder Problem?')}</button></div>
+      <form hidden><label for="fbText" id="fbLab"></label><textarea id="fbText" maxlength="1000"></textarea><input class="hp" name="w" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="row1"><button type="submit">${tr('Send', 'Senden')}</button><span>${tr('Anonymous. Please no names, emails or other personal details.', 'Anonym. Bitte keine Namen, E-Mail-Adressen oder anderen persönlichen Angaben.')}</span></div></form>
+      <p id="fbMsg" hidden></p>`;
+    const form = box.querySelector('form'), msg = box.querySelector('#fbMsg'); let art = 'idea';
+    const send = (a, text) => fetch('/api/feedback', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ a, t: text, p: location.pathname, w: form.w.value, m: touch() ? 'touch' : 'desk' }) });
+    const LAB = { up: tr('Great! Anything you would add or change?', 'Super! Was würdest du ergänzen oder ändern?'), down: tr('Sorry! What went wrong or was confusing?', 'Schade! Was hat nicht geklappt oder war verwirrend?'), idea: tr('What should Mat Filler do better or next?', 'Was soll Mat Filler besser machen oder als Nächstes können?') };
+    box.querySelectorAll('button[data-r]').forEach((b) => b.addEventListener('click', () => {
+      art = b.dataset.r; box.querySelectorAll('button[data-r]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      track('feedback_click', art); if (art !== 'idea') send(art, '').catch(() => {});
+      form.hidden = false; msg.hidden = true; $('#fbLab').textContent = LAB[art]; $('#fbText').focus();
+    }));
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault(); const t = $('#fbText').value.trim(); if (!t) { $('#fbText').focus(); return; }
+      msg.hidden = false; msg.textContent = tr('Sending …', 'Wird gesendet …');
+      try { const r = await send(art + '+text', t); if (!r.ok) throw 0; form.hidden = true; $('#fbText').value = ''; msg.textContent = tr('Thank you! I read every message.', 'Danke! Ich lese jede Nachricht.'); }
+      catch (x) { msg.textContent = tr('Could not send. Please try again later.', 'Senden hat nicht geklappt. Bitte später noch einmal versuchen.'); }
+    });
+    document.querySelector('#nsExport').closest('.btns').parentNode.querySelector('.thanks').after(box);
   }
   function label() { $('#nsExport').textContent = !window.claude && touch() && navigator.canShare ? tr('Share SVG for Cricut', 'SVG für Cricut teilen') : tr('Download SVG for Cricut', 'SVG für Cricut herunterladen'); }
 
@@ -727,6 +792,7 @@ const NS = (() => {
     }).join('') || `<div class="grp mono">${tr('No font found.', 'Keine Schrift gefunden.')}</div>`;
   }
   function moveFont(id) {
+    track('font');
     const i = S.sel.indexOf(id), msg = $('#nsPickMsg');
     if (i >= 0) S.sel.splice(i, 1);
     else if (selected().length >= MAXSEL) { msg.textContent = tr('Already 20 fonts. Tap one above to remove it first.', 'Schon 20 Schriften. Erst oben eine antippen, um sie zu entfernen.'); msg.className = 'note mono warn'; return; }
@@ -756,20 +822,20 @@ const NS = (() => {
     $('#nsPeelS').disabled = !(S.box && S.peel);
   }
   function wire() {
-    $('#nsNames').addEventListener('input', (e) => { S.names = e.target.value; save(); schedule(); });
-    $('#nsBox').addEventListener('change', (e) => { S.box = e.target.checked; outs(); save(); schedule(); });
-    $('#nsPeel').addEventListener('change', (e) => { S.peel = e.target.checked; outs(); save(); draw(); });
-    ['peelS'].forEach((k) => $('#ns' + k[0].toUpperCase() + k.slice(1)).addEventListener('input', (e) => { S[k] = +e.target.value; outs(); save(); draw(); }));
-    ['pad', 'gap', 'min', 'max'].forEach((k) => $('#ns' + k[0].toUpperCase() + k.slice(1)).addEventListener('input', (e) => { S[k] = +e.target.value; outs(); save(); schedule(); }));
-    $('#nsFind').addEventListener('input', (e) => { findQ = e.target.value.trim(); drawFonts(); });
+    $('#nsNames').addEventListener('input', (e) => { track('names'); S.names = e.target.value; save(); schedule(); });
+    $('#nsBox').addEventListener('change', (e) => { track('option', 'box'); S.box = e.target.checked; outs(); save(); schedule(); });
+    $('#nsPeel').addEventListener('change', (e) => { track('option', 'peel'); S.peel = e.target.checked; outs(); save(); draw(); });
+    ['peelS'].forEach((k) => $('#ns' + k[0].toUpperCase() + k.slice(1)).addEventListener('input', (e) => { track('option', k); S[k] = +e.target.value; outs(); save(); draw(); }));
+    ['pad', 'gap', 'min', 'max'].forEach((k) => $('#ns' + k[0].toUpperCase() + k.slice(1)).addEventListener('input', (e) => { track('option', k); S[k] = +e.target.value; outs(); save(); schedule(); }));
+    $('#nsFind').addEventListener('input', (e) => { track('font_search'); findQ = e.target.value.trim(); drawFonts(); });
     // Ein Klick bzw. Tipp verschiebt eine Schrift (narrensicher, kein Doppelklick nötig)
     ['#nsSel', '#nsFonts'].forEach((s) => {
       $(s).addEventListener('click', (e) => { const b = e.target.closest('button[data-ns]'); if (b) moveFont(b.dataset.ns); });
       $(s).addEventListener('keydown', (e) => { const b = e.target.closest('button[data-ns]'); if (b && e.key === 'Enter') { e.preventDefault(); moveFont(b.dataset.ns); } });
     });
-    document.querySelectorAll('.unit button').forEach((b) => b.addEventListener('click', () => { S.unit = b.dataset.unit; save(); outs(); draw(); }));
+    document.querySelectorAll('.unit button').forEach((b) => b.addEventListener('click', () => { track('unit', b.dataset.unit); S.unit = b.dataset.unit; save(); outs(); draw(); }));
     $('#nsClear').addEventListener('click', () => { S.sel = []; save(); drawFonts(); schedule(); });
-    $('#nsShuffle').addEventListener('click', () => { S.seed = (S.seed || 0) + 1; save(); schedule(); });
+    $('#nsShuffle').addEventListener('click', () => { track('shuffle'); S.seed = (S.seed || 0) + 1; save(); schedule(); });
     $('#nsExport').addEventListener('click', download);
     ['#nsUpload', '#nsUploadDir'].forEach((s) => $(s).addEventListener('change', async (e) => { const fl = [...e.target.files]; e.target.value = ''; await addFiles(fl); }));
     const drop = $('#nsDrop');
@@ -788,8 +854,8 @@ const NS = (() => {
   }
   async function open() {
     if (opened) return; opened = true;
-    if (!window.opentype || !window.ClipperLib) { $('#nsBusy').textContent = tr('Could not load the tools. Please reload the page.', 'Die Werkzeuge konnten nicht laden. Bitte die Seite neu laden.'); return; }
-    syncInputs(); wire(); label(); drawFonts(); draw();
+    if (!window.opentype || !window.ClipperLib) { track('error', 'tools not loaded'); $('#nsBusy').textContent = tr('Could not load the tools. Please reload the page.', 'Die Werkzeuge konnten nicht laden. Bitte die Seite neu laden.'); return; }
+    syncInputs(); wire(); feedbackBox(); label(); drawFonts(); draw();
     await loadOwn(); drawOwn(); drawFonts(); run();
   }
   connectDb();
