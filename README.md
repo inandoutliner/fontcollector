@@ -25,6 +25,15 @@
 - `social/` – Instagram- und TikTok-Beiträge: `posts.json` (Quelle), `img/` (fertige Karussells, Reels, Texte). Bauen mit `node tools/social-bauen.js`, Details in `social/LIESMICH.md`.
 - `KARTE.md` – Inhaltsverzeichnis von `index.html` (`python3 werkstatt/werkzeuge/karte.py fontcollector`).
 
+## Lernschleife (seit 12/2026)
+
+Anonym mitzählen, wo Leute hängen bleiben, und Feedback sammeln. Keine Cookies, keine IP, keine eingetippten Namen.
+- `track()` in `index.html` schickt kurze Ereignisse (Seite geöffnet, Namen eingetippt, Schrift gewählt, Download geklappt/abgebrochen, Warnungen, Frust-Klicks, Code-Fehler, Links nach außen) an `functions/api/e.js`. Nur auf inandoutliner.com, nicht im Artefakt, nicht bei Do Not Track / Global Privacy Control. Jedes Ereignis zählt höchstens einmal pro Seitenaufruf (Downloads jedes Mal).
+- Feedback-Kasten unter dem Download (👍 / 👎 / Idee, optional Text) → `functions/api/feedback.js`.
+- Gespeichert in der Cloudflare-D1-Datenbank `lernen` (Bindung `LERNEN` im Pages-Projekt), Tabellen legen sich selbst an.
+- Auswertung: `https://inandoutliner.com/api/auswertung?key=<AUSWERTUNG_KEY>` (geheime Variable im Pages-Projekt), mit `&format=json` als Rohdaten.
+- Besucherzahlen/Herkunft: Cloudflare Web Analytics (im Dashboard eingeschaltet, ohne Cookies).
+
 ## Gespeichert wird
 
 - Browser: `localStorage` (`fontcollector.*`), eigene Schriften in IndexedDB `fontcollector`.
