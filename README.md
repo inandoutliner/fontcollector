@@ -15,7 +15,7 @@
 
 ## Dateien
 
-- `index.html` – die ganze App (opentype.js + Clipper vom CDN).
+- `index.html` – die ganze App (opentype.js + Clipper selbst gehostet in `vendor/`, siehe `vendor/LIESMICH.md`).
 - `de/index.html` – deutsche Version (inandoutliner.com/de/), **erzeugt** aus `index.html` mit `python3 tools/seiten-bauen.py`. Nie von Hand ändern, sondern nach jeder Änderung an `index.html` das Skript laufen lassen und beide Dateien committen. Statische Texte übersetzt das Skript (Liste `PAARE`), Meldungen im Code stehen in `index.html` als `tr('englisch', 'deutsch')`.
 - **Themenseiten** (z. B. `/pantry-labels/`, `/de/vorratsglaeser-etiketten/`, 11 Themen × EN/DE, darunter Geschenkanhänger und Osternest): gleiches Werkzeug mit eigenem Titel, Text und schon eingetragenen Wörtern/Schriften (`window.MF_PRESET`), dazu je eine eigene Anleitung in 3 Schritten und 3 Fragen mit Antworten (Felder `howto`, `steps`, `faq`, auch als FAQPage-Daten für Google), damit keine Seite nur eine Kopie der Startseite ist, für Google und als Ziel der Pinterest-Pins. Daten in `tools/themen.json`, **erzeugt** mit `python3 tools/themen-bauen.py` (ruft `seiten-bauen.py` mit auf, schreibt auch die Link-Leiste „More ideas“ in alle Seiten und `sitemap.xml`). Nach jeder Änderung an `index.html` statt `seiten-bauen.py` dieses Skript laufen lassen.
 - `sitemap.xml`, `robots.txt` – für Google (Search Console). Beide Sprachen sind per `hreflang` verknüpft; unten auf der Seite steht ein Frage-Antwort-Block als Suchtext.
@@ -32,6 +32,7 @@ Anonym mitzählen, wo Leute hängen bleiben, und Feedback sammeln. Keine Cookies
 - Feedback-Kasten unter dem Download (👍 / 👎 / Idee, optional Text) → `functions/api/feedback.js`.
 - Gespeichert in der Cloudflare-D1-Datenbank `lernen` (Bindung `LERNEN` im Pages-Projekt), Tabellen legen sich selbst an.
 - Auswertung: `https://inandoutliner.com/api/auswertung?key=<AUSWERTUNG_KEY>` (geheime Variable im Pages-Projekt), mit `&format=json` als Rohdaten.
+- Crawler/Bots (Browserkennung oder automatisierter Browser) werden als `bot_…` getrennt gezählt und stehen in der Auswertung extra.
 - Besucherzahlen/Herkunft: Cloudflare Web Analytics (im Dashboard eingeschaltet, ohne Cookies).
 
 ## Gespeichert wird

@@ -7,6 +7,9 @@ export const SCHEMA = [
   'CREATE TABLE IF NOT EXISTS ereignis (tag TEXT NOT NULL, seite TEXT NOT NULL, name TEXT NOT NULL, detail TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (tag, seite, name, detail))',
   'CREATE TABLE IF NOT EXISTS feedback (id INTEGER PRIMARY KEY AUTOINCREMENT, zeit TEXT NOT NULL, seite TEXT NOT NULL, art TEXT NOT NULL, text TEXT NOT NULL, geraet TEXT NOT NULL)',
 ];
+// Crawler und automatisierte Browser getrennt zählen (Name bekommt „bot_“ davor), damit die Auswertung echte Menschen zeigt.
+const BOT = /bot|crawl|spider|slurp|preview|pinterest|facebookexternalhit|headless|lighthouse|pagespeed|google-inspectiontool|chrome-lighthouse|bingpreview|yandex|baidu|duckduck|semrush|ahrefs|petal|bytespider|gptbot|claude|perplexity|phantom|puppeteer|playwright|selenium/i;
+export const istBot = (request, j) => !!(j && j.b) || BOT.test(request.headers.get('user-agent') || '') || !request.headers.get('user-agent');
 export const seite = (p) => (/^\/[a-z0-9\-/]{0,80}$/.test(p || '') ? p : '?');
 
 export async function onRequestPost({ request, env }) {
@@ -20,7 +23,7 @@ export async function onRequestPost({ request, env }) {
   await env.LERNEN.batch([
     ...SCHEMA.map((q) => env.LERNEN.prepare(q)),
     env.LERNEN.prepare('INSERT INTO ereignis (tag, seite, name, detail, n) VALUES (?1, ?2, ?3, ?4, 1) ON CONFLICT (tag, seite, name, detail) DO UPDATE SET n = n + 1')
-      .bind(tag, seite(j.p), j.e, detail),
+      .bind(tag, seite(j.p), (istBot(request, j) ? 'bot_' : '') + j.e, detail),
   ]);
   return new Response(null, { status: 204 });
 }

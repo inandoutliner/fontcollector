@@ -1,6 +1,6 @@
 # Inhaltskarte
 
-Automatisch erzeugt mit `werkstatt/werkzeuge/karte.py`. Stand: f5cae65, 2026-12-12: Mat Filler: Pinterest-Serie 4 – 12 Pins (Trinkflaschen/Neujahr, Bastelzimmer-Neustart, Kindergeburtstag; EN+DE), DE bis 19.12., EN bis 23.12. (#14)
+Automatisch erzeugt mit `werkstatt/werkzeuge/karte.py`. Stand: 58fb064, 2026-12-21: Snap it Slip it: Bildschirmaufnahme für die App-Prüfung (#18)
 
 Vorgehen: Abschnitt hier finden → `grep -n "<Titel>" index.html` → nur diesen Bereich lesen.
 
