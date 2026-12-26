@@ -88,7 +88,7 @@ def seite(src, t):
         s = ersetze(s, r'<a class="lang mono" href="https://inandoutliner\.com/"', f'<a class="lang mono" href="{en_u}"', 'Sprachumschalter')
     s = ersetze(s, r'<div class="intro"><h1>.*?</h1><p>.*?</p></div>', f'<div class="intro"><h1>{e(t["h1"])}</h1><p>{e(t["intro"])}</p></div>', 'Überschrift')
     preset = json.dumps({'names': t['names'], 'sel': t['fonts']}, ensure_ascii=False)
-    s = ersetze(s, r'<script src="https://cdnjs\.cloudflare\.com/ajax/libs/opentype', '<script>window.MF_PRESET = ' + preset + ';</script>\n<script src="https://cdnjs.cloudflare.com/ajax/libs/opentype', 'Skript-Einstieg')
+    s = ersetze(s, r'<script src="/vendor/opentype', '<script>window.MF_PRESET = ' + preset + ';</script>\n<script src="/vendor/opentype', 'Skript-Einstieg')
     s = ersetze(s, r'<section class="faq" aria-labelledby="faqT">', thema_block(t) + '\n  <section class="faq" aria-labelledby="faqT">', 'FAQ-Block')
     s = ersetze(s, r'</head>', faq_ld(t) + '\n</head>', '</head>')
     s = setze_ideen(s, t['lang'], u)
