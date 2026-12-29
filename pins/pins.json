@@ -911,6 +911,396 @@
       "title2": "Mitgebseltüten mit Namen – alle Gäste auf einem Bogen plotten",
       "description2": "Jedes Kind bekommt seinen Namen auf Becher und Tüte, der Rest der Matte füllt sich mit Ersatz. Eine SVG für Cricut, kostenlos, auch am Handy.",
       "keywords": "kindergeburtstag plotten, mitgebseltüten, becher beschriften, plotter kinder, cricut geburtstag, namen plotten, svg kostenlos"
+    },
+    {
+      "id": "fridge-labels",
+      "lang": "en",
+      "board": "tools",
+      "themes": [
+        "paper",
+        "lime"
+      ],
+      "kicker": "January reset",
+      "headline": "Fridge & freezer labels in one cut",
+      "sub": "Type them, the mat fills itself. Free SVG.",
+      "names": "Leftovers\nDairy\nVeggies\nFruit\nSnacks\nMeat\nDrinks\nSauces\nEggs\nCheese\nFreezer\nBread",
+      "fonts": [
+        "archivo-black",
+        "space-grotesk",
+        "dm-serif-display",
+        "outfit",
+        "bebas-neue"
+      ],
+      "title": "Fridge Organization Labels for Cricut – Free Vinyl Label SVG",
+      "description": "Start the year with a tidy fridge: type Leftovers, Dairy, Veggies, Snacks and more, pick fonts and fill a 12x12 in Cricut mat with labels for bins and shelves. One free SVG, no sign-up.",
+      "title2": "Freezer & Fridge Bin Labels – Every Label on One Cricut Mat",
+      "description2": "Label every fridge bin and freezer drawer in one go. Mat Filler lays your words out in many sizes on one 12x12 in mat. Free SVG for Cricut Design Space, works on iPhone.",
+      "keywords": "fridge organization, fridge labels cricut, freezer labels, kitchen organization ideas, vinyl labels, cricut organization, free svg",
+      "page": "pantry"
+    },
+    {
+      "id": "spice-labels",
+      "lang": "en",
+      "board": "tools",
+      "themes": [
+        "dark",
+        "paper"
+      ],
+      "kicker": "Spice drawer",
+      "headline": "Spice jar labels, all at once",
+      "sub": "Cumin to cinnamon. One mat, one cut.",
+      "names": "Cumin\nPaprika\nOregano\nBasil\nThyme\nCinnamon\nPepper\nChili\nGarlic\nCurry\nGinger\nNutmeg\nDill\nRosemary",
+      "fonts": [
+        "instrument-serif",
+        "fraunces",
+        "young-serif",
+        "dm-serif-display",
+        "manrope"
+      ],
+      "title": "Spice Jar Labels for Cricut – Label Every Jar in One Cut (Free SVG)",
+      "description": "Matching spice jars without fiddling: type your spices, pick one or several fonts and get small vinyl labels for every jar on a 12x12 in Cricut mat. Free SVG, no sign-up, commercial-use fonts.",
+      "title2": "Minimalist Spice Rack Labels – Free Cricut Vinyl Generator",
+      "description2": "Clean, modern spice labels in many sizes, laid out to waste almost no vinyl. Type the list, download one SVG, cut. Free and works on your phone.",
+      "keywords": "spice jar labels, spice labels cricut, spice rack organization, pantry labels, kitchen organization, vinyl labels, free svg",
+      "page": "pantry"
+    },
+    {
+      "id": "kids-closet-labels",
+      "lang": "en",
+      "board": "names",
+      "themes": [
+        "lime",
+        "paper"
+      ],
+      "kicker": "Kids' room",
+      "headline": "Drawer & closet labels for kids",
+      "sub": "Socks, shirts, PJs … one mat, one cut.",
+      "names": "Socks\nShirts\nPJs\nPants\nHats\nShoes\nUndies\nSweaters\nShorts\nSwim\nBooks\nToys",
+      "fonts": [
+        "bagel-fat-one",
+        "tilt-warp",
+        "rampart-one",
+        "bungee",
+        "gabarito"
+      ],
+      "title": "Kids Dresser Labels for Cricut – Closet Organization (Free SVG)",
+      "description": "Help kids put things away: type Socks, Shirts, PJs and more, choose playful fonts and fill a 12x12 in Cricut mat with drawer and bin labels. Free SVG, no sign-up.",
+      "title2": "Kids Closet Organization Labels – Cut Every Drawer Label at Once",
+      "description2": "Fun, readable labels for every drawer, basket and shelf in the kids' room. One free SVG for Cricut Design Space, laid out in many sizes, works on iPhone.",
+      "keywords": "kids closet organization, dresser labels, kids room organization, cricut labels, toy bin labels, vinyl labels, free svg",
+      "page": "toys"
+    },
+    {
+      "id": "valentine-mugs",
+      "lang": "en",
+      "board": "names",
+      "themes": [
+        "dark",
+        "lime"
+      ],
+      "kicker": "Valentine's Day",
+      "headline": "Valentine mug decals with names",
+      "sub": "Love, XOXO & names. Free SVG.",
+      "names": "Love you\nXOXO\nSweetheart\nOlivia\nNoah\nMy Valentine\nHugs\nBe mine\nAva\nLucas",
+      "fonts": [
+        "bodoni-moda",
+        "instrument-serif",
+        "bagel-fat-one",
+        "gloock",
+        "fraunces"
+      ],
+      "title": "Valentine Mug Decals for Cricut – Names & Love Words (Free SVG)",
+      "description": "Handmade Valentine gifts: type names and words like Love you, XOXO or Sweetheart, pick fonts and fill a 12x12 in Cricut mat with decals for mugs and tumblers. One free SVG, no sign-up.",
+      "title2": "Personalized Valentine Mugs – Free Cricut Name Decal Generator",
+      "description2": "A name and a little love on every mug. Mat Filler arranges your words in many sizes on one vinyl sheet. Free SVG for Design Space, commercial-use fonts.",
+      "keywords": "valentine mug svg, valentines day cricut, personalized mugs, valentine gift ideas, love svg, cricut mug decals, free svg",
+      "page": "valentine"
+    },
+    {
+      "id": "galentines",
+      "lang": "en",
+      "board": "names",
+      "themes": [
+        "paper",
+        "dark"
+      ],
+      "kicker": "Galentine's Day",
+      "headline": "Little gifts with every friend's name",
+      "sub": "Cut the whole friend group at once.",
+      "names": "Bestie\nSophie\nMia\nZoe\nGalpal\nLily\nChloe\nGrace\nHannah\nRuby",
+      "fonts": [
+        "dm-serif-display",
+        "bagel-fat-one",
+        "young-serif",
+        "unbounded",
+        "instrument-serif"
+      ],
+      "title": "Galentine's Day Gift Ideas With Cricut – Free Name Decal SVG",
+      "description": "Galentine's treats for the whole group: type every friend's name, pick fonts and fill a 12x12 in Cricut mat with decals for cups, candles and gift bags. Free SVG, no sign-up.",
+      "title2": "Galentine's Party Favors – All Friends' Names on One Vinyl Sheet",
+      "description2": "Cups, candles, treat bags: a name for every friend, laid out in many sizes on one mat. Download one free SVG for Cricut Design Space.",
+      "keywords": "galentines day ideas, galentines gifts, cricut valentine, personalized cups, party favors, name decals, free svg",
+      "page": "valentine"
+    },
+    {
+      "id": "valentine-mailbox",
+      "lang": "en",
+      "board": "teacher",
+      "themes": [
+        "lime",
+        "dark"
+      ],
+      "kicker": "Teacher hack",
+      "headline": "Valentine box names for the whole class",
+      "sub": "20+ names, one mat, one cut.",
+      "names": "Ava\nLiam\nMia\nNoah\nElla\nLeo\nZoe\nMax\nIvy\nOwen\nLily\nSam\nRuby\nEli\nNora\nBen",
+      "fonts": [
+        "tilt-warp",
+        "bagel-fat-one",
+        "rampart-one",
+        "gabarito",
+        "bungee"
+      ],
+      "title": "Valentine Mailbox Names for Every Student – Free Cricut SVG",
+      "description": "Valentine card boxes for the whole class: type the class list, pick fun fonts and get a name decal for every student on one 12x12 in Cricut mat. Free, no sign-up, works on iPhone.",
+      "title2": "Classroom Valentine Box Labels – Cut the Whole Class List at Once",
+      "description2": "Teacher time saver: every student's name on their Valentine box or bag, all cut from one vinyl sheet. Free SVG for Cricut Design Space.",
+      "keywords": "classroom valentines, valentine box ideas, teacher cricut, student name labels, classroom ideas, vinyl names, free svg",
+      "page": "classroom"
+    },
+    {
+      "id": "easter-early",
+      "lang": "en",
+      "board": "names",
+      "themes": [
+        "paper",
+        "lime"
+      ],
+      "kicker": "Plan ahead",
+      "headline": "Easter names for every basket & egg",
+      "sub": "Cut them now, relax in April.",
+      "names": "Emma\nJack\nLucy\nHenry\nBunny\nHoppy Easter\nMia\nOliver\nSome bunny\nElla",
+      "fonts": [
+        "bagel-fat-one",
+        "young-serif",
+        "tilt-warp",
+        "fraunces",
+        "rampart-one"
+      ],
+      "title": "Personalized Easter Baskets With Cricut – Plan Ahead (Free SVG)",
+      "description": "Get Easter done early: type every kid's name plus Hoppy Easter or Some bunny, pick fonts and fill a 12x12 in Cricut mat with decals for baskets, buckets and eggs. Free SVG, no sign-up.",
+      "title2": "Easter Bucket Name Decals – Every Kid on One Vinyl Sheet",
+      "description2": "All the Easter names in one cut, laid out in many sizes to save vinyl. One free SVG for Cricut Design Space, works on iPhone.",
+      "keywords": "easter basket names, easter cricut, personalized easter buckets, easter svg, kids easter ideas, vinyl names, free svg",
+      "page": "easter"
+    },
+    {
+      "id": "vinyl-stash-labels",
+      "lang": "en",
+      "board": "tools",
+      "themes": [
+        "dark",
+        "lime"
+      ],
+      "kicker": "Craft room",
+      "headline": "Label your vinyl stash & tools",
+      "sub": "Permanent, HTV, glitter … one cut.",
+      "names": "Permanent\nRemovable\nHTV\nGlitter\nTransfer\nTools\nInfusible\nAdhesive\nScraps\nPens\nBlades\nMats",
+      "fonts": [
+        "space-grotesk",
+        "archivo-black",
+        "bebas-neue",
+        "dm-mono",
+        "instrument-sans"
+      ],
+      "title": "Vinyl Storage Labels for Your Cricut Craft Room – Free SVG",
+      "description": "Finally find the right vinyl: type Permanent, HTV, Glitter, Scraps and more, pick fonts and fill a 12x12 in Cricut mat with labels for bins, rolls and drawers. Free SVG, no sign-up.",
+      "title2": "Cricut Supply Labels – Vinyl Rolls, Tools & Bins in One Cut",
+      "description2": "Organize your craft room in one cut: labels for every bin, roll holder and drawer, in many sizes on one mat. Free SVG for Cricut Design Space.",
+      "keywords": "craft room organization, vinyl storage, cricut organization, craft labels, cricut supplies, vinyl labels, free svg",
+      "page": "craft"
+    },
+    {
+      "id": "kuehlschrank-etiketten",
+      "lang": "de",
+      "board": "tools",
+      "themes": [
+        "paper",
+        "lime"
+      ],
+      "kicker": "Januar-Ordnung",
+      "headline": "Kühlschrank-Etiketten in einem Schnitt",
+      "sub": "Eintippen, die Matte füllt sich. Gratis.",
+      "names": "Reste\nKäse\nGemüse\nObst\nJoghurt\nWurst\nGetränke\nSoßen\nEier\nButter\nTiefkühl\nBrot",
+      "fonts": [
+        "archivo-black",
+        "space-grotesk",
+        "dm-serif-display",
+        "outfit",
+        "bebas-neue"
+      ],
+      "title": "Kühlschrank ordnen: Etiketten gratis plotten – SVG für Cricut & Plotter",
+      "description": "Ordnung im Kühlschrank zum Jahresstart: Reste, Käse, Gemüse und mehr eintippen, Schriften wählen, eine 30 x 30 cm Matte mit Etiketten füllen. Kostenlos, ohne Anmeldung.",
+      "title2": "Gefrierschrank & Kühlschrank beschriften – alle Etiketten auf einem Bogen",
+      "description2": "Jede Schublade und jede Box bekommt ihr Etikett, alles in verschiedenen Größen auf einer Matte. Eine gratis SVG für Cricut und Plotter, auch am Handy.",
+      "keywords": "kühlschrank ordnen, etiketten plotten, küche organisieren, gefrierschrank beschriften, plotter ideen, cricut, svg kostenlos",
+      "page": "pantry"
+    },
+    {
+      "id": "gewuerz-etiketten",
+      "lang": "de",
+      "board": "tools",
+      "themes": [
+        "dark",
+        "paper"
+      ],
+      "kicker": "Gewürzschublade",
+      "headline": "Gewürzgläser beschriften, alle auf einmal",
+      "sub": "Kümmel bis Zimt. Eine Matte, ein Schnitt.",
+      "names": "Kümmel\nPaprika\nOregano\nBasilikum\nThymian\nZimt\nPfeffer\nChili\nKnoblauch\nCurry\nIngwer\nMuskat\nDill\nRosmarin",
+      "fonts": [
+        "instrument-serif",
+        "fraunces",
+        "young-serif",
+        "dm-serif-display",
+        "manrope"
+      ],
+      "title": "Gewürzgläser beschriften: Etiketten gratis plotten – SVG",
+      "description": "Einheitliche Gewürzgläser ohne Gefummel: Gewürze eintippen, Schriften wählen und kleine Etiketten für jedes Glas auf einer 30 x 30 cm Matte bekommen. Kostenlos, Schriften kommerziell nutzbar.",
+      "title2": "Gewürzregal ordnen – schlichte Etiketten mit dem Plotter",
+      "description2": "Moderne Gewürz-Etiketten in vielen Größen, so angeordnet, dass kaum Folie übrig bleibt. Liste eintippen, SVG laden, plotten. Gratis, auch am Handy.",
+      "keywords": "gewürzgläser beschriften, gewürz etiketten, plotter küche, vorratsschrank, etiketten plotten, cricut, svg kostenlos",
+      "page": "pantry"
+    },
+    {
+      "id": "kinderschrank-etiketten",
+      "lang": "de",
+      "board": "names",
+      "themes": [
+        "lime",
+        "paper"
+      ],
+      "kicker": "Kinderzimmer",
+      "headline": "Schubladen-Etiketten fürs Kinderzimmer",
+      "sub": "Socken, Shirts, Schlafis … ein Schnitt.",
+      "names": "Socken\nShirts\nHosen\nSchlafis\nMützen\nSchuhe\nUnterwäsche\nPullis\nBadesachen\nBücher\nSpiele\nKuscheltiere",
+      "fonts": [
+        "bagel-fat-one",
+        "tilt-warp",
+        "rampart-one",
+        "bungee",
+        "gabarito"
+      ],
+      "title": "Kinderkleiderschrank beschriften: Etiketten gratis plotten",
+      "description": "Damit Kinder selbst aufräumen: Socken, Shirts, Schlafis und mehr eintippen, fröhliche Schriften wählen und eine 30 x 30 cm Matte mit Schubladen-Etiketten füllen. Kostenlos, ohne Anmeldung.",
+      "title2": "Kinderzimmer organisieren – alle Schubladen-Etiketten auf einem Bogen",
+      "description2": "Gut lesbare Etiketten für jede Schublade, Kiste und jedes Fach. Eine gratis SVG für Cricut und Plotter, in vielen Größen, auch am Handy.",
+      "keywords": "kinderzimmer ordnung, kleiderschrank beschriften, etiketten plotten, kinderzimmer ideen, plotter, cricut, svg kostenlos",
+      "page": "toys"
+    },
+    {
+      "id": "valentinstag-tassen",
+      "lang": "de",
+      "board": "names",
+      "themes": [
+        "dark",
+        "lime"
+      ],
+      "kicker": "Valentinstag",
+      "headline": "Tassen zum Valentinstag mit Namen",
+      "sub": "Liebe Worte & Namen. Gratis SVG.",
+      "names": "Ich liebe dich\nXOXO\nSchatz\nLena\nPaul\nFür immer\nHerzchen\nDu & ich\nMarie\nFelix",
+      "fonts": [
+        "bodoni-moda",
+        "instrument-serif",
+        "bagel-fat-one",
+        "gloock",
+        "fraunces"
+      ],
+      "title": "Valentinstag-Tasse plotten: Namen & liebe Worte – gratis SVG",
+      "description": "Selbstgemachte Valentinsgeschenke: Namen und Worte wie Ich liebe dich, Schatz oder XOXO eintippen, Schriften wählen und eine 30 x 30 cm Matte für Tassen und Becher füllen. Kostenlos, ohne Anmeldung.",
+      "title2": "Personalisierte Tassen zum Valentinstag – alle Namen auf einem Bogen",
+      "description2": "Auf jede Tasse ein Name und ein liebes Wort. Mat Filler ordnet alles in vielen Größen auf einer Folie an. Gratis SVG für Cricut und Plotter.",
+      "keywords": "valentinstag plotten, tasse plotten, valentinstag geschenk, personalisierte tasse, plotter ideen, cricut, svg kostenlos",
+      "page": "valentine"
+    },
+    {
+      "id": "fasching-kita",
+      "lang": "de",
+      "board": "teacher",
+      "themes": [
+        "lime",
+        "dark"
+      ],
+      "kicker": "Fasching",
+      "headline": "Fasching in Kita & Schule: alle Namen",
+      "sub": "Becher, Kostüm, Tüte. Ein Schnitt.",
+      "names": "Mila\nJonas\nEmil\nLotta\nIda\nMats\nFrieda\nOle\nPaula\nTom\nElla\nJuri\nHelau\nAlaaf",
+      "fonts": [
+        "tilt-warp",
+        "bagel-fat-one",
+        "rampart-one",
+        "bungee",
+        "gabarito"
+      ],
+      "title": "Fasching in der Kita: Namen für Becher & Tüten plotten – gratis",
+      "description": "Faschingsfeier in Kita oder Schule? Gruppenliste eintippen, bunte Schriften wählen und Namen für Becher, Tüten und Kostüme auf eine 30 x 30 cm Matte bringen. Kostenlos, ohne Anmeldung.",
+      "title2": "Karneval mit Kindern: alle Namen auf einem Bogen plotten",
+      "description2": "Helau und Alaaf für die ganze Gruppe: jeder Name einmal, der Rest der Matte füllt sich mit Ersatz. Eine gratis SVG für Cricut und Plotter.",
+      "keywords": "fasching kita, karneval basteln, namen plotten, kita ideen, plotter kinder, cricut, svg kostenlos",
+      "page": "classroom"
+    },
+    {
+      "id": "ostern-vorbereiten",
+      "lang": "de",
+      "board": "names",
+      "themes": [
+        "paper",
+        "lime"
+      ],
+      "kicker": "Früh dran",
+      "headline": "Ostern mit allen Namen vorbereiten",
+      "sub": "Jetzt plotten, im April entspannen.",
+      "names": "Emma\nBen\nLina\nNoah\nHase\nFrohe Ostern\nMia\nLuis\nOsterhase\nLea",
+      "fonts": [
+        "bagel-fat-one",
+        "young-serif",
+        "tilt-warp",
+        "fraunces",
+        "rampart-one"
+      ],
+      "title": "Ostern vorbereiten: Namen für Körbchen & Eier gratis plotten",
+      "description": "Ostern rechtzeitig erledigt: jedes Kind eintippen, dazu Frohe Ostern oder Osterhase, Schriften wählen und eine 30 x 30 cm Matte für Körbchen, Eimer und Eier füllen. Kostenlos, ohne Anmeldung.",
+      "title2": "Osterkörbchen personalisieren – alle Kindernamen auf einem Bogen",
+      "description2": "Alle Ostern-Namen in einem Schnitt, in vielen Größen und folienschonend angeordnet. Eine gratis SVG für Cricut und Plotter, auch am Handy.",
+      "keywords": "ostern plotten, osterkörbchen personalisieren, osternest, plotter ostern, namen plotten, cricut, svg kostenlos",
+      "page": "easter"
+    },
+    {
+      "id": "folien-vorrat",
+      "lang": "de",
+      "board": "tools",
+      "themes": [
+        "dark",
+        "lime"
+      ],
+      "kicker": "Bastelzimmer",
+      "headline": "Folien & Werkzeug endlich beschriften",
+      "sub": "Flex, Glitzer, Reste … ein Schnitt.",
+      "names": "Vinyl\nFlexfolie\nGlitzer\nTransfer\nWerkzeug\nReste\nPermanent\nRemovable\nStifte\nMesser\nMatten\nKleber",
+      "fonts": [
+        "space-grotesk",
+        "archivo-black",
+        "bebas-neue",
+        "dm-mono",
+        "instrument-sans"
+      ],
+      "title": "Plotterfolien ordnen: Etiketten für Bastelzimmer gratis plotten",
+      "description": "Nie wieder die falsche Folie greifen: Flexfolie, Glitzer, Reste und mehr eintippen, Schriften wählen und eine 30 x 30 cm Matte mit Etiketten für Kisten und Rollen füllen. Kostenlos.",
+      "title2": "Bastelzimmer organisieren – Folienrollen & Werkzeug in einem Schnitt",
+      "description2": "Etiketten für jede Kiste, jeden Rollenhalter und jede Schublade, in vielen Größen auf einer Matte. Gratis SVG für Cricut und Plotter.",
+      "keywords": "bastelzimmer ordnen, plotterfolie aufbewahren, etiketten plotten, plotter zubehör, cricut, bastelraum, svg kostenlos",
+      "page": "craft"
     }
   ],
   "mode": "rss",
