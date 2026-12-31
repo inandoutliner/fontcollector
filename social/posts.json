@@ -265,6 +265,85 @@
       "caption": "Every guest name from one sheet of vinyl 💍\n\nFree tool, link in bio (inandoutliner.com)",
       "hashtags": "#weddingdiy #cricutwedding #weddingplanning #cricut",
       "alt": "Short slideshow showing wedding guest names cut from one sheet of vinyl."
+    },
+    {
+      "id": "spice-reel", "paket": "2027-01", "date": "2027-01-08", "format": "reel", "pin": "spice-labels", "theme": "paper", "page": "pantry",
+      "kicker": "Spice drawer reset", "headline": "14 spice jars. One cut.",
+      "motion": {"scenes": [[0, "14 spice jars. One cut.", "@type"], [4.8, "Every label on one 12×12 mat", "One SVG for Design Space"], [6.6, "Free. No sign-up.", "inandoutliner.com"]], "fill": [0.3, 4.4], "start": 6, "len": 8.8},
+      "caption": "14 spice jars, one cut 🌶️\n\nType your spices, pick a font or a few, and Mat Filler lays out every label on one 12×12 mat. The gaps fill up with spares in other sizes.\n\nWhich spice do you own three jars of? 😅\n\nFree tool, no sign-up: link in bio (inandoutliner.com)",
+      "hashtags": "#spicejars #pantryorganization #cricutprojects #kitchenorganization",
+      "alt": "Animation: spice names like Cumin, Paprika and Oregano are typed one by one while a 12 by 12 inch cutting mat fills up with matching jar labels."
+    },
+    {
+      "id": "one-name-reel", "paket": "2027-01", "date": "2027-01-11", "format": "reel", "pin": "no-vinyl-waste", "theme": "dark",
+      "kicker": "Vinyl saving tip", "headline": "One name per sheet?",
+      "motion": {"scenes": [[0, "One name per sheet?", "The rest is scrap."], [1.9, "Fill the whole mat instead", "Same sheet, no big gaps"], [6.3, "Free. No sign-up.", "inandoutliner.com"]], "cover": 0.5, "fill": [2.0, 5.0], "start": 1, "len": 8.6},
+      "caption": "One name on a whole sheet of vinyl? The rest usually ends up as scrap ✂️\n\nMat Filler puts every name on the mat at least once, then fills the gaps with repeats in different sizes. Use the spares for bottles, folders, lunch boxes or gifts.\n\nFree tool, no sign-up: link in bio (inandoutliner.com)\nSave this for your next sheet.",
+      "hashtags": "#cricuttips #vinylcrafts #cricuthacks #vinyldecals",
+      "alt": "Animation: a cutting mat with a single name and lots of empty space, then the empty space fills up with names in many fonts and sizes."
+    },
+    {
+      "id": "fridge-labels", "paket": "2027-01", "date": "2027-01-14", "format": "carousel", "pin": "fridge-labels", "theme": "lime", "page": "pantry",
+      "kicker": "January reset", "headline": "Label the whole fridge in one cut",
+      "slides": [
+        ["Start with zones", "Leftovers, Dairy, Veggies, Snacks. One word per bin or shelf."],
+        ["Go bold", "Thick, simple letters are easier to read through a cold, foggy bin."],
+        ["Stick it on dry", "Take the bin out, let it warm up, wipe it with rubbing alcohol, then apply."],
+        ["Might change your mind?", "Removable vinyl lets you swap the labels when the zones change."]
+      ],
+      "caption": "Where do the leftovers go? Now everyone knows 🥦\n\nType your fridge zones, pick a bold font and cut every label from one 12×12 mat. Big ones for bins, small ones for door shelves.\n\nTip: apply to clean bins at room temperature, not straight from the fridge. Vinyl sticks badly to cold, damp plastic.\n\nFree tool, link in bio. Save this for your next fridge clean-out.",
+      "hashtags": "#fridgeorganization #kitchenorganization #cricutprojects #organizedhome",
+      "alt": "A cutting mat filled with fridge labels like Leftovers, Dairy, Veggies and Snacks in bold fonts."
+    },
+    {
+      "id": "valentine-class-reel", "paket": "2027-01", "date": "2027-01-17", "format": "reel", "pin": "valentine-mailbox", "theme": "lime", "page": "classroom",
+      "kicker": "Teacher hack", "headline": "16 Valentine boxes. One cut.",
+      "motion": {"scenes": [[0, "16 Valentine boxes. One cut.", "@type"], [4.8, "Every student gets a name", "Spares for cards and bags"], [6.6, "Free. No sign-up.", "inandoutliner.com"]], "fill": [0.3, 4.4], "start": 6, "len": 8.8},
+      "caption": "Valentine boxes for the whole class, without cutting 16 names one by one 💌\n\nPaste your class list, pick a few fun fonts, and every student gets at least one name decal from the same mat. Use the spares on cards and treat bags.\n\nFree tool, no sign-up: link in bio (inandoutliner.com)\nSend this to a teacher who needs it.",
+      "hashtags": "#classroomvalentines #valentinebox #cricutteacher #teacherhacks",
+      "alt": "Animation: student names are typed one by one while a cutting mat fills up with name decals for classroom Valentine boxes."
+    },
+    {
+      "id": "valentine-mugs", "paket": "2027-01", "date": "2027-01-20", "format": "carousel", "pin": "valentine-mugs", "theme": "dark", "page": "valentine",
+      "kicker": "Valentine's gift idea", "headline": "Valentine mugs with their name on",
+      "slides": [
+        ["Mix names and love words", "Olivia, Sweetheart, XOXO, Be mine. One per line, all on one mat."],
+        ["Prep the mug", "Wipe it with rubbing alcohol and let it dry. Use permanent vinyl."],
+        ["Keep it off the rim", "Place decals on the outside, away from where you drink."],
+        ["Let it cure", "Wait about 72 hours before the first wash, then wash by hand."]
+      ],
+      "caption": "A mug with their name and a little love on it ☕️\n\nType names and words like “Sweetheart” or “XOXO”, pick your fonts and cut everything from one 12×12 mat.\n\nThen: clean the mug with rubbing alcohol, use permanent vinyl, stay away from the rim, and give it about 72 hours before the first wash. Hand-wash to make it last.\n\nFree tool, link in bio. Save this for Valentine's Day.",
+      "hashtags": "#valentinesgiftideas #cricutvalentines #personalizedmugs #cricutprojects",
+      "alt": "A dark cutting mat filled with names and love words like Sweetheart, XOXO and Be mine for Valentine mugs."
+    },
+    {
+      "id": "one-name-many-fonts-reel", "paket": "2027-01", "date": "2027-01-23", "format": "reel", "mat": {"names": "Olivia", "fonts": ["anton", "bagel-fat-one", "bebas-neue", "bodoni-moda", "bungee", "dm-serif-display", "fraunces", "gloock", "instrument-serif", "monoton", "pixelify-sans", "rampart-one", "space-grotesk", "syne", "tilt-warp", "unbounded", "young-serif", "krona-one", "climate-crisis", "big-shoulders-display"]}, "theme": "paper",
+      "kicker": "Font hack", "headline": "Can't pick a font?",
+      "motion": {"scenes": [[0, "Can't pick a font?", "1 name, 20 fonts"], [4.4, "See them all side by side", "OK to sell with"], [6.6, "Free. No sign-up.", "inandoutliner.com"]], "fill": [0.3, 4.2], "start": 3, "len": 8.8},
+      "caption": "Can't pick a font? Look at 20 at once 👀\n\nType just one name, select up to 20 fonts, and Mat Filler shows the name in all of them on one mat. Keep your favorites, drop the rest, then add your other names.\n\nAll built-in fonts are open-licensed, so you can sell what you make.\n\nSerif or chunky: which team are you?\n\nFree tool, no sign-up: link in bio (inandoutliner.com)",
+      "hashtags": "#cricutfonts #cricuttips #fontlover #smallbusiness",
+      "alt": "Animation: the name Olivia appears again and again in 20 different fonts until the whole cutting mat is full."
+    },
+    {
+      "id": "vinyl-stash-labels", "paket": "2027-01", "date": "2027-01-26", "format": "carousel", "pin": "vinyl-stash-labels", "theme": "paper", "page": "craft",
+      "kicker": "Craft room", "headline": "Is it permanent or removable?",
+      "slides": [
+        ["Label it before you forget", "Without the packaging, permanent and removable vinyl are easy to mix up."],
+        ["Words that help", "Permanent, Removable, HTV, Glitter, Transfer, Scraps."],
+        ["Use up a scrap sheet", "Pick a color you never use. Labels are the perfect job for it."],
+        ["Small drawers?", "Lower the largest letter height and every label stays small."]
+      ],
+      "caption": "That mystery roll of vinyl: permanent or removable? 🤔\n\nLabel the stash once and stop guessing. Type your materials, pick one clean font and cut every label for bins, rolls and drawers from one mat.\n\nBest use for that color you bought and never touched.\n\nFree tool, link in bio. Save this for your next craft room reset.",
+      "hashtags": "#craftroomorganization #vinylstorage #cricutcrafts #craftroom",
+      "alt": "A cutting mat filled with craft supply labels like Permanent, Removable, HTV and Glitter in clean fonts."
+    },
+    {
+      "id": "galentines-reel", "paket": "2027-01", "date": "2027-01-29", "format": "reel", "pin": "galentines", "theme": "dark", "page": "valentine",
+      "kicker": "Galentine's Day", "headline": "A gift for every bestie",
+      "motion": {"scenes": [[0, "A gift for every bestie", "@type"], [4.8, "Cups, candles, gift bags", "All from one sheet"], [6.6, "Free. No sign-up.", "inandoutliner.com"]], "fill": [0.3, 4.4], "start": 5, "len": 8.8},
+      "caption": "Galentine's gifts for the whole group chat 💕\n\nType every friend's name, pick a few fonts and cut them all from one sheet. Big ones for cups, small ones for candles and gift bags.\n\nFree tool, no sign-up: link in bio (inandoutliner.com)\nTag the friend who gets the first one.",
+      "hashtags": "#galentinesday #galentinesgifts #personalizedgifts #cricutprojects",
+      "alt": "Animation: friends' names are typed one by one while a dark cutting mat fills up with name decals for Galentine's gifts."
     }
   ]
 }

@@ -6,6 +6,8 @@
 //
 // Aufruf im Repo-Ordner:  node tools/social-bauen.js            (alles)
 //                         node tools/social-bauen.js pantry     (nur Beiträge, deren id das Wort enthält)
+//                         node tools/social-bauen.js 2027-01    (ein Monatspaket, Feld "paket"; Übersicht nur davon)
+// Reels mit Feld "motion" sind animiert (Matte füllt sich, Szenen mit Text), ohne "motion" eine Diashow.
 // Braucht Playwright und ffmpeg (nur für Reels).
 'use strict';
 const fs = require('fs'), path = require('path'), os = require('os'), { execSync, execFileSync } = require('child_process');
@@ -18,6 +20,8 @@ const THEMEN = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/themen.json'), 
 const OUT = path.join(ROOT, 'social/img');
 const ORIGIN = 'https://inandoutliner.com';
 const only = process.argv[2] || '';
+const paket = /^\d{4}-\d\d$/.test(only);
+const gewaehlt = (p) => !only || (paket ? p.paket === only : p.id.includes(only));
 
 // Farben wie bei den Pins (tools/pins-bauen.js)
 const THEMES = {
@@ -82,7 +86,7 @@ function mat(t, tags, size) {
 
 // Eine Folie. k = 0 Aufhänger, 1 … n Tipps, n+1 Handlungsaufruf. H = 1350 (4:5) oder 1920 (9:16, mit Rand für die App-Bedienelemente)
 function slideHtml(post, k, tags, H) {
-  const t = THEMES[post.theme], tall = H > 1500, n = post.slides.length, total = n + 2;
+  const t = THEMES[post.theme], tall = H > 1500, n = (post.slides || []).length, total = n + 2;
   const pad = tall ? '200px 80px 360px' : '72px 80px 70px';
   const head = `<div class="kick"><span>${esc(post.kicker)}</span><span>${k + 1}/${total}</span></div>`;
   let body;
@@ -158,8 +162,54 @@ function reel(dir, frames) {
   execFileSync('ffmpeg', args, { stdio: 'ignore' });
 }
 
+// Animiertes Reel. motion = { scenes: [[Sekunde, Überschrift, Zeile], …], fill: [von, bis], start: Schilder in Bild 1, len: Sekunden }
+// Zeile "@type" tippt die Namen der Liste. Titelbild: volle Matte mit der ersten Überschrift.
+function motionHtml(post, tags, names) {
+  const t = THEMES[post.theme];
+  const h = slideHtml(post, 0, '', 1920);
+  const css = h.slice(h.indexOf('<style>'), h.indexOf('</style>'));
+  return `<!doctype html><html><head><meta charset="utf-8">${css}
+h1 { height: 200px; margin-top: 26px; font-size: 98px; display: flex; align-items: flex-end; }
+.line { font: 700 40px/1 'JM', monospace; height: 92px; margin: 34px 0 34px; padding: 0 28px; display: flex; align-items: center; align-self: flex-start; background: ${t.acc}; color: ${t.accFg}; border-radius: 8px; white-space: pre; }
+.mat { margin: 0; } .mat g path { transform-box: fill-box; transform-origin: center; }
+</style></head><body><div class="wrap"><div class="kick"><span>${esc(post.kicker)}</span><span>Free tool</span></div>
+<h1 id="h"></h1><div class="line" id="l"></div>${mat(t, tags, 900)}</div><script>
+const M = ${JSON.stringify(post.motion)}, W = ${JSON.stringify(names)}, P = [...document.querySelectorAll('.mat g path')];
+const S = M.start ?? 5, [A, B] = M.fill, h = document.getElementById('h'), l = document.getElementById('l');
+const born = P.map((_, i) => i < S ? -1 : A + (B - A) * Math.pow((i - S) / Math.max(1, P.length - S), .8));
+window.setT = (t, cover) => {
+  const c = cover ? M.scenes[0] : M.scenes.filter((x) => x[0] <= t).pop();
+  h.textContent = c[1];
+  if (c[2] === '@type') {
+    const n = cover ? W.length - 1 : Math.max(0, Math.min(W.length - 1, Math.floor((t - c[0]) / (B - c[0]) * W.length)));
+    const f = (t - c[0]) / (B - c[0]) * W.length - n, w = W[n];
+    l.textContent = (cover ? w : w.slice(0, Math.max(1, Math.ceil(Math.min(1, f * 1.6) * w.length)))) + '▏';
+  } else l.textContent = c[2];
+  P.forEach((p, i) => { const k = cover ? 1 : Math.max(0, Math.min(1, (t - born[i]) / .22)), e = 1 + 2.2 * Math.pow(k - 1, 3) + 1.2 * Math.pow(k - 1, 2);
+    p.style.transform = k >= 1 ? '' : 'scale(' + Math.max(0, e) + ')'; p.style.opacity = k > 0 ? 1 : 0; });
+  return h.scrollWidth <= h.clientWidth && h.scrollHeight <= h.clientHeight + 24 && l.offsetWidth <= 920;
+};</script></body></html>`;
+}
+async function motion(ctx, post, tags, names, dir) {
+  const pg = await ctx.newPage(), FPS = 30, tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'reel-'));
+  await pg.setViewportSize({ width: 1080, height: 1920 });
+  await pg.setContent(motionHtml(post, tags, names), { waitUntil: 'load' });
+  await pg.evaluate(() => { setT(0); return document.fonts.ready; });
+  await pg.evaluate((c) => (c === undefined ? setT(0, true) : setT(c)), post.motion.cover); // motion.cover: Sekunde fürs Titelbild statt voller Matte
+  await pg.screenshot({ path: path.join(dir, 'cover.jpg'), type: 'jpeg', quality: 88 });
+  const n = Math.round(post.motion.len * FPS);
+  for (let i = 0; i < n; i++) {
+    if (!await pg.evaluate((t) => setT(t), i / FPS)) throw new Error(`${post.id}: Text zu breit bei ${(i / FPS).toFixed(1)} s`);
+    await pg.screenshot({ path: path.join(tmp, String(i).padStart(4, '0') + '.jpg'), type: 'jpeg', quality: 92 });
+  }
+  await pg.close();
+  execFileSync('ffmpeg', ['-y', '-framerate', String(FPS), '-i', path.join(tmp, '%04d.jpg'), '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo',
+    '-vf', 'scale=out_range=tv,format=yuv420p', '-c:v', 'libx264', '-preset', 'slow', '-crf', '20', '-c:a', 'aac', '-b:a', '96k', '-t', String(post.motion.len), '-movflags', '+faststart', path.join(dir, 'reel.mp4')], { stdio: 'ignore' });
+  fs.rmSync(tmp, { recursive: true, force: true });
+}
+
 function text(post, nn) {
-  const n = post.slides.length;
+  const n = (post.slides || []).length;
   const alts = post.format === 'reel' ? [post.alt] : [post.alt, ...post.slides.map(([a, b]) => `${a.replace(/^\d+ · /, '')}: ${b}`), 'Free, no sign-up, no watermark. Try it at inandoutliner.com. Link in bio.'];
   return [
     `Beitrag ${nn} · ${post.format === 'reel' ? 'Reel' : `Karussell (${n + 2} Bilder)`} · ${post.date} ${CFG.time} (${CFG.timezone})`,
@@ -178,13 +228,15 @@ function text(post, nn) {
   const cache = new Map(), covers = [];
   for (const [i, post] of CFG.posts.entries()) {
     const nn = String(i + 1).padStart(2, '0'), dir = path.join(OUT, `${nn}-${post.id}`);
+    if (paket && !gewaehlt(post)) continue;
     covers.push({ nn, post, file: path.join(dir, post.format === 'reel' ? 'cover.jpg' : '1.jpg') });
-    if (only && !post.id.includes(only)) continue;
-    const pin = PINS.find((p) => p.id === post.pin); if (!pin) throw new Error('Pin fehlt: ' + post.pin);
+    if (!gewaehlt(post)) continue;
+    const pin = post.mat ? { id: post.id, ...post.mat } : PINS.find((p) => p.id === post.pin); if (!pin) throw new Error('Pin fehlt: ' + post.pin);
     if (!cache.has(pin.id)) cache.set(pin.id, await matSvg(ctx, pin));
     fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
-    const count = post.slides.length + 2;
-    if (post.format === 'reel') {
+    const count = (post.slides || []).length + 2;
+    if (post.motion) await motion(ctx, post, cache.get(pin.id), pin.names.split('\n'), dir);
+    else if (post.format === 'reel') {
       const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'reel-')), frames = [];
       for (let k = 0; k < count; k++) { const f = path.join(tmp, k + '.jpg'); await render(ctx, post, k, cache.get(pin.id), 1920, f); frames.push(f); }
       fs.copyFileSync(frames[0], path.join(dir, 'cover.jpg'));
@@ -202,6 +254,6 @@ function text(post, nn) {
   await pg.setViewportSize({ width: 1500, height: 800 });
   await pg.setContent(`<body style="margin:0;background:#1a1a1a;padding:24px;font:600 15px system-ui;color:#ddd"><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:18px">${cells}</div>
 <style>figure{margin:0}img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:6px;display:block}figcaption{margin-top:6px}</style></body>`);
-  await pg.screenshot({ path: path.join(OUT, 'uebersicht.jpg'), type: 'jpeg', quality: 82, fullPage: true });
+  await pg.screenshot({ path: path.join(OUT, paket ? `uebersicht-${only}.jpg` : 'uebersicht.jpg'), type: 'jpeg', quality: 82, fullPage: true });
   await browser.close();
 })().catch((e) => { console.error(e); process.exit(1); });
